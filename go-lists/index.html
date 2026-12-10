@@ -1,0 +1,1709 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>#tabWaiters{display:none!important}</style></head><body>
+<title>Гоу-листы ресторанов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F2F3; --surface:#FFFFFF; --surface-2:#F8F6F7; --ink:#1E1A22; --ink-2:#5B5561; --muted:#857F8B;
+  --line:#E6E1E4; --line-2:#D5CED2; --grid:#EEEAEC; --axis:#CFC8CC;
+  --accent:#9B1D45; --accent-ink:#FFFFFF; --accent-soft:#F6E4EA; --accent-bar:#B3325C;
+  --good:#0B7A2E; --good-soft:#E2F2E6; --bad:#BE2F37; --bad-soft:#FAE6E7; --flat:#5B5561; --flat-soft:#EFECEE;
+  --s0:#2a78d6; --s1:#eb6834; --s2:#1baf7a; --s3:#eda100;
+  --f-ui:"Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-disp:"Unbounded", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#110F13; --surface:#1B191E; --surface-2:#222025; --ink:#F3F0F2; --ink-2:#C2BCC5; --muted:#8F8994;
+    --line:#2E2A31; --line-2:#3C3740; --grid:#27242A; --axis:#3C3740;
+    --accent:#E3668D; --accent-ink:#1B0A10; --accent-soft:#3A1D28; --accent-bar:#D65A82;
+    --good:#45C872; --good-soft:#15301F; --bad:#F27B80; --bad-soft:#3A1C20; --flat:#C2BCC5; --flat-soft:#2A272D;
+    --s0:#3987e5; --s1:#d95926; --s2:#199e70; --s3:#c98500;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#110F13; --surface:#1B191E; --surface-2:#222025; --ink:#F3F0F2; --ink-2:#C2BCC5; --muted:#8F8994;
+  --line:#2E2A31; --line-2:#3C3740; --grid:#27242A; --axis:#3C3740;
+  --accent:#E3668D; --accent-ink:#1B0A10; --accent-soft:#3A1D28; --accent-bar:#D65A82;
+  --good:#45C872; --good-soft:#15301F; --bad:#F27B80; --bad-soft:#3A1C20; --flat:#C2BCC5; --flat-soft:#2A272D;
+  --s0:#3987e5; --s1:#d95926; --s2:#199e70; --s3:#c98500;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:6px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--f-disp);font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 .till{color:var(--accent)}
+.lede{margin:0;color:var(--ink-2);max-width:62ch}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--ink-2);max-width:100%}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.pill[data-s="ready"] .dot{background:var(--good)}
+.pill[data-s="loading"] .dot{background:var(--accent);animation:pulse 1.2s ease-in-out infinite}
+.pill[data-s="warn"] .dot{background:#E0A100}
+.pill[data-s="error"] .dot{background:var(--bad)}
+.pill b{color:var(--ink);font-weight:600}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.pill[data-s="loading"] .dot{animation:none}}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--ink-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.msg{flex-basis:100%;text-align:right;font-size:13px;color:var(--bad);margin:0}
+.msg:empty{display:none}
+
+
+/* report controls */
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl .cap{font-size:12px;color:var(--muted);font-weight:500}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:0 12px;height:36px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+.pchip:hover{border-color:var(--ink-2)}
+.pchip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.dates{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dates input{height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);padding:0 8px;font-variant-numeric:tabular-nums}
+.dates input:focus{outline:none;border-color:var(--accent)}
+.dates .sep{color:var(--muted)}
+#customForm.on .dates input{border-color:var(--accent);background:var(--accent-soft)}
+table.wt .c-item{position:static;min-width:200px}
+.pnote{flex-basis:100%;font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 14px}
+.pnote b{font-weight:600;color:var(--ink)}
+.pnote .err{color:var(--bad)}
+
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:10px 14px 12px;font-family:var(--f-disp);font-weight:500;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.pane{display:flex;flex-direction:column;gap:20px}
+.wsub{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:-8px}
+.wsub h2{font-family:var(--f-disp);font-weight:500;font-size:15px;margin:0}
+.wsub .note{font-size:12.5px;color:var(--muted)}
+
+/* waiter restaurant cards */
+.wcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.wcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.wcards{grid-template-columns:minmax(0,1fr)}}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;min-width:0;font:inherit;color:inherit}
+.wcard:hover{border-color:var(--line-2)}
+.wcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.wcard .wn{display:flex;align-items:center;gap:8px;font-family:var(--f-disp);font-weight:500;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+.wcard .wbig{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.wcard .wcap{font-size:12px;color:var(--muted);margin-top:-6px}
+.wbar{position:relative;height:8px;border-radius:4px;background:var(--grid)}
+.wbar b{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.wbar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px;transform:translateX(-1px)}
+.wcard dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px}
+.wcard dt{color:var(--ink-2)}
+.wcard dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.wcard .chip{align-self:flex-start}
+.wlead{border-top:1px solid var(--line);padding-top:8px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.wlead b{font-size:13px;color:var(--ink);font-weight:600}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--accent)}
+table.wt{min-width:1060px}
+table.wt td.rank,table.wt th.rank{width:48px;text-align:center}
+.rk{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;border-radius:6px;font-weight:600;font-size:12px;background:var(--surface-2);color:var(--ink-2)}
+.rk.top{background:var(--accent-soft);color:var(--accent)}
+.sh{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.sh i{display:block;width:56px;height:6px;border-radius:3px;background:var(--grid);position:relative;overflow:hidden}
+.sh i b{position:absolute;inset:0 auto 0 0;background:var(--accent-bar);border-radius:3px}
+.sh span{font-weight:600;min-width:3.6em}
+.emp{font-weight:500}
+.rankbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rankbar .cap{font-size:13px;color:var(--ink-2);font-weight:500}
+table.main th.act button{color:var(--accent);font-weight:600}
+table.main td.act{font-weight:600}
+.kpi.on{box-shadow:inset 0 3px 0 var(--accent)}
+.kpi.on .lbl{color:var(--accent);font-weight:600}
+
+/* restaurant switch */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;margin-block:-8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid transparent}
+.filters.stuck{border-bottom-color:var(--line)}
+.filters::-webkit-scrollbar{display:none}
+.seg{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:500;white-space:nowrap}
+.seg:hover{border-color:var(--ink-2)}
+.seg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.seg .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg[aria-pressed="true"] .n{color:inherit;opacity:.7}
+.rdot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.kpi{padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi .lbl{font-size:13px;color:var(--ink-2);font-weight:500}
+.kpi .val{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.kpi .val small{font-size:16px;font-weight:500;color:var(--ink-2);margin-left:2px}
+.kpi .sub{font-size:13px;color:var(--muted)}
+.kpi .split{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.kpi .split span{display:inline-flex;align-items:baseline;gap:4px}
+.up-t{color:var(--good)} .down-t{color:var(--bad)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.kpi{padding:14px}.kpi .val{font-size:22px}.kpi .sub{font-size:12px}}
+@media (max-width:340px){.kpis{grid-template-columns:1fr}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid2.wide-l{grid-template-columns:minmax(0,11fr) minmax(0,13fr)}
+@media (max-width:960px){.grid2,.grid2.even,.grid2.wide-l{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card h2{font-family:var(--f-disp);font-weight:500;font-size:15px;margin:0;letter-spacing:0;text-wrap:balance}
+.card .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.card .note{font-size:12.5px;color:var(--muted)}
+.loadingfade{opacity:.55;transition:opacity .2s}
+
+/* restaurants table */
+.rt{width:100%;border-collapse:collapse}
+.rt th{font-size:12px;font-weight:500;color:var(--muted);text-align:right;padding:0 8px 8px;white-space:nowrap}
+.rt th:first-child{text-align:left;padding-left:0}
+.rt td{padding:10px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rt td:first-child{text-align:left;padding-left:0}
+.rt tr.sel td{background:var(--surface-2)}
+.rt tbody tr{cursor:pointer}
+.rt tbody tr:hover td{background:var(--surface-2)}
+.rt .nm{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.rt tfoot td{font-weight:600;border-top:1px solid var(--line-2)}
+.meter{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.meter i{display:block;width:44px;height:6px;border-radius:3px;background:var(--grid);position:relative;overflow:hidden}
+.meter i b{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.ud{display:inline-flex;gap:8px}
+@media (max-width:520px){.rt .c-pos{display:none}.meter i{display:none}.rt td,.rt th{padding-inline:5px;font-size:13px}.rt .ud{gap:5px}}
+.tw{overflow-x:auto}
+
+/* line chart */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:2px;border-radius:1px;display:inline-block}
+.chart{position:relative;width:100%;min-height:240px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--f-ui);font-size:11px;fill:var(--muted)}
+.empty{display:flex;align-items:center;justify-content:center;min-height:200px;color:var(--muted);font-size:13px;text-align:center;padding:16px;border:1px dashed var(--line-2);border-radius:8px}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:2px}
+.bar{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr) 6.2em;align-items:center;gap:10px;padding:5px 6px;border:0;background:none;text-align:left;border-radius:6px;cursor:pointer;width:100%}
+.bar:hover,.bar:focus-visible{background:var(--surface-2)}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.bar .track{height:14px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent-bar);border-radius:0 4px 4px 0;min-width:2px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13px;white-space:nowrap}
+.bar.rest{cursor:default}
+.bar.rest .fill{background:var(--line-2)}
+.bar.on .t{font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.8em;gap:8px}.bar .v{font-size:12px}}
+
+/* movers */
+.movers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:720px){.movers{grid-template-columns:minmax(0,1fr)}}
+.mv h3{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.mv ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.mv .it{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv .meta{grid-column:1;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;min-width:0}
+.mv .meta span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv .chip{grid-row:1 / span 2;grid-column:2;align-self:center}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.up{background:var(--good-soft);color:var(--good)}
+.chip.down{background:var(--bad-soft);color:var(--bad)}
+.chip.flat{background:var(--flat-soft);color:var(--flat)}
+.chip.new{background:var(--accent-soft);color:var(--accent)}
+.chip.none{background:transparent;color:var(--muted);font-weight:500;padding-inline:0}
+.chip.na{background:transparent;color:var(--muted);font-weight:500;padding-inline:0}
+
+/* main table */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);padding:0 10px;height:36px;min-width:0}
+.field input,.field select{border:0;background:transparent;outline:none;height:34px;min-width:0}
+.field:focus-within{border-color:var(--accent)}
+.field.search{flex:1 1 220px}
+.field.search input{width:100%}
+.field select{max-width:15em;cursor:pointer}
+.field svg{flex:none;color:var(--muted)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.fchip .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.fchip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.fchip[aria-pressed="true"] .n{color:inherit}
+.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;padding:4px;font-size:13px}
+.tablewrap{overflow:auto;max-height:min(72vh,760px);margin-inline:-20px;border-top:1px solid var(--line);overscroll-behavior:contain}
+table.main{width:100%;border-collapse:separate;border-spacing:0;min-width:980px}
+table.main th{position:sticky;top:0;background:var(--surface);font-size:12px;font-weight:500;color:var(--muted);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+table.main th button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit;display:inline-flex;gap:4px;align-items:center;text-align:inherit}
+table.main th button:hover{color:var(--ink)}
+table.main th[aria-sort] button{color:var(--ink);font-weight:600}
+table.main th.l,table.main td.l{text-align:left}
+table.main td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
+table.main tr:hover td{background:var(--surface-2)}
+table.main td:first-child,table.main th:first-child{padding-left:20px}
+table.main td:last-child,table.main th:last-child{padding-right:20px}
+table.main .c-item{position:sticky;left:0;background:var(--surface);z-index:1;max-width:320px;white-space:normal;min-width:220px}
+table.main th.c-item{z-index:2}
+table.main tr:hover td.c-item{background:var(--surface-2)}
+.it-n{font-weight:500;display:block}
+.it-g{font-size:12px;color:var(--muted);display:block}
+.per{display:inline-flex;gap:6px;align-items:baseline;justify-content:flex-end}
+.per s{text-decoration:none;color:var(--muted)}
+.mut{color:var(--muted)}
+.one-rest .c-rest{display:none}
+.tfoot-note{font-size:12.5px;color:var(--muted)}
+
+/* notes */
+.notes{font-size:12.5px;color:var(--muted);display:grid;gap:6px;max-width:90ch}
+.notes p{margin:0}
+.notes b{color:var(--ink-2);font-weight:600}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(20,10,20,.14);min-width:160px;max-width:280px}
+#tip .tt{font-weight:600;margin-bottom:4px;color:var(--ink)}
+#tip .tr{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:1px 0}
+#tip .tr .k{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+#tip .tr .k i{width:12px;height:2px;border-radius:1px;display:inline-block}
+#tip .tr .vv{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+#tip .sm{color:var(--muted);font-size:12px;margin-top:4px}
+</style>
+
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow" id="eyebrow">Гоу-лист сети · 4 ресторана</div>
+      <h1>Гоу-лист <span class="till" id="h1till">до 30.09.2026</span></h1>
+      <p class="lede">Как продаются позиции гоу-листа и кто из официантов продаёт их лучше, по данным Mozg. Период и сам гоу-лист выбираются ниже.</p>
+    </div>
+    <div class="sync">
+      <span class="pill" id="pill" data-s="loading"><span class="dot"></span><span id="pillText">Подключаюсь к Mozg…</span></span>
+      <button class="btn primary" id="retryBtn" type="button" hidden>Дозагрузить</button>
+      <button class="btn" id="refresh" type="button" hidden>Обновить</button>
+      <p class="msg" id="msg"></p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Период отчёта">
+    <label class="ctl" for="fDeadline"><span class="cap">Гоу-лист</span>
+      <span class="field"><select id="fDeadline"></select></span>
+    </label>
+    <div class="ctl"><span class="cap" id="pcap">Период отчёта</span>
+      <div class="pchips" id="pChips" role="group" aria-labelledby="pcap"></div>
+    </div>
+    <div class="ctl"><span class="cap" id="dcap">Подразделения</span>
+      <div class="pchips" id="dChips" role="group" aria-labelledby="dcap"></div>
+    </div>
+    <form class="ctl" id="customForm">
+      <span class="cap">Даты отчёта</span>
+      <span class="dates">
+        <input type="date" id="pFrom" aria-label="Начало периода" required>
+        <span class="sep">—</span>
+        <input type="date" id="pTo" aria-label="Конец периода" required>
+        <button class="btn primary" type="submit">Показать</button>
+      </span>
+    </form>
+    <div class="pnote" id="pNote"></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Раздел">
+    <button class="tab" role="tab" type="button" id="tabItems" aria-controls="paneItems">Позиции гоу-листа</button>
+    <button class="tab" role="tab" type="button" id="tabWaiters" aria-controls="paneWaiters">Рейтинг официантов</button>
+  </div>
+
+  <nav class="filters" id="restSeg" aria-label="Ресторан"></nav>
+
+  <div class="pane" id="paneWaiters" role="tabpanel" aria-labelledby="tabWaiters" hidden>
+    <section class="kpis" id="wKpis" aria-label="Итоги по официантам"></section>
+    <div class="hd wsub"><h2 id="wCardsTitle">Рестораны</h2><span class="note" id="wCardsNote"></span></div>
+    <section class="wcards" id="wCards"></section>
+    <section class="card" id="wTableCard">
+      <div class="hd">
+        <h2 id="wTitle">Рейтинг официантов</h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="note" id="wCount"></span>
+          <button class="btn" id="wExportBtn" type="button" hidden>Скачать CSV</button>
+        </div>
+      </div>
+      <div class="rankbar">
+        <span class="cap" id="wRankCap">Рейтинг по</span>
+        <div class="pchips" id="wRankSeg" role="group" aria-labelledby="wRankCap"></div>
+      </div>
+      <div class="tools">
+        <label class="field search" for="wq">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          <input id="wq" type="search" placeholder="Найти сотрудника" autocomplete="off">
+        </label>
+        <label class="check" for="wHide"><input type="checkbox" id="wHide"> Скрыть сотрудников без продаж гоу-листа</label>
+      </div>
+      <div class="tablewrap"><table class="main wt" id="wTbl"><thead id="wHead"></thead><tbody id="wBody"></tbody></table></div>
+      <p class="tfoot-note" id="wNote"></p>
+    </section>
+  </div>
+
+  <div class="pane" id="paneItems" role="tabpanel" aria-labelledby="tabItems">
+  <section class="kpis" id="kpis" aria-label="Итоги"></section>
+
+  <section class="grid2 wide-l">
+    <article class="card">
+      <div class="hd"><h2>Рестораны</h2><span class="note" id="restNote">сентябрь</span></div>
+      <div class="tw"><table class="rt" id="restTbl"></table></div>
+    </article>
+    <article class="card">
+      <div class="hd"><h2>Доля гоу-листа в выручке по дням</h2><span class="note" id="lineNote"></span></div>
+      <div class="legend" id="lineLegend"></div>
+      <div class="chart" id="line"></div>
+    </article>
+  </section>
+
+  <section class="grid2 even">
+    <article class="card">
+      <div class="hd"><h2>Выручка по группам меню</h2><span class="note" id="barNote">нажмите, чтобы открыть позиции</span></div>
+      <div class="bars" id="bars"></div>
+    </article>
+    <article class="card">
+      <div class="hd"><h2 id="mvTitle">Что изменилось после старта</h2><span class="note">продажи на 100 гостей</span></div>
+      <div class="movers" id="movers"></div>
+    </article>
+  </section>
+
+  <section class="card" id="tableCard">
+    <div class="hd">
+      <h2>Все позиции гоу-листа</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="note" id="count"></span>
+        <button class="btn" id="exportBtn" type="button" hidden>Скачать CSV</button>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="field search" for="q">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+        <input id="q" type="search" placeholder="Найти позицию" autocomplete="off">
+      </label>
+      <label class="field" for="fGroup"><select id="fGroup" aria-label="Группа меню"></select></label>
+      <label class="field" for="fStart"><select id="fStart" aria-label="Дата старта"></select></label>
+      <button class="linkbtn" id="reset" type="button" hidden>Сбросить</button>
+    </div>
+    <div class="fchips" id="chips" role="group" aria-label="Динамика"></div>
+    <div class="tablewrap"><table class="main" id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <p class="tfoot-note" id="tnote"></p>
+  </section>
+  </div>
+
+  <footer class="notes" id="notes"></footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const CFG = { server:"MCP Mozg", tool:"sales_query", prefKey:"golist-prefs-v2", cachePrefix:"golist-cache-v3|" };
+const RESTS = [
+  {name:"Диди",   id:"archive-rest-1", c:"var(--s0)"},
+  {name:"Меоре",  id:"archive-rest-2", c:"var(--s1)"},
+  {name:"Центр",  id:"archive-rest-3", c:"var(--s2)"},
+  {name:"Романи", id:"archive-rest-4", c:"var(--s3)"}
+];
+const DATA = {"groups":["Бакалея/гастрономия","Безалкогольная Гамарджоба","Варенье","Вина белые","Вина красные","Вина розовые","Винидзе для застолья","Вино Белое","Вино Игристое","Вино Красное","Вино Розовое","Вино Фирменное","Водка","Гарниры","Горячие блюда","Грузинские обеды","Десерты","Добавки","Домашние лимонады","Домашний грузинский чай","Закажи к чаю","Закуски п/ф","Компот","Коньяк","Молочные продукты","Морсы","Напитки б/а","Настойки","Настойки Онегин","Национальная выпечка","Обеды","Обеды весна","Пиво","Продать","Салаты","Согревающие напитки","Соусы и специи","Супы","Тайгастро","Туристы","Фаст меню","Фестиваль настоек 2026","Хинкали","Хинкали жареные","Хлебобулочные изделия","Холодные закуски","Чай","Чай зеленый","Чай черный","Чай, кофе","Чача","Чача-тайм коктейли","Чебуреки","Шашлыки и кебабы ресторан"],"items":["Аджапсандали","Аджика домашняя 45гр","Алазани нью 1,5л","Алазани нью 1л","Алазани нью 300мл","Алазани нью 500мл","Алазанские ягоды 1,7л","Алазанские ягоды 1000мл (большой)","Алазанские ягоды 500мл (маленький)","Апероли","Аркали","Асканели Артвайн Розе 150 мл","Асканели Артвайн Розе 750 мл","Асканели Киндзмараули 150 мл ","Асканели Киндзмараули 750 мл","Асканели Розе 150 мл","Асканели Розе 750 мл","Асканели Саперави 150 мл","Асканели Саперави 750 мл","Ассорти сыров","Атмис ","Ахали","Ахашени нью кр п/сл 150мл","Ахашени нью кр п/сл 750мл","Ачарули","Ачарули без щавеля","Бадри катами","Бадриджани","Базили 1л","Базили 500 мл","Барбарини 1,5л","Барбарини 1л","Барбарини 500мл","Батуми","Белуга 500мл","Белуга 50мл","Белуга 700мл","Бэбиа 1000 мл","Бэбиа 1700 мл","Бэбиа 500 мл","Вашли 1л ","Вашли 500мл ","Вино \"Дерево жизни\" гранат с айвой розовое п/сл 15","Вино \"Дерево жизни\" гранат с айвой розовое п/сл 30","Вино \"Дерево жизни\" гранат с айвой розовое п/сл 75","Вино Иджеван Арени кр. п/сл. 1,5 л","Вино Иджеван Гранатовое кр. п/сл. 0,75 л","Вино Иджеван Гранатовое кр. п/сл. 1,5 л","Вино Палавани Ахашени кр п/сл 150мл","Вино Палавани Ахашени кр п/сл 750мл","Вино Пиросмани Аладари бел п/сух 150мл","Вино Пиросмани Аладари бел п/сух 750мл","Вино Пиросмани Джорджиан Роял Вайн кр. п/сух.","Вино Розе Аладари п/сл 150мл","Вино Розе Аладари п/сл 750мл","Вино Розе Артвайн роз. сух. ТМ Бр.Асканели ","Вино Розе Джорджиан Роял Вайн роз.п/сух.","Вино Российское Шардоне Урбан Сан бел.сух.","Вино Супра Алазанская долина бел. п/сл.(серия Мами","Вино Супра Киндзмараули кр.п/сл.(серия Мамико) 202","Вино Хванчкара Джорджиан Роял Вайн кр. п/сл.","Вино игристое Гранат 150мл","Вино игристое Гранат 750мл","Виногради","Виноградная Водка Супра Золотая 50 мл","Виноградная Водка Супра Золотая 500 мл","Виноградная Водка Супра Серебрянная 50 мл","Виноградная Водка Супра Серебрянная 500 мл","Вода \"Супра\" газ 0,5л","Вода \"Супра\" не газ 0,5л","Вода Супра 0,5л газ.","Вода Супра 0,5л н/газ.","Водка Арктика 500мл","Водка Арктика 50мл","Водка Чайковский 500мл","Водка Чайковский 50мл","Водка Чайковский 700мл","Гранатовая аджика 45гр","Грузинский хлеб Шоти","Грузинский хлеб Шоти 0,5","Грузинское варенье Кизил 150гр.","Грузинское варенье Шелковица черная 150гр.","Дары Кахетии","Джорджиан Роял Вайнс Премиум Пиросмани 150 мл","Джорджиан Роял Вайнс Премиум Пиросмани 750 мл","Джорджиан Роял Вайнс Премиум Розе 150 мл","Джорджиан Роял Вайнс Премиум Розе 750 мл","Джугетия","Домашний морс из брусники 0,2л","Домашний морс из брусники 0,5л","Домашний морс из брусники 1,5л","Домашний морс из брусники 1л","Домашний морс из брусники 2л","Домашний морс из вишни 0,5л","Домашний морс из вишни 1л","Домашний морс из малины 0,5л","Домашний морс из малины 1л","Домашний морс из облепихи 0,2л","Домашний морс из облепихи 0,5л","Домашний морс из облепихи 1,5л","Домашний морс из облепихи 1л","Домашний морс из облепихи 2л","Домашний морс из черной смородины 0,5л","Домашний морс из черной смородины 1л","Дэда","Дюшбара","ЖАРЕНЫЕ Хинкали с клюквой","ЖАРЕНЫЕ хинкали Том-ям","ЖАРЕНЫЕ хинкали по-тбилисски с сыром","ЖАРЕНЫЕ хинкали с вишней ","ЖАРЕНЫЕ хинкали с грибами ","ЖАРЕНЫЕ хинкали с креветками","ЖАРЕНЫЕ хинкали с курицей","ЖАРЕНЫЕ хинкали с телятиной","ЖАРЕНЫЕ хинкали с ягненком","Жасминовый 1000мл (большой)","Жасминовый 500мл (маленький)","Жульенидзе","Зеленый Сенча 1000мл (большой)","Зеленый Сенча 1700мл ","Зеленый Сенча 500мл (маленький)","Иасмани","Иджеван Арени красное п/сл. 1,5л","Иджеван Арени красное п/сл. 150 мл","Иджеван Гранат красное п/сл. 1,5л","Иджеван Гранат красное п/сл. 150 мл","Инжирис","Казбек","Катмис","Квители","Кебаб из картофеля","Кебаб курица и грибы","Кебаб с курицей и сыром","Кебаб телятина","Колхида","Компот Иджеван Ассорти 1л","Компот Иджеван Гранат 1л","Конверти","Коньяк Асканели 3 года 500 мл","Коньяк Асканели 5 лет 500 мл","Кремами","Кукуруза ","Кутабы с сыром и зеленью","Кутаиси","Лаваш 80г","Лаваш Армянский","Лаваш п/ф","Лимон к чаю","Лобио","Лобио с говядиной","Малина-мята 1000мл (большой)","Малина-мята 1700мл ","Малина-мята 500мл (маленький)","Марани Твиши 150 мл","Марани Твиши 750 мл","Мацони с чесноком и зеленью 45гр","Мачахели","Мед","Мед к чаю","Милкис 200мл","Милкис 500мл","Молоко 250мл","Молоко к чаю","Молочный улун 1000мл (большой)","Молочный улун 1700мл ","Молочный улун 500мл (маленький)","Мороженое","Мцхета","Мята к чаю","Напиток Алое-Виноград 20мл","Напиток Алое-Виноград 250мл","Напиток Алое-Виноград 500мл","Напиток Алое-Виноград 50мл","Напиток Алоэ  Вера","Напиток Апельсин 250мл","Напиток Апельсин 500мл","Напиток Апельсин 50мл","Напиток Бергамот 250мл","Напиток Бергамот 500мл","Напиток Бергамот 50мл","Напиток Брусника 20мл","Напиток Брусника 250мл","Напиток Брусника 500мл","Напиток Брусника 50мл","Напиток Бузина-Яблоко 20мл","Напиток Бузина-Яблоко 250мл","Напиток Бузина-Яблоко 500мл","Напиток Бузина-Яблоко 50мл","Напиток Вишня 20мл","Напиток Вишня 250мл","Напиток Вишня 500мл","Напиток Вишня 50мл","Напиток Гранат-Барбарис 20мл","Напиток Гранат-Барбарис 250мл","Напиток Гранат-Барбарис 500мл","Напиток Гранат-Барбарис 50мл","Напиток Дыня 20мл","Напиток Дыня 250 мл","Напиток Дыня 500мл","Напиток Дыня 50мл","Напиток Жимолость 250мл","Напиток Жимолость 500мл","Напиток Жимолость 50мл","Напиток Земляника 20мл","Напиток Земляника 250мл","Напиток Земляника 500мл","Напиток Земляника 50мл","Напиток Каламанси 20мл","Напиток Каламанси 250мл","Напиток Каламанси 500мл","Напиток Каламанси 50мл","Напиток Киви 20мл","Напиток Киви 250мл","Напиток Киви 500мл","Напиток Киви 50мл","Напиток Кизил 20мл","Напиток Кизил 250мл","Напиток Кизил 500мл","Напиток Кизил 50мл","Напиток Клубника 250мл","Напиток Клубника 500мл","Напиток Клубника 50мл","Напиток Крыжовник-Шалфей 20мл","Напиток Крыжовник-Шалфей 250мл","Напиток Крыжовник-Шалфей 500мл","Напиток Крыжовник-Шалфей 50мл","Напиток Малина 20мл","Напиток Малина 250мл","Напиток Малина 500мл","Напиток Малина 50мл","Напиток Манго 20мл","Напиток Манго 250мл","Напиток Манго 500мл","Напиток Манго 50мл","Напиток Манго-Ананас 250мл","Напиток Манго-Ананас 500мл","Напиток Манго-Ананас 50мл","Напиток Мандарин 20мл","Напиток Мандарин 250мл","Напиток Мандарин 500мл","Напиток Мандарин 50мл","Напиток Маракуя 20мл","Напиток Маракуя 250мл","Напиток Маракуя 500мл","Напиток Маракуя 50мл","Напиток Милкис 20мл","Напиток Милкис 250мл","Напиток Милкис 500мл","Напиток Милкис 50мл","Напиток Морошка 20мл","Напиток Морошка 250мл","Напиток Морошка 500мл","Напиток Морошка 50мл","Напиток Морошка-Яблоко 250мл","Напиток Морошка-Яблоко 500мл","Напиток Морошка-Яблоко 50мл","Напиток Облепиха-Зира 20мл","Напиток Облепиха-Зира 250мл","Напиток Облепиха-Зира 500мл","Напиток Облепиха-Зира 50мл","Напиток Рябина-малина 20мл","Напиток Рябина-малина 250мл","Напиток Рябина-малина 500мл","Напиток Рябина-малина 50мл","Напиток Фрутидзе 20мл","Напиток Фрутидзе 250мл","Напиток Фрутидзе 500мл","Напиток Фрутидзе 50мл","Наполеонидзе","Наринджи","Наршараб 45гр","Настойка Онегин Курага 500мл","Нино","Нэсви 1л","Нэсви 300мл","Нэсви 500мл","Обед_Ачарули Садили","Обед_Дэда ","Оджахури c курицей","Оджахури с курицей","Оджахури со свининой","Пеновани Гогра","Пеновани Пури","Пеновани марцви","Пиво Крушовице Светлое 0,33 л безалк.","Пиво Стелла Артуа 0,5л безалк.","Пино Коллади","Пюре картофельное","Сагареджо 1л","Сагареджо 500 мл","Садили Гули","Садили Дзала","Садили Мзиани","Садили Накроба","Сакварели 1,5л","Сакварели 1л","Сакварели 300мл","Сакварели 500мл","Сванская соль 15гр","Сет Борджгали","Сет Корабль Арго","Сливани 1000 мл","Сметана","Сметана 45 гр","Солнце Грузии 1,7л","Солнце Грузии 1000мл (большой)","Солнце Грузии 500мл (маленький)","Сололаки","Сололаки катами","Сололаки креветидзе","Соус Сацебели 45гр","Соус для шашлыка 45гр","Соус медово-горчичный 45гр","Соус чесночный 45гр","Супра Арени красное сух. 300 мл","Супра Арени красное сух. 750 мл","Супра Гранатовое п/сл. 150 мл","Супра Гранатовое п/сл. 300 мл","Супра Гранатовое п/сл. 750 мл","Супра Кангун белое сух. 150 мл","Супра Кангун белое сух. 300 мл","Супра Кангун белое сух. 750 мл","Супра светлое 0,5 л","Супра светлое 1 л","Супра темное 0,5 л","Супра темное 1 л","Сухари для цезаридзе 50гр","Сухари к супам 25гр","Тамина","Татишвили","Тбикели 1000мл (большой)","Тбилиси Бриз 1л","Тбилиси Бриз 500 мл","Терпкий гранат 1,7л","Терпкий гранат 1000мл (большой)","Терпкий гранат 500мл (маленький)","Тифлис","Ткемали из зеленой алычи 45гр","Ткемали из красной алычи 45гр","Торнике","Туристы Супра Кангун белое сух. 150 мл","Фанагория Особая 50 мл.","Фанагория Особая 500 мл","Фаст меню_ Кебаб курица и грибы","Хайболи","Хапи","Хачапури Натекхи","Хачапури по-аджарски","Хачапури по-мегрельски","Хинкали Рафаэлошвили","Хинкали Том-ям","Хинкали по-тбилисски с сыром","Хинкали с вишней","Хинкали с грибами ","Хинкали с клюквой","Хинкали с креветками","Хинкали с курицей","Хинкали с телятиной","Хинкали с телятиной и свининой","Хинкали с яблоком","Хинкали с ягненком","Царцки","Цители","Цхели Хорци","Чай Горное молоко 1,7л","Чай Горное молоко 1000мл (большой)","Чай Кавказский пленник 1000мл (большой)","Чай Малина мята ","Чай зеленый 1000мл","Чай зеленый Сенча","Чай с чабрецом 1000мл (большой)","Чай с чабрецом 1700мл ","Чай с чабрецом 500мл (маленький)","Чай черный 1000мл","Чай черный 1700мл","Чай черный Ассам ","Чайный набор","Чахохбили","Чебурек с телятиной и сыром","Чебурек с ягненком","Черный Ассам 1000мл (большой)","Черный Ассам 1700мл ","Черный Ассм 500мл (маленький)","Чихиртма","Чкмерули","Чолоки 1,5л","Чолоки 1л","Чолоки 500мл","Шами ломи","Шатили","Шашлык из курицы","Шашлык из свинины","Шведская смесь 1000мл (большой)","Шоколадная колбаса","Эрл Грей 1000мл (большой)","Эрл Грей 1700мл","Эрл Грей 500мл (маленький)"],"rows":[[3,45,0,"2026-08-01","2026-08-31"],[3,45,0,"2025-11-01","2025-12-31"],[2,45,0,"2026-09-01","2026-09-26"],[2,45,0,"2025-12-01","2026-01-31"],[1,45,0,"2026-09-01","2026-09-26"],[2,45,0,"2026-03-01","2026-03-31"],[0,45,0,"2026-09-01","2026-09-26"],[1,45,0,"2026-01-01","2026-05-01"],[3,45,0,"2026-01-01","2026-02-28"],[1,45,0,"2025-11-01","2025-12-03"],[3,45,0,"2026-09-01","2026-09-26"],[0,36,1,"2026-09-01","2026-09-26"],[3,36,1,"2026-03-01","2026-04-30"],[3,36,1,"2025-11-01","2025-12-31"],[2,36,1,"2026-03-01","2026-03-31"],[1,36,1,"2026-09-01","2026-09-26"],[2,36,1,"2026-09-01","2026-09-26"],[2,36,1,"2025-12-01","2026-01-31"],[3,36,1,"2026-01-01","2026-02-28"],[3,36,1,"2026-06-01","2026-09-26"],[2,36,1,"2026-05-01","2026-05-31"],[1,36,1,"2025-11-01","2025-12-03"],[0,36,1,"2026-08-01","2026-08-31"],[3,36,1,"2026-05-01","2026-05-31"],[1,36,1,"2026-01-01","2026-05-01"],[0,36,1,"2026-04-01","2026-05-31"],[2,18,2,"2026-03-01","2026-03-31"],[3,18,3,"2026-01-01","2026-02-28"],[1,18,3,"2026-01-01","2026-05-31"],[2,18,3,"2026-08-01","2026-08-31"],[3,18,3,"2026-06-01","2026-09-15"],[2,18,3,"2026-03-01","2026-03-31"],[2,18,3,"2025-12-01","2026-01-31"],[2,18,3,"2026-05-01","2026-05-31"],[3,18,3,"2026-05-01","2026-05-31"],[1,18,3,"2026-07-01","2026-09-26"],[3,18,3,"2025-11-01","2025-12-31"],[3,18,3,"2026-03-01","2026-04-30"],[0,18,3,"2026-08-01","2026-09-26"],[2,18,4,"2026-05-01","2026-05-31"],[3,18,5,"2026-03-01","2026-04-30"],[0,18,5,"2026-08-01","2026-09-26"],[3,18,5,"2026-01-01","2026-02-28"],[2,18,5,"2026-08-01","2026-08-31"],[3,18,5,"2026-06-01","2026-09-15"],[2,18,5,"2026-03-01","2026-03-31"],[2,18,5,"2025-12-01","2026-01-31"],[3,18,5,"2025-11-01","2025-12-31"],[2,18,5,"2026-05-01","2026-05-31"],[0,18,5,"2026-04-01","2026-05-31"],[3,18,5,"2026-05-01","2026-05-31"],[1,18,5,"2026-07-01","2026-09-26"],[1,18,5,"2026-01-01","2026-05-01"],[1,19,6,"2026-02-28","2026-05-01"],[0,19,6,"2026-08-01","2026-08-31"],[1,19,7,"2026-07-01","2026-09-26"],[1,19,7,"2026-01-01","2026-05-31"],[3,19,7,"2026-05-01","2026-05-31"],[2,19,7,"2026-08-01","2026-08-31"],[0,19,7,"2026-08-01","2026-08-31"],[3,19,7,"2026-03-01","2026-04-30"],[3,19,7,"2026-06-01","2026-09-15"],[0,19,7,"2026-04-01","2026-05-31"],[3,19,7,"2026-01-01","2026-02-28"],[3,19,7,"2025-11-01","2025-12-31"],[0,19,8,"2026-06-01","2026-06-30"],[1,1,9,"2026-01-01","2026-09-26"],[3,1,9,"2026-03-01","2026-04-30"],[2,1,9,"2025-12-01","2026-01-31"],[3,1,9,"2025-11-01","2025-12-31"],[2,1,9,"2026-08-01","2026-08-31"],[3,1,9,"2026-01-01","2026-02-28"],[3,1,9,"2026-06-01","2026-09-15"],[3,1,9,"2026-05-01","2026-05-31"],[0,34,10,"2026-09-04","2026-09-26"],[3,34,10,"2025-11-01","2025-12-31"],[3,34,10,"2026-09-04","2026-09-26"],[1,34,10,"2026-01-01","2026-05-31"],[3,34,10,"2026-05-01","2026-05-31"],[3,34,10,"2026-08-01","2026-08-31"],[1,34,10,"2026-09-04","2026-09-26"],[3,34,10,"2026-03-01","2026-04-30"],[2,34,10,"2026-09-01","2026-09-26"],[1,34,10,"2025-11-01","2025-12-03"],[3,34,10,"2026-01-01","2026-02-28"],[3,33,11,"2026-03-01","2026-04-30"],[3,33,12,"2026-03-01","2026-04-30"],[1,9,13,"2026-09-01","2026-09-26"],[0,9,13,"2026-09-01","2026-09-26"],[3,9,13,"2026-09-01","2026-09-26"],[2,9,13,"2026-09-01","2026-09-26"],[2,9,14,"2026-09-01","2026-09-26"],[1,9,14,"2026-09-01","2026-09-26"],[0,9,14,"2026-09-01","2026-09-26"],[3,9,14,"2026-09-01","2026-09-26"],[3,10,15,"2025-11-01","2025-12-31"],[2,10,15,"2026-03-01","2026-03-31"],[2,10,15,"2026-05-01","2026-05-31"],[2,10,16,"2025-12-01","2026-01-31"],[2,10,16,"2026-05-01","2026-05-31"],[3,10,16,"2025-11-01","2025-12-31"],[0,10,16,"2026-06-01","2026-06-30"],[3,10,16,"2026-01-01","2026-02-28"],[0,10,16,"2026-04-01","2026-05-31"],[2,10,16,"2026-03-01","2026-03-31"],[3,9,17,"2026-09-01","2026-09-26"],[2,9,17,"2026-09-01","2026-09-26"],[1,9,17,"2026-09-01","2026-09-26"],[0,9,17,"2026-09-01","2026-09-26"],[2,9,18,"2026-09-01","2026-09-26"],[1,9,18,"2026-09-01","2026-09-26"],[0,9,18,"2026-09-01","2026-09-26"],[3,9,18,"2026-09-01","2026-09-26"],[2,45,19,"2025-12-01","2026-01-31"],[3,45,19,"2026-01-01","2026-02-28"],[3,45,19,"2025-11-01","2025-12-31"],[3,51,20,"2026-09-01","2026-09-26"],[2,51,20,"2026-09-01","2026-09-26"],[1,51,20,"2026-09-01","2026-09-26"],[0,51,20,"2026-09-01","2026-09-26"],[1,45,21,"2026-04-01","2026-05-31"],[2,45,21,"2026-05-01","2026-05-31"],[3,45,21,"2026-03-01","2026-04-30"],[3,45,21,"2026-05-01","2026-05-31"],[3,45,21,"2026-01-01","2026-02-28"],[2,45,21,"2026-08-01","2026-08-31"],[3,45,21,"2025-11-01","2025-12-31"],[2,45,21,"2025-12-01","2026-01-31"],[3,9,22,"2026-09-01","2026-09-26"],[2,9,22,"2026-09-01","2026-09-26"],[1,9,22,"2026-09-01","2026-09-26"],[0,9,22,"2026-09-01","2026-09-26"],[1,9,23,"2026-09-01","2026-09-26"],[0,9,23,"2026-09-01","2026-09-26"],[3,9,23,"2026-09-01","2026-09-26"],[2,9,23,"2026-09-01","2026-09-26"],[3,37,24,"2026-05-01","2026-05-31"],[2,37,24,"2026-08-01","2026-08-31"],[1,37,24,"2025-11-01","2025-12-03"],[3,37,24,"2025-11-01","2025-12-31"],[3,37,24,"2026-02-01","2026-02-28"],[2,37,24,"2025-12-01","2026-01-31"],[1,37,24,"2026-01-01","2026-05-31"],[3,37,24,"2026-03-01","2026-04-30"],[3,37,25,"2025-11-01","2025-12-31"],[1,37,25,"2026-01-09","2026-03-01"],[3,37,25,"2026-02-01","2026-02-28"],[3,37,25,"2026-05-01","2026-05-31"],[2,14,26,"2026-08-01","2026-08-31"],[3,45,27,"2026-09-01","2026-09-26"],[3,45,27,"2026-08-01","2026-08-31"],[2,45,27,"2026-09-01","2026-09-26"],[1,45,27,"2026-09-01","2026-09-26"],[0,45,27,"2026-09-01","2026-09-26"],[0,18,28,"2026-04-01","2026-05-31"],[3,18,28,"2026-06-01","2026-09-15"],[0,18,29,"2026-04-01","2026-05-31"],[3,18,29,"2026-06-01","2026-09-15"],[2,18,30,"2026-03-01","2026-03-31"],[2,18,31,"2026-03-01","2026-03-31"],[0,18,32,"2026-08-01","2026-08-31"],[2,18,32,"2026-03-01","2026-03-31"],[3,34,33,"2025-11-01","2025-12-31"],[1,34,33,"2026-01-01","2026-05-31"],[3,34,33,"2026-05-01","2026-05-31"],[3,34,33,"2026-03-01","2026-04-30"],[1,34,33,"2025-11-01","2025-12-03"],[3,34,33,"2026-01-01","2026-02-28"],[2,12,34,"2026-05-01","2026-05-31"],[0,12,35,"2026-06-01","2026-06-30"],[2,12,35,"2026-05-01","2026-05-31"],[0,12,36,"2026-06-01","2026-06-30"],[0,19,37,"2026-08-01","2026-08-31"],[0,19,37,"2026-06-01","2026-06-30"],[0,19,37,"2026-04-01","2026-05-31"],[1,19,37,"2026-07-01","2026-09-26"],[2,19,37,"2026-08-01","2026-08-31"],[3,19,37,"2026-06-01","2026-09-15"],[0,19,38,"2026-08-01","2026-08-31"],[0,19,39,"2026-06-01","2026-06-30"],[3,18,40,"2025-11-01","2025-12-31"],[0,18,40,"2026-04-01","2026-05-31"],[1,18,40,"2026-01-01","2026-05-01"],[3,18,40,"2026-01-01","2026-02-28"],[2,18,40,"2025-12-01","2026-01-31"],[2,18,41,"2025-12-01","2026-01-31"],[0,18,41,"2026-04-01","2026-05-31"],[3,18,41,"2025-11-01","2025-12-31"],[1,18,41,"2026-01-01","2026-05-01"],[3,18,41,"2026-01-01","2026-02-28"],[3,11,42,"2026-09-01","2026-09-26"],[1,11,42,"2026-09-01","2026-09-26"],[2,11,42,"2026-09-01","2026-09-26"],[0,11,42,"2026-09-01","2026-09-26"],[1,11,43,"2026-09-01","2026-09-26"],[2,11,43,"2026-09-01","2026-09-26"],[0,11,43,"2026-09-01","2026-09-26"],[3,11,43,"2026-09-01","2026-09-26"],[1,11,44,"2026-09-01","2026-09-26"],[2,11,44,"2026-09-01","2026-09-26"],[0,11,44,"2026-09-01","2026-09-26"],[3,11,44,"2026-09-01","2026-09-26"],[3,8,61,"2026-09-01","2026-09-26"],[0,8,61,"2026-09-01","2026-09-26"],[2,8,61,"2026-09-01","2026-09-26"],[1,8,61,"2026-09-01","2026-09-26"],[3,8,62,"2026-09-01","2026-09-26"],[0,8,62,"2026-09-01","2026-09-26"],[2,8,62,"2026-09-01","2026-09-26"],[1,8,62,"2026-09-01","2026-09-26"],[3,4,45,"2026-05-01","2026-05-31"],[3,4,46,"2026-05-01","2026-05-31"],[3,4,47,"2026-05-01","2026-05-31"],[1,4,47,"2026-04-01","2026-05-31"],[1,4,47,"2026-02-28","2026-03-31"],[3,9,48,"2026-09-01","2026-09-26"],[2,9,48,"2026-09-01","2026-09-26"],[1,9,48,"2026-09-01","2026-09-26"],[0,9,48,"2026-09-01","2026-09-26"],[0,9,49,"2026-09-01","2026-09-26"],[3,9,49,"2026-09-01","2026-09-26"],[2,9,49,"2026-09-01","2026-09-26"],[1,9,49,"2026-09-01","2026-09-26"],[2,7,50,"2026-09-01","2026-09-26"],[1,7,50,"2026-09-01","2026-09-26"],[0,7,50,"2026-09-01","2026-09-26"],[3,7,50,"2026-09-01","2026-09-26"],[3,7,51,"2026-09-01","2026-09-26"],[2,7,51,"2026-09-01","2026-09-26"],[1,7,51,"2026-09-01","2026-09-26"],[0,7,51,"2026-09-01","2026-09-26"],[3,4,52,"2026-01-01","2026-02-28"],[2,10,53,"2026-08-01","2026-08-31"],[1,10,53,"2026-07-01","2026-09-26"],[3,10,54,"2026-06-01","2026-09-15"],[2,10,54,"2026-08-01","2026-08-31"],[1,10,54,"2026-07-01","2026-09-26"],[3,5,55,"2026-05-01","2026-05-31"],[3,5,56,"2026-01-01","2026-02-28"],[3,3,57,"2026-06-01","2026-09-15"],[3,3,58,"2025-11-01","2025-12-31"],[3,4,59,"2025-11-01","2025-12-31"],[3,4,60,"2026-05-01","2026-05-31"],[3,51,63,"2026-09-01","2026-09-26"],[2,51,63,"2026-09-01","2026-09-26"],[1,51,63,"2026-09-01","2026-09-26"],[0,51,63,"2026-09-01","2026-09-26"],[2,50,64,"2026-09-01","2026-09-26"],[0,50,64,"2026-09-01","2026-09-26"],[3,50,64,"2026-09-01","2026-09-26"],[1,50,64,"2026-09-01","2026-09-26"],[2,50,65,"2026-09-01","2026-09-26"],[0,50,65,"2026-09-01","2026-09-26"],[3,50,65,"2026-09-01","2026-09-26"],[1,50,65,"2026-09-01","2026-09-26"],[2,50,66,"2026-09-01","2026-09-26"],[0,50,66,"2026-09-01","2026-09-26"],[3,50,66,"2026-09-01","2026-09-26"],[1,50,66,"2026-09-01","2026-09-26"],[2,50,67,"2026-09-01","2026-09-26"],[0,50,67,"2026-09-01","2026-09-26"],[3,50,67,"2026-09-01","2026-09-26"],[1,50,67,"2026-09-01","2026-09-26"],[1,26,68,"2026-01-01","2026-05-31"],[2,26,68,"2026-08-01","2026-08-31"],[3,26,68,"2026-03-01","2026-04-30"],[3,26,68,"2026-06-01","2026-09-15"],[3,26,68,"2025-11-01","2025-12-31"],[1,26,68,"2026-07-01","2026-09-26"],[3,26,68,"2026-05-01","2026-05-31"],[3,26,69,"2026-05-01","2026-05-31"],[1,26,69,"2026-01-01","2026-05-31"],[3,26,69,"2026-03-01","2026-04-30"],[3,26,69,"2026-06-01","2026-09-15"],[3,26,69,"2025-11-01","2025-12-31"],[1,26,69,"2026-07-01","2026-09-26"],[3,26,70,"2025-11-01","2025-12-31"],[2,26,70,"2025-11-01","2025-12-03"],[1,26,70,"2025-11-01","2025-12-03"],[0,26,70,"2026-04-01","2026-09-26"],[3,26,70,"2026-01-01","2026-02-28"],[1,26,71,"2026-01-01","2026-03-31"],[2,26,71,"2026-08-01","2026-08-31"],[3,26,71,"2025-11-01","2025-12-31"],[2,26,71,"2025-11-01","2025-12-03"],[1,26,71,"2025-11-01","2025-12-03"],[0,26,71,"2026-04-01","2026-09-26"],[3,26,71,"2026-01-01","2026-02-28"],[3,12,72,"2026-03-01","2026-05-31"],[2,12,72,"2026-05-01","2026-05-31"],[3,12,73,"2026-03-01","2026-05-31"],[2,12,73,"2026-05-01","2026-05-31"],[0,12,73,"2026-08-01","2026-08-31"],[1,12,74,"2026-01-01","2026-03-01"],[3,12,74,"2025-11-01","2025-12-31"],[0,12,74,"2026-06-01","2026-06-30"],[0,12,74,"2026-04-01","2026-05-31"],[3,12,74,"2026-01-01","2026-02-28"],[2,12,74,"2025-12-01","2026-01-31"],[2,12,74,"2026-05-01","2026-05-31"],[2,12,75,"2026-05-01","2026-05-31"],[0,12,75,"2026-04-01","2026-05-31"],[3,12,75,"2026-01-01","2026-02-28"],[0,12,75,"2026-08-01","2026-08-31"],[2,12,75,"2025-12-01","2026-01-31"],[0,12,75,"2026-06-01","2026-06-30"],[1,12,75,"2026-01-01","2026-03-01"],[3,12,75,"2025-11-01","2025-12-31"],[0,12,76,"2026-04-01","2026-05-31"],[3,12,76,"2026-01-01","2026-02-28"],[1,12,76,"2026-01-01","2026-02-28"],[2,12,76,"2026-05-01","2026-05-31"],[1,36,77,"2026-09-01","2026-09-26"],[1,36,77,"2026-01-01","2026-05-01"],[3,36,77,"2026-03-01","2026-04-30"],[2,36,77,"2026-09-01","2026-09-26"],[3,36,77,"2025-11-01","2025-12-31"],[0,36,77,"2026-08-01","2026-08-31"],[3,36,77,"2026-09-01","2026-09-26"],[1,36,77,"2025-11-01","2025-12-03"],[2,36,77,"2025-12-01","2026-01-31"],[3,36,77,"2026-01-01","2026-02-28"],[2,36,77,"2026-03-01","2026-03-31"],[0,36,77,"2026-09-01","2026-09-26"],[3,29,78,"2026-01-01","2026-02-28"],[3,29,78,"2026-08-01","2026-08-31"],[2,29,78,"2026-08-01","2026-08-31"],[1,29,78,"2026-01-01","2026-05-01"],[2,29,78,"2026-09-01","2026-09-26"],[0,29,78,"2026-09-01","2026-09-26"],[1,29,78,"2025-11-01","2025-12-03"],[3,29,78,"2026-03-01","2026-05-31"],[3,29,78,"2026-09-01","2026-09-26"],[1,29,78,"2026-09-01","2026-09-26"],[3,29,78,"2025-11-01","2025-12-31"],[2,29,78,"2025-12-01","2026-01-31"],[2,29,78,"2026-05-01","2026-05-31"],[2,29,79,"2026-08-01","2026-08-31"],[2,29,79,"2026-09-01","2026-09-26"],[0,29,79,"2026-09-01","2026-09-26"],[3,29,79,"2026-09-01","2026-09-26"],[1,29,79,"2026-09-01","2026-09-26"],[0,2,80,"2026-04-01","2026-05-31"],[0,2,81,"2026-04-01","2026-05-31"],[2,45,82,"2025-11-01","2025-12-03"],[1,45,82,"2026-01-01","2026-05-31"],[3,45,82,"2026-03-01","2026-04-30"],[2,45,82,"2026-03-01","2026-03-31"],[2,45,82,"2026-08-01","2026-08-31"],[1,45,82,"2025-11-01","2025-12-03"],[3,45,82,"2026-05-01","2026-05-31"],[2,45,82,"2026-05-01","2026-05-31"],[3,45,82,"2025-11-01","2025-12-03"],[1,9,83,"2026-09-01","2026-09-26"],[0,9,83,"2026-09-01","2026-09-26"],[3,9,83,"2026-09-01","2026-09-26"],[2,9,83,"2026-09-01","2026-09-26"],[1,9,84,"2026-09-01","2026-09-26"],[0,9,84,"2026-09-01","2026-09-26"],[3,9,84,"2026-09-01","2026-09-26"],[2,9,84,"2026-09-01","2026-09-26"],[3,10,85,"2025-11-01","2025-12-31"],[2,10,85,"2026-05-01","2026-05-31"],[0,10,85,"2026-06-01","2026-09-26"],[1,10,85,"2026-07-01","2026-09-26"],[2,10,85,"2026-03-01","2026-03-31"],[3,10,85,"2026-03-01","2026-04-30"],[2,10,85,"2026-08-01","2026-08-31"],[3,10,86,"2026-03-01","2026-04-30"],[2,10,86,"2025-12-01","2026-01-31"],[3,10,86,"2026-05-01","2026-05-31"],[3,10,86,"2025-11-01","2025-12-31"],[2,10,86,"2026-05-01","2026-05-31"],[0,10,86,"2026-06-01","2026-09-26"],[2,10,86,"2026-03-01","2026-03-31"],[2,10,86,"2026-08-01","2026-08-31"],[1,10,86,"2026-01-01","2026-09-26"],[0,10,86,"2026-04-01","2026-05-31"],[3,10,86,"2026-06-01","2026-09-15"],[3,14,87,"2025-11-01","2025-12-31"],[3,14,87,"2026-01-01","2026-02-28"],[2,14,87,"2025-12-01","2026-01-31"],[1,14,87,"2026-01-01","2026-05-01"],[1,14,87,"2025-11-01","2025-12-03"],[2,25,88,"2026-05-01","2026-05-31"],[1,25,89,"2025-11-01","2025-12-03"],[3,25,89,"2025-11-01","2025-12-31"],[3,25,89,"2026-01-01","2026-02-28"],[1,25,89,"2026-01-01","2026-03-31"],[0,25,89,"2026-04-01","2026-09-26"],[2,25,89,"2026-05-01","2026-05-31"],[2,25,89,"2025-11-01","2025-12-03"],[3,25,90,"2025-11-01","2025-12-31"],[1,25,90,"2026-01-01","2026-03-31"],[3,25,91,"2026-03-01","2026-04-30"],[2,25,91,"2025-11-01","2025-12-03"],[2,25,91,"2026-08-01","2026-08-31"],[1,25,91,"2025-11-01","2025-12-03"],[3,25,91,"2025-11-01","2025-12-31"],[3,25,91,"2026-06-01","2026-09-15"],[3,25,91,"2026-01-01","2026-02-28"],[0,25,91,"2026-08-01","2026-09-26"],[3,25,91,"2026-05-01","2026-05-31"],[1,25,91,"2026-01-01","2026-05-31"],[2,25,91,"2026-05-01","2026-05-31"],[1,25,91,"2026-07-01","2026-09-26"],[3,25,92,"2025-11-01","2025-12-31"],[3,25,93,"2025-11-01","2025-12-31"],[3,25,93,"2026-01-01","2026-02-28"],[1,25,94,"2026-01-01","2026-03-01"],[3,25,94,"2026-01-01","2026-02-28"],[3,25,94,"2026-03-01","2026-04-30"],[3,25,94,"2025-11-01","2025-12-31"],[0,25,95,"2026-08-01","2026-09-26"],[2,25,96,"2026-08-01","2026-08-31"],[3,25,96,"2026-06-01","2026-09-15"],[3,25,96,"2026-05-01","2026-05-31"],[3,25,96,"2026-03-01","2026-04-30"],[2,25,97,"2026-05-01","2026-05-31"],[2,25,98,"2026-05-01","2026-05-31"],[0,25,98,"2026-04-01","2026-09-26"],[3,25,98,"2025-11-01","2025-12-31"],[3,25,98,"2026-01-01","2026-02-28"],[1,25,98,"2026-01-01","2026-03-31"],[2,25,98,"2025-11-01","2025-12-03"],[1,25,98,"2025-11-01","2025-12-03"],[1,25,99,"2026-01-01","2026-03-31"],[3,25,100,"2026-06-01","2026-09-15"],[3,25,100,"2026-05-01","2026-05-31"],[3,25,100,"2026-03-01","2026-04-30"],[2,25,100,"2025-11-01","2025-12-03"],[1,25,100,"2025-11-01","2025-12-03"],[2,25,100,"2026-05-01","2026-05-31"],[1,25,100,"2026-01-01","2026-05-31"],[0,25,100,"2026-04-01","2026-09-26"],[3,25,100,"2025-11-01","2025-12-31"],[3,25,100,"2026-01-01","2026-02-28"],[1,25,100,"2026-07-01","2026-09-26"],[2,25,100,"2026-08-01","2026-08-31"],[3,25,101,"2025-11-01","2025-12-31"],[1,25,102,"2026-03-16","2026-04-30"],[3,25,103,"2026-06-01","2026-09-15"],[1,25,103,"2026-04-01","2026-05-31"],[1,25,103,"2026-07-01","2026-09-26"],[3,25,103,"2026-03-01","2026-04-30"],[2,25,103,"2026-08-01","2026-08-31"],[3,25,103,"2026-05-01","2026-05-31"],[1,37,104,"2026-01-01","2026-05-31"],[2,37,104,"2026-03-01","2026-03-31"],[2,37,104,"2026-08-01","2026-08-31"],[0,37,104,"2026-09-01","2026-09-26"],[3,37,104,"2026-02-01","2026-02-28"],[3,37,104,"2026-03-01","2026-04-30"],[3,37,104,"2026-05-01","2026-05-31"],[3,37,104,"2026-08-01","2026-08-31"],[3,37,104,"2026-09-01","2026-09-26"],[1,37,104,"2025-11-01","2025-12-03"],[3,37,104,"2025-11-01","2025-12-31"],[2,37,104,"2026-09-01","2026-09-26"],[1,37,104,"2026-09-01","2026-09-26"],[2,37,104,"2025-12-01","2026-01-31"],[3,37,105,"2026-08-01","2026-08-31"],[1,37,105,"2026-01-01","2026-05-01"],[3,37,105,"2026-02-01","2026-02-28"],[3,37,105,"2026-09-01","2026-09-26"],[2,37,105,"2026-03-01","2026-03-31"],[1,37,105,"2025-11-01","2025-12-03"],[2,37,105,"2026-09-01","2026-09-26"],[3,37,105,"2025-11-01","2025-12-31"],[1,37,105,"2026-09-01","2026-09-26"],[2,37,105,"2025-12-01","2026-01-31"],[0,37,105,"2026-09-01","2026-09-26"],[3,43,108,"2026-03-01","2026-04-30"],[2,43,108,"2026-03-01","2026-03-31"],[0,43,108,"2026-04-01","2026-09-26"],[2,43,108,"2026-08-01","2026-08-31"],[3,43,109,"2026-01-01","2026-02-28"],[3,43,109,"2025-11-01","2025-12-31"],[1,43,109,"2025-11-01","2025-12-03"],[2,43,109,"2025-12-01","2026-01-31"],[1,43,110,"2026-06-01","2026-09-26"],[3,43,110,"2026-03-01","2026-04-30"],[2,43,110,"2026-03-01","2026-03-31"],[0,43,110,"2026-04-01","2026-09-26"],[2,43,110,"2026-08-01","2026-08-31"],[3,43,106,"2026-03-01","2026-04-30"],[3,43,106,"2026-02-01","2026-02-28"],[3,43,111,"2026-01-01","2026-02-28"],[2,43,111,"2025-12-01","2026-01-31"],[0,43,111,"2026-08-01","2026-09-26"],[3,43,111,"2025-11-01","2025-12-31"],[1,43,111,"2025-11-01","2025-12-03"],[3,43,111,"2026-03-01","2026-04-30"],[1,43,112,"2026-06-01","2026-09-26"],[2,43,112,"2026-08-01","2026-08-31"],[0,43,112,"2026-04-01","2026-09-26"],[3,43,112,"2026-03-01","2026-04-30"],[2,43,113,"2026-03-01","2026-03-31"],[3,43,113,"2026-03-01","2026-04-30"],[3,43,113,"2026-01-01","2026-02-28"],[1,43,113,"2026-06-01","2026-09-26"],[2,43,113,"2026-08-01","2026-08-31"],[2,43,113,"2025-12-01","2026-01-31"],[3,43,113,"2025-11-01","2025-12-31"],[1,43,113,"2025-11-01","2025-12-03"],[0,43,113,"2026-08-01","2026-09-26"],[2,43,114,"2026-08-01","2026-08-31"],[0,43,114,"2026-08-01","2026-09-26"],[3,43,107,"2025-11-01","2025-12-31"],[1,43,107,"2025-11-01","2025-12-03"],[3,43,107,"2026-03-01","2026-04-30"],[2,43,107,"2025-12-01","2026-01-31"],[3,43,107,"2026-01-01","2026-02-28"],[0,43,107,"2026-08-01","2026-09-26"],[3,46,115,"2026-06-01","2026-09-15"],[3,46,115,"2025-11-01","2025-12-31"],[1,46,115,"2026-01-01","2026-03-31"],[3,46,115,"2026-03-01","2026-04-30"],[2,46,115,"2026-08-01","2026-08-31"],[0,46,115,"2026-08-01","2026-08-31"],[3,46,115,"2026-05-01","2026-05-31"],[3,46,115,"2026-01-01","2026-02-28"],[3,46,116,"2025-12-01","2025-12-31"],[1,46,116,"2026-01-01","2026-03-01"],[3,14,117,"2025-11-01","2025-12-31"],[3,46,118,"2025-12-01","2025-12-31"],[0,46,118,"2026-08-01","2026-08-31"],[3,46,118,"2026-05-01","2026-05-31"],[2,46,118,"2026-08-01","2026-08-31"],[3,46,118,"2026-03-01","2026-04-30"],[1,46,118,"2026-01-01","2026-03-01"],[3,46,118,"2026-06-01","2026-09-15"],[0,46,119,"2026-08-01","2026-08-31"],[1,46,120,"2026-01-01","2026-03-01"],[3,46,120,"2025-12-01","2025-12-31"],[2,35,121,"2026-03-01","2026-03-31"],[3,6,122,"2026-03-01","2026-04-30"],[3,6,123,"2026-03-01","2026-04-30"],[3,6,124,"2026-03-01","2026-04-30"],[3,6,125,"2026-03-01","2026-04-30"],[2,35,126,"2026-03-01","2026-03-31"],[3,13,127,"2026-05-01","2026-05-31"],[3,13,127,"2026-03-01","2026-04-30"],[2,13,127,"2026-08-01","2026-08-31"],[2,13,127,"2025-12-01","2026-01-31"],[1,13,127,"2025-11-01","2025-12-03"],[2,13,127,"2026-03-01","2026-03-31"],[1,13,127,"2026-09-01","2026-09-26"],[3,13,127,"2026-01-01","2026-02-28"],[3,13,127,"2026-09-01","2026-09-26"],[0,13,127,"2026-09-01","2026-09-26"],[1,13,127,"2026-01-01","2026-05-31"],[3,13,127,"2026-08-01","2026-08-31"],[3,13,127,"2025-11-01","2025-12-31"],[2,13,127,"2026-09-01","2026-09-26"],[3,53,128,"2026-05-01","2026-05-31"],[3,53,128,"2026-03-01","2026-04-30"],[2,53,128,"2026-09-01","2026-09-26"],[2,53,128,"2026-08-01","2026-08-31"],[0,53,128,"2026-09-01","2026-09-26"],[3,53,128,"2026-09-01","2026-09-26"],[1,53,128,"2026-09-01","2026-09-26"],[2,53,128,"2026-03-01","2026-03-31"],[3,53,128,"2026-08-01","2026-08-31"],[1,53,128,"2026-04-01","2026-05-31"],[2,45,129,"2026-09-01","2026-09-26"],[1,45,129,"2026-09-01","2026-09-26"],[0,45,129,"2026-09-01","2026-09-26"],[3,45,129,"2026-09-01","2026-09-26"],[3,45,129,"2026-08-01","2026-08-31"],[3,53,130,"2026-03-01","2026-04-30"],[2,53,130,"2025-12-01","2026-01-31"],[1,53,130,"2026-01-01","2026-05-01"],[1,53,130,"2025-11-01","2025-12-03"],[2,53,130,"2026-09-01","2026-09-26"],[0,53,130,"2026-09-01","2026-09-26"],[3,53,130,"2026-09-01","2026-09-26"],[3,53,130,"2026-01-01","2026-02-28"],[1,53,130,"2026-09-01","2026-09-26"],[2,53,130,"2026-08-01","2026-08-31"],[2,53,130,"2026-05-01","2026-05-31"],[3,53,130,"2025-11-01","2025-12-31"],[3,53,130,"2026-05-01","2026-05-31"],[3,53,130,"2026-08-01","2026-08-31"],[3,53,131,"2025-11-01","2025-12-31"],[1,53,131,"2025-11-01","2025-12-03"],[3,53,131,"2026-03-29","2026-03-29"],[2,53,131,"2026-08-01","2026-08-31"],[3,53,131,"2026-05-01","2026-05-31"],[2,53,131,"2026-03-01","2026-03-31"],[1,53,131,"2026-01-01","2026-05-01"],[3,53,131,"2026-01-01","2026-02-28"],[2,53,131,"2025-12-01","2026-01-31"],[3,30,132,"2026-03-01","2026-04-30"],[3,53,133,"2026-09-01","2026-09-26"],[1,53,133,"2026-09-01","2026-09-26"],[2,53,133,"2026-08-01","2026-08-31"],[3,53,133,"2026-05-01","2026-05-31"],[1,53,133,"2026-01-01","2026-05-01"],[3,53,133,"2026-03-01","2026-04-30"],[3,53,133,"2026-01-01","2026-02-28"],[3,53,133,"2026-08-01","2026-08-31"],[2,53,133,"2025-12-01","2026-01-31"],[3,53,133,"2025-11-01","2025-12-31"],[1,53,133,"2025-11-01","2025-12-03"],[2,53,133,"2026-09-01","2026-09-26"],[0,53,133,"2026-09-01","2026-09-26"],[3,51,134,"2026-09-01","2026-09-26"],[2,51,134,"2026-09-01","2026-09-26"],[1,51,134,"2026-09-01","2026-09-26"],[0,51,134,"2026-09-01","2026-09-26"],[2,22,135,"2026-05-01","2026-05-31"],[2,22,136,"2026-05-01","2026-05-31"],[1,22,136,"2026-04-01","2026-05-31"],[3,45,137,"2026-03-01","2026-04-30"],[3,45,137,"2026-05-01","2026-05-31"],[3,45,137,"2026-01-01","2026-02-28"],[2,45,137,"2026-03-01","2026-03-31"],[3,45,137,"2025-11-01","2025-12-31"],[2,45,137,"2025-12-01","2026-01-31"],[1,45,137,"2026-04-01","2026-05-31"],[0,23,138,"2026-09-01","2026-09-26"],[2,23,138,"2026-09-01","2026-09-26"],[1,23,138,"2026-09-01","2026-09-26"],[3,23,138,"2026-09-01","2026-09-26"],[2,23,139,"2026-09-01","2026-09-26"],[1,23,139,"2026-09-01","2026-09-26"],[3,23,139,"2026-09-01","2026-09-26"],[0,23,139,"2026-09-01","2026-09-26"],[0,16,140,"2026-08-01","2026-08-31"],[2,16,140,"2026-08-01","2026-08-31"],[0,16,141,"2026-09-01","2026-09-26"],[1,16,141,"2026-09-01","2026-09-26"],[2,16,141,"2026-09-01","2026-09-26"],[3,16,141,"2026-09-01","2026-09-26"],[3,16,141,"2026-08-01","2026-08-31"],[1,52,142,"2026-02-28","2026-05-01"],[2,16,143,"2026-05-01","2026-05-31"],[2,29,144,"2025-12-01","2026-01-31"],[3,29,144,"2026-09-01","2026-09-26"],[3,29,144,"2026-01-01","2026-02-28"],[1,29,144,"2025-11-01","2025-12-03"],[3,29,144,"2026-05-01","2026-05-31"],[0,29,144,"2026-09-01","2026-09-26"],[1,29,144,"2026-01-01","2026-05-01"],[1,29,144,"2026-09-01","2026-09-26"],[3,29,144,"2026-03-01","2026-04-30"],[2,29,144,"2026-08-01","2026-08-31"],[2,29,144,"2026-09-01","2026-09-26"],[3,29,144,"2025-11-01","2025-12-31"],[3,44,145,"2026-01-01","2026-02-28"],[3,21,146,"2026-01-01","2026-02-28"],[2,20,147,"2025-12-01","2026-01-31"],[1,20,147,"2025-11-01","2025-12-03"],[3,20,147,"2026-05-01","2026-05-31"],[0,20,147,"2026-04-01","2026-09-26"],[1,20,147,"2026-07-01","2026-09-26"],[3,20,147,"2026-03-01","2026-04-30"],[1,20,147,"2026-01-01","2026-03-31"],[3,20,147,"2026-01-01","2026-02-28"],[2,20,147,"2026-08-01","2026-08-31"],[3,20,147,"2025-11-01","2025-12-31"],[3,20,147,"2026-06-01","2026-09-15"],[1,45,148,"2026-04-01","2026-05-31"],[3,45,148,"2026-03-01","2026-04-30"],[3,45,148,"2026-05-01","2026-05-31"],[2,45,148,"2026-08-01","2026-08-31"],[3,45,149,"2026-05-01","2026-05-31"],[3,46,150,"2026-03-01","2026-04-30"],[1,46,150,"2026-01-01","2026-03-01"],[2,46,150,"2026-08-01","2026-08-31"],[3,46,150,"2026-06-01","2026-09-15"],[3,46,150,"2025-12-01","2025-12-31"],[0,46,150,"2026-08-01","2026-08-31"],[0,46,151,"2026-08-01","2026-08-31"],[3,46,152,"2025-12-01","2025-12-31"],[1,46,152,"2026-01-01","2026-03-01"],[3,7,153,"2026-09-01","2026-09-26"],[2,7,153,"2026-09-01","2026-09-26"],[1,7,153,"2026-09-01","2026-09-26"],[0,7,153,"2026-09-01","2026-09-26"],[3,7,154,"2026-09-01","2026-09-26"],[2,7,154,"2026-09-01","2026-09-26"],[1,7,154,"2026-09-01","2026-09-26"],[0,7,154,"2026-09-01","2026-09-26"],[2,36,155,"2026-05-01","2026-05-31"],[3,36,155,"2026-06-01","2026-09-26"],[2,36,155,"2026-03-01","2026-03-31"],[2,36,155,"2025-12-01","2026-01-31"],[3,36,155,"2026-01-01","2026-02-28"],[1,36,155,"2025-11-01","2025-12-03"],[0,36,155,"2026-09-01","2026-09-26"],[3,36,155,"2025-11-01","2025-12-31"],[1,36,155,"2026-09-01","2026-09-26"],[0,36,155,"2026-08-01","2026-08-31"],[0,36,155,"2026-04-01","2026-05-31"],[3,36,155,"2026-05-01","2026-05-31"],[1,36,155,"2026-01-01","2026-05-01"],[2,36,155,"2026-09-01","2026-09-26"],[3,36,155,"2026-03-01","2026-04-30"],[3,53,156,"2026-01-01","2026-02-28"],[2,53,156,"2026-09-01","2026-09-26"],[1,53,156,"2026-01-01","2026-02-28"],[0,53,156,"2026-09-01","2026-09-26"],[3,53,156,"2026-09-01","2026-09-26"],[1,53,156,"2026-09-01","2026-09-26"],[2,53,156,"2026-08-01","2026-08-31"],[1,53,156,"2026-04-01","2026-05-31"],[3,53,156,"2025-11-01","2025-12-31"],[3,53,156,"2026-05-01","2026-05-31"],[3,53,156,"2026-03-01","2026-04-30"],[3,53,156,"2026-08-01","2026-08-31"],[2,53,156,"2025-12-01","2026-01-31"],[1,0,157,"2026-01-01","2026-05-31"],[3,20,158,"2026-05-01","2026-05-31"],[1,20,158,"2025-11-01","2025-12-03"],[1,20,158,"2026-07-01","2026-09-26"],[3,20,158,"2026-03-01","2026-04-30"],[3,20,158,"2026-01-01","2026-02-28"],[2,20,158,"2026-08-01","2026-08-31"],[0,20,158,"2026-04-01","2026-09-26"],[3,20,158,"2026-06-01","2026-09-15"],[2,20,158,"2025-12-01","2026-01-31"],[1,20,158,"2026-01-01","2026-03-01"],[3,20,158,"2025-11-01","2025-12-31"],[1,26,159,"2026-07-01","2026-09-26"],[1,26,159,"2026-04-01","2026-05-31"],[3,26,159,"2026-05-01","2026-05-31"],[2,26,159,"2026-08-01","2026-08-31"],[3,26,159,"2026-03-01","2026-04-30"],[1,26,160,"2026-07-01","2026-09-26"],[3,26,160,"2026-05-01","2026-05-31"],[2,26,160,"2026-08-01","2026-08-31"],[3,26,160,"2026-06-01","2026-09-15"],[3,26,161,"2026-06-01","2026-09-15"],[1,26,161,"2026-07-01","2026-09-26"],[1,26,161,"2026-01-01","2026-03-31"],[3,26,161,"2026-03-01","2026-04-30"],[2,26,161,"2026-08-01","2026-08-31"],[0,26,161,"2026-04-01","2026-05-31"],[2,20,162,"2026-08-01","2026-08-31"],[3,20,162,"2025-11-01","2025-12-31"],[3,20,162,"2026-06-01","2026-09-15"],[2,20,162,"2025-12-01","2026-01-31"],[3,20,162,"2026-05-01","2026-05-31"],[1,20,162,"2025-11-01","2025-12-03"],[3,20,162,"2026-03-01","2026-04-30"],[3,20,162,"2026-01-01","2026-02-28"],[0,20,162,"2026-04-01","2026-09-26"],[1,20,162,"2026-01-01","2026-05-31"],[3,46,163,"2025-11-01","2025-12-31"],[0,46,163,"2026-08-01","2026-08-31"],[3,46,163,"2026-03-01","2026-04-30"],[1,46,163,"2026-01-01","2026-03-01"],[3,46,163,"2026-06-01","2026-09-15"],[3,46,163,"2026-01-01","2026-02-28"],[0,46,164,"2026-08-01","2026-08-31"],[1,46,165,"2026-01-01","2026-03-01"],[3,46,165,"2025-12-01","2025-12-31"],[2,16,166,"2026-09-01","2026-09-26"],[3,16,166,"2026-09-01","2026-09-26"],[3,16,166,"2026-08-01","2026-08-31"],[0,16,166,"2026-09-01","2026-09-26"],[1,16,166,"2026-09-01","2026-09-26"],[2,45,167,"2025-11-01","2025-12-03"],[1,45,167,"2026-01-01","2026-05-01"],[1,45,167,"2025-11-01","2025-12-03"],[3,45,167,"2025-11-01","2025-12-03"],[1,20,168,"2026-07-01","2026-09-26"],[3,20,168,"2026-03-01","2026-04-30"],[3,20,168,"2026-01-01","2026-02-28"],[3,20,168,"2025-11-01","2025-12-31"],[2,20,168,"2026-08-01","2026-08-31"],[0,20,168,"2026-04-01","2026-09-26"],[1,20,168,"2026-01-01","2026-05-31"],[3,20,168,"2026-06-01","2026-09-15"],[2,20,168,"2025-12-01","2026-01-31"],[3,20,168,"2026-05-01","2026-05-31"],[1,20,168,"2025-11-01","2025-12-03"],[1,27,169,"2026-01-01","2025-03-01"],[0,27,169,"2026-04-01","2026-09-26"],[3,27,169,"2026-03-01","2026-04-30"],[3,27,170,"2026-06-01","2026-09-15"],[0,27,170,"2026-06-01","2026-09-26"],[2,27,170,"2025-12-01","2026-01-31"],[3,27,170,"2025-11-01","2025-12-31"],[1,27,170,"2026-01-01","2025-03-01"],[3,27,170,"2026-01-01","2026-02-28"],[3,27,170,"2026-03-01","2026-04-30"],[3,27,171,"2026-03-01","2026-04-30"],[1,27,171,"2026-07-01","2026-09-26"],[2,27,171,"2026-08-01","2026-08-31"],[3,27,171,"2026-06-01","2026-09-15"],[0,27,171,"2026-08-01","2026-09-26"],[3,27,171,"2026-01-01","2026-02-28"],[2,27,171,"2025-12-01","2026-01-31"],[3,27,171,"2025-11-01","2025-12-31"],[3,27,171,"2026-05-01","2026-05-31"],[3,27,172,"2026-06-01","2026-09-15"],[3,27,172,"2026-01-01","2026-02-28"],[2,27,172,"2026-08-01","2026-08-31"],[2,27,172,"2025-12-01","2026-01-31"],[0,27,172,"2026-06-01","2026-09-26"],[1,27,172,"2026-01-01","2025-09-30"],[3,27,172,"2026-03-01","2026-04-30"],[3,27,172,"2025-11-01","2025-12-31"],[1,26,173,"2026-01-01","2026-02-28"],[3,27,174,"2025-11-01","2025-12-31"],[3,27,175,"2025-11-01","2025-12-31"],[3,27,176,"2025-11-01","2025-12-31"],[3,27,177,"2025-11-01","2025-12-31"],[3,27,178,"2025-11-01","2025-12-31"],[1,27,179,"2026-02-28","2026-03-31"],[3,27,179,"2025-11-01","2025-12-31"],[0,27,180,"2026-06-01","2026-09-26"],[2,27,180,"2026-03-01","2026-03-31"],[3,27,180,"2026-03-01","2026-04-30"],[1,27,180,"2026-01-01","2025-03-01"],[2,27,180,"2026-05-01","2026-05-31"],[3,27,180,"2025-11-01","2025-12-31"],[1,27,181,"2026-01-01","2025-03-01"],[2,27,181,"2026-03-01","2026-03-31"],[3,27,181,"2026-03-01","2026-04-30"],[3,27,181,"2026-06-01","2026-09-15"],[2,27,181,"2026-05-01","2026-05-31"],[0,27,181,"2026-04-01","2026-09-26"],[2,27,181,"2025-12-01","2026-01-31"],[3,27,181,"2025-11-01","2025-12-31"],[3,27,181,"2026-01-01","2026-02-28"],[2,27,182,"2025-12-01","2026-01-31"],[3,27,182,"2026-06-01","2026-09-15"],[2,27,182,"2026-08-01","2026-08-31"],[2,27,182,"2026-03-01","2026-03-31"],[3,27,182,"2026-05-01","2026-05-31"],[3,27,182,"2026-03-01","2026-04-30"],[2,27,182,"2026-05-01","2026-05-31"],[3,27,182,"2025-11-01","2025-12-31"],[1,27,182,"2026-01-01","2025-09-30"],[0,27,182,"2026-04-01","2026-09-26"],[3,27,182,"2026-01-01","2026-02-28"],[2,27,183,"2026-08-01","2026-08-31"],[1,27,183,"2026-01-01","2025-03-01"],[3,27,183,"2026-05-01","2026-05-31"],[2,27,183,"2026-03-01","2026-03-31"],[3,27,183,"2026-01-01","2026-02-28"],[3,27,183,"2026-03-01","2026-04-30"],[3,27,183,"2025-11-01","2025-12-31"],[2,27,183,"2026-05-01","2026-05-31"],[3,27,183,"2026-06-01","2026-09-15"],[2,27,183,"2025-12-01","2026-01-31"],[0,27,183,"2026-08-01","2026-09-26"],[1,41,184,"2026-01-01","2026-02-28"],[3,41,185,"2026-01-01","2026-02-28"],[3,41,186,"2026-01-01","2026-02-28"],[1,41,187,"2026-01-01","2026-03-31"],[3,41,187,"2026-01-01","2026-02-28"],[1,27,188,"2026-01-01","2025-03-01"],[1,27,189,"2026-01-01","2025-03-01"],[3,27,189,"2026-05-01","2026-05-31"],[3,27,189,"2026-06-01","2026-09-15"],[3,27,189,"2026-01-01","2026-02-28"],[3,27,189,"2025-11-01","2025-12-31"],[2,27,189,"2025-12-01","2026-01-31"],[0,27,189,"2026-04-01","2026-09-26"],[0,27,190,"2026-04-01","2026-09-26"],[3,27,190,"2026-01-01","2026-02-28"],[1,27,190,"2026-01-01","2026-02-28"],[3,27,190,"2025-11-01","2025-12-31"],[3,27,190,"2026-05-01","2026-05-31"],[3,27,190,"2026-06-01","2026-09-15"],[2,27,190,"2025-12-01","2026-01-31"],[3,27,191,"2026-06-01","2026-09-15"],[1,27,191,"2026-01-01","2026-03-31"],[3,27,191,"2026-01-01","2026-02-28"],[3,27,191,"2025-11-01","2025-12-31"],[3,27,191,"2026-05-01","2026-05-31"],[2,27,191,"2025-12-01","2026-01-31"],[1,27,192,"2026-01-01","2025-03-01"],[2,27,192,"2026-03-01","2026-03-31"],[2,27,192,"2026-05-01","2026-05-31"],[0,27,192,"2026-06-01","2026-09-26"],[3,27,192,"2026-03-01","2026-04-30"],[2,27,193,"2026-05-01","2026-05-31"],[2,27,193,"2026-03-01","2026-03-31"],[1,27,193,"2026-07-01","2026-09-26"],[3,27,193,"2026-06-01","2026-09-15"],[3,27,193,"2025-11-01","2025-12-31"],[1,27,193,"2026-01-01","2026-03-31"],[3,27,193,"2026-01-01","2026-02-28"],[3,27,193,"2026-03-01","2026-04-30"],[3,27,193,"2026-05-01","2026-05-31"],[0,27,193,"2026-04-01","2026-09-26"],[2,27,193,"2025-12-01","2026-01-31"],[0,27,194,"2026-06-01","2026-09-26"],[3,27,194,"2026-03-01","2026-04-30"],[3,27,194,"2026-05-01","2026-05-31"],[3,27,194,"2025-11-01","2025-12-31"],[2,27,194,"2026-08-01","2026-08-31"],[2,27,194,"2026-03-01","2026-03-31"],[3,27,194,"2026-01-01","2026-02-28"],[2,27,194,"2025-12-01","2026-01-31"],[2,27,194,"2026-05-01","2026-05-31"],[3,27,194,"2026-06-01","2026-09-15"],[1,27,195,"2026-07-01","2026-09-26"],[2,27,195,"2026-05-01","2026-05-31"],[3,27,195,"2026-06-01","2026-09-15"],[3,27,195,"2025-11-01","2025-12-31"],[3,27,195,"2026-01-01","2026-02-28"],[3,27,195,"2026-03-01","2026-04-30"],[1,27,195,"2026-01-01","2026-02-28"],[0,27,195,"2026-06-01","2026-09-26"],[2,27,195,"2025-12-01","2026-01-31"],[2,27,195,"2026-03-01","2026-03-31"],[3,27,195,"2026-05-01","2026-05-31"],[2,27,195,"2026-08-01","2026-08-31"],[0,27,196,"2026-04-01","2026-09-26"],[2,27,196,"2025-12-01","2026-01-31"],[1,27,196,"2026-01-01","2025-03-01"],[3,27,196,"2026-03-01","2026-04-30"],[3,27,197,"2026-01-01","2026-02-28"],[2,27,197,"2025-12-01","2026-01-31"],[3,27,197,"2026-05-01","2026-05-31"],[3,27,197,"2026-03-01","2026-04-30"],[3,27,197,"2025-11-01","2025-12-31"],[1,27,197,"2026-01-01","2025-03-01"],[3,27,197,"2026-06-01","2026-09-15"],[3,27,198,"2026-06-01","2026-09-15"],[3,27,198,"2025-11-01","2025-12-31"],[1,27,198,"2026-01-01","2026-02-28"],[3,27,198,"2026-05-01","2026-05-31"],[0,27,198,"2026-08-01","2026-09-26"],[1,27,198,"2026-07-01","2026-09-26"],[2,27,198,"2025-12-01","2026-01-31"],[2,27,198,"2026-08-01","2026-08-31"],[3,27,198,"2026-03-01","2026-04-30"],[3,27,198,"2026-01-01","2026-02-28"],[3,27,199,"2026-03-01","2026-04-30"],[3,27,199,"2025-11-01","2025-12-31"],[1,27,199,"2026-07-01","2026-09-26"],[2,27,199,"2026-08-01","2026-08-31"],[3,27,199,"2026-06-01","2026-09-15"],[1,27,199,"2026-01-01","2026-03-31"],[3,27,199,"2026-01-01","2026-02-28"],[2,27,199,"2025-12-01","2026-01-31"],[3,27,199,"2026-05-01","2026-05-31"],[3,27,200,"2026-06-01","2026-09-15"],[0,27,200,"2026-08-01","2026-09-26"],[0,27,201,"2026-08-01","2026-09-26"],[2,27,201,"2026-08-01","2026-08-31"],[2,27,202,"2026-08-01","2026-08-31"],[1,27,202,"2026-07-01","2026-09-26"],[0,27,202,"2026-08-01","2026-09-26"],[3,27,202,"2026-06-01","2026-09-15"],[3,27,203,"2026-03-01","2026-04-30"],[0,27,203,"2026-04-01","2026-09-26"],[1,27,203,"2026-01-01","2025-03-01"],[2,27,204,"2025-12-01","2026-01-31"],[0,27,204,"2026-06-01","2026-09-26"],[3,27,204,"2026-06-01","2026-09-15"],[1,27,204,"2026-01-01","2025-03-01"],[3,27,204,"2026-03-01","2026-04-30"],[3,27,204,"2025-11-01","2025-12-31"],[2,27,205,"2026-08-01","2026-08-31"],[3,27,205,"2026-05-01","2026-05-31"],[3,27,205,"2026-03-01","2026-04-30"],[2,27,205,"2025-12-01","2026-01-31"],[0,27,205,"2026-04-01","2026-09-26"],[1,27,205,"2026-07-01","2026-09-26"],[3,27,205,"2026-06-01","2026-09-15"],[3,27,205,"2025-11-01","2025-12-31"],[1,27,205,"2026-01-01","2026-03-31"],[3,27,205,"2026-01-01","2026-02-28"],[2,27,206,"2025-12-01","2026-01-31"],[3,27,206,"2025-11-01","2025-12-31"],[2,27,206,"2026-08-01","2026-08-31"],[0,27,206,"2026-06-01","2026-09-26"],[1,27,206,"2026-01-01","2025-03-01"],[3,27,206,"2026-06-01","2026-09-15"],[3,27,206,"2026-03-01","2026-04-30"],[1,27,207,"2026-07-01","2026-09-26"],[1,27,208,"2026-07-01","2026-09-26"],[3,27,208,"2026-06-01","2026-09-15"],[2,27,209,"2026-08-01","2026-08-31"],[3,27,209,"2026-06-01","2026-09-15"],[1,27,210,"2026-07-01","2026-09-26"],[3,27,210,"2026-06-01","2026-09-15"],[2,27,210,"2026-08-01","2026-08-31"],[0,27,211,"2026-04-01","2026-05-31"],[3,27,212,"2025-11-01","2025-12-31"],[3,27,213,"2025-11-01","2025-12-31"],[0,27,213,"2026-04-01","2026-05-31"],[3,27,214,"2025-11-01","2025-12-31"],[0,27,214,"2026-04-01","2026-05-31"],[0,27,215,"2026-04-01","2026-09-26"],[1,27,215,"2026-07-01","2026-09-26"],[3,27,216,"2026-01-01","2026-02-28"],[1,27,216,"2026-01-01","2026-02-28"],[3,27,216,"2025-11-01","2025-12-31"],[3,27,216,"2026-06-01","2026-09-15"],[0,27,216,"2026-08-01","2026-09-26"],[0,27,216,"2026-04-01","2026-09-26"],[1,27,217,"2026-07-01","2026-09-26"],[3,27,217,"2026-06-01","2026-09-15"],[2,27,217,"2026-08-01","2026-08-31"],[3,27,217,"2026-01-01","2026-02-28"],[1,27,217,"2026-01-01","2026-02-28"],[3,27,217,"2025-11-01","2025-12-31"],[3,27,218,"2026-06-01","2026-09-15"],[3,27,218,"2025-11-01","2025-12-31"],[0,27,218,"2026-08-01","2026-08-31"],[3,27,218,"2026-01-01","2026-02-28"],[0,27,218,"2026-04-01","2026-09-26"],[2,27,218,"2026-08-01","2026-08-31"],[3,27,219,"2026-06-01","2026-09-15"],[3,27,220,"2026-06-01","2026-09-15"],[2,27,220,"2026-08-01","2026-08-31"],[2,27,221,"2026-08-01","2026-08-31"],[0,27,221,"2026-08-01","2026-09-26"],[3,27,221,"2026-06-01","2026-09-15"],[0,27,222,"2026-04-01","2026-05-31"],[1,27,223,"2026-01-01","2026-02-28"],[0,27,223,"2026-04-01","2026-05-31"],[3,27,223,"2026-01-01","2026-02-28"],[3,27,223,"2025-11-01","2025-12-31"],[0,27,224,"2026-04-01","2026-05-31"],[3,27,224,"2026-01-01","2026-02-28"],[1,27,224,"2026-01-01","2026-02-28"],[3,27,224,"2025-11-01","2025-12-31"],[3,27,225,"2025-11-01","2025-12-31"],[0,27,225,"2026-04-01","2026-05-31"],[3,27,226,"2026-05-01","2026-05-31"],[1,27,226,"2026-07-01","2026-09-26"],[1,27,226,"2026-01-01","2026-02-28"],[3,27,226,"2026-03-01","2026-04-30"],[2,27,227,"2025-12-01","2026-01-31"],[3,27,227,"2026-05-01","2026-05-31"],[3,27,227,"2026-01-01","2026-02-28"],[3,27,227,"2026-06-01","2026-09-15"],[0,27,227,"2026-04-01","2026-05-31"],[3,27,227,"2026-03-01","2026-04-30"],[3,27,227,"2025-11-01","2025-12-31"],[1,27,228,"2026-01-01","2026-03-31"],[3,27,228,"2026-01-01","2026-02-28"],[2,27,228,"2026-08-01","2026-08-31"],[3,27,228,"2026-03-01","2026-04-30"],[3,27,228,"2026-05-01","2026-05-31"],[2,27,228,"2025-12-01","2026-01-31"],[1,27,228,"2026-07-01","2026-09-26"],[0,27,228,"2026-04-01","2026-05-31"],[3,27,228,"2026-06-01","2026-09-15"],[3,27,228,"2025-11-01","2025-12-31"],[3,27,229,"2026-03-01","2026-04-30"],[2,27,229,"2025-12-01","2026-01-31"],[1,27,229,"2026-07-01","2026-09-26"],[3,27,229,"2026-06-01","2026-09-15"],[3,27,229,"2025-11-01","2025-12-31"],[1,27,229,"2026-01-01","2026-03-31"],[3,27,229,"2026-01-01","2026-02-28"],[2,27,229,"2026-08-01","2026-08-31"],[0,27,230,"2026-04-01","2026-05-31"],[0,27,231,"2026-04-01","2026-05-31"],[3,27,231,"2025-11-01","2025-12-31"],[0,27,232,"2026-04-01","2026-05-31"],[3,27,232,"2025-11-01","2025-12-31"],[3,27,233,"2025-11-01","2025-12-31"],[0,27,233,"2026-04-01","2026-05-31"],[3,41,234,"2026-01-01","2026-02-28"],[3,41,235,"2026-01-01","2026-02-28"],[3,41,236,"2026-01-01","2026-02-28"],[0,27,237,"2026-04-01","2026-05-31"],[3,27,237,"2026-03-01","2026-04-30"],[1,27,237,"2026-01-01","2025-03-01"],[2,27,237,"2026-05-01","2026-05-31"],[3,27,238,"2025-11-01","2025-12-31"],[3,27,238,"2026-03-01","2026-04-30"],[2,27,238,"2025-12-01","2026-01-31"],[0,27,238,"2026-04-01","2026-05-31"],[2,27,238,"2026-05-01","2026-05-31"],[3,27,238,"2026-06-01","2026-09-15"],[2,27,239,"2026-05-01","2026-05-31"],[2,27,239,"2025-12-01","2026-01-31"],[1,27,239,"2026-01-01","2026-03-31"],[3,27,239,"2026-05-01","2026-05-31"],[3,27,239,"2026-03-01","2026-04-30"],[3,27,239,"2026-06-01","2026-09-15"],[3,27,239,"2025-11-01","2025-12-31"],[0,27,239,"2026-04-01","2026-05-31"],[3,27,239,"2026-01-01","2026-02-28"],[1,27,240,"2026-01-01","2026-03-31"],[2,27,240,"2026-05-01","2026-05-31"],[2,27,240,"2025-12-01","2026-01-31"],[0,27,240,"2026-04-01","2026-05-31"],[3,27,240,"2026-03-01","2026-04-30"],[3,27,240,"2026-05-01","2026-05-31"],[3,27,240,"2026-06-01","2026-09-15"],[3,27,240,"2025-11-01","2025-12-31"],[3,27,240,"2026-01-01","2026-02-28"],[2,27,241,"2026-03-01","2026-03-31"],[1,27,241,"2026-01-01","2025-03-01"],[3,27,241,"2026-03-01","2026-04-30"],[3,27,242,"2026-06-01","2026-09-15"],[3,27,242,"2025-11-01","2025-12-31"],[1,27,242,"2026-01-01","2026-03-31"],[3,27,242,"2026-01-01","2026-02-28"],[2,27,242,"2025-12-01","2026-01-31"],[3,27,242,"2026-03-01","2026-04-30"],[3,27,242,"2026-05-01","2026-05-31"],[2,27,242,"2026-03-01","2026-03-31"],[1,27,242,"2026-07-01","2026-09-26"],[3,27,243,"2025-11-01","2025-12-31"],[3,27,243,"2026-01-01","2026-02-28"],[0,27,243,"2026-04-01","2026-09-26"],[2,27,243,"2025-12-01","2026-01-31"],[3,27,243,"2026-03-01","2026-04-30"],[2,27,243,"2026-08-01","2026-08-31"],[1,27,243,"2026-07-01","2026-09-26"],[2,27,243,"2026-03-01","2026-03-31"],[1,27,243,"2026-01-01","2026-03-31"],[3,27,243,"2026-05-01","2026-05-31"],[3,27,243,"2026-06-01","2026-09-15"],[2,27,244,"2025-12-01","2026-01-31"],[1,27,244,"2026-01-01","2026-03-31"],[3,27,244,"2026-03-01","2026-04-30"],[2,27,244,"2026-08-01","2026-08-31"],[3,27,244,"2026-05-01","2026-05-31"],[3,27,244,"2026-06-01","2026-09-15"],[3,27,244,"2025-11-01","2025-12-31"],[3,27,244,"2026-01-01","2026-02-28"],[1,27,244,"2026-07-01","2026-09-26"],[2,27,244,"2026-03-01","2026-03-31"],[0,27,245,"2026-04-01","2026-05-31"],[2,27,245,"2026-03-01","2026-03-31"],[1,27,245,"2026-01-01","2025-03-01"],[0,27,245,"2026-06-01","2026-06-30"],[3,27,245,"2026-03-01","2026-04-30"],[2,27,245,"2026-05-01","2026-05-31"],[3,27,246,"2026-05-01","2026-05-31"],[0,27,246,"2026-04-01","2026-05-31"],[2,27,246,"2025-12-01","2026-01-31"],[3,27,246,"2026-01-01","2026-02-28"],[2,27,246,"2026-03-01","2026-03-31"],[3,27,246,"2025-11-01","2025-12-31"],[0,27,246,"2026-06-01","2026-06-30"],[3,27,246,"2026-03-01","2026-04-30"],[2,27,246,"2026-05-01","2026-05-31"],[3,27,246,"2026-06-01","2026-09-15"],[0,27,247,"2026-04-01","2026-05-31"],[3,27,247,"2026-03-01","2026-04-30"],[2,27,247,"2026-05-01","2026-05-31"],[3,27,247,"2026-06-01","2026-09-15"],[3,27,247,"2025-11-01","2025-12-31"],[2,27,247,"2025-12-01","2026-01-31"],[2,27,247,"2026-03-01","2026-03-31"],[2,27,248,"2026-03-01","2026-03-31"],[1,27,248,"2026-01-01","2025-03-01"],[3,27,248,"2025-11-01","2025-12-31"],[3,27,248,"2026-06-01","2026-09-15"],[3,27,248,"2026-01-01","2026-02-28"],[3,27,248,"2026-03-01","2026-04-30"],[2,27,248,"2026-05-01","2026-05-31"],[0,27,248,"2026-04-01","2026-05-31"],[2,27,248,"2025-12-01","2026-01-31"],[0,27,248,"2026-06-01","2026-06-30"],[0,27,249,"2026-04-01","2026-05-31"],[3,27,250,"2025-11-01","2025-12-31"],[3,27,250,"2026-01-01","2026-02-28"],[0,27,250,"2026-04-01","2026-05-31"],[3,27,251,"2025-11-01","2025-12-31"],[3,27,251,"2026-01-01","2026-02-28"],[0,27,251,"2026-04-01","2026-05-31"],[1,27,251,"2026-01-01","2026-03-31"],[3,27,252,"2025-11-01","2025-12-31"],[3,27,252,"2026-01-01","2026-02-28"],[0,27,252,"2026-04-01","2026-05-31"],[1,27,252,"2026-01-01","2026-02-28"],[3,41,253,"2026-01-01","2026-02-28"],[1,41,253,"2026-01-01","2026-02-28"],[3,41,254,"2026-01-01","2026-02-28"],[1,41,255,"2026-01-01","2026-03-31"],[3,41,255,"2026-01-01","2026-02-28"],[3,27,256,"2026-05-01","2026-05-31"],[1,27,256,"2026-07-01","2026-09-26"],[1,27,256,"2026-01-01","2026-03-31"],[0,27,256,"2026-04-01","2026-05-31"],[2,27,256,"2026-05-01","2026-05-31"],[3,27,256,"2026-03-01","2026-04-30"],[3,27,257,"2026-01-01","2026-02-28"],[2,27,257,"2026-05-01","2026-05-31"],[3,27,257,"2026-06-01","2026-09-15"],[0,27,257,"2026-04-01","2026-05-31"],[3,27,257,"2026-03-01","2026-04-30"],[3,27,257,"2025-11-01","2025-12-31"],[2,27,257,"2025-12-01","2026-01-31"],[3,27,258,"2025-11-01","2025-12-31"],[2,27,258,"2026-05-01","2026-05-31"],[0,27,258,"2026-04-01","2026-05-31"],[3,27,258,"2026-01-01","2026-02-28"],[3,27,258,"2026-03-01","2026-04-30"],[2,27,258,"2026-08-01","2026-08-31"],[2,27,258,"2025-12-01","2026-01-31"],[3,27,258,"2026-06-01","2026-09-15"],[3,27,258,"2026-05-01","2026-05-31"],[2,27,259,"2026-05-01","2026-05-31"],[3,27,259,"2026-03-01","2026-04-30"],[3,27,259,"2025-11-01","2025-12-31"],[2,27,259,"2025-12-01","2026-01-31"],[3,27,259,"2026-01-01","2026-02-28"],[0,27,259,"2026-04-01","2026-05-31"],[1,27,259,"2026-01-01","2025-03-01"],[1,41,260,"2026-01-01","2026-03-31"],[3,41,261,"2026-01-01","2026-02-28"],[3,41,262,"2026-01-01","2026-02-28"],[1,41,262,"2026-01-01","2026-02-28"],[3,41,262,"2026-05-01","2026-05-31"],[3,41,263,"2026-01-01","2026-02-28"],[1,41,264,"2026-01-01","2026-03-31"],[3,41,265,"2026-01-01","2026-02-28"],[3,41,266,"2026-01-01","2026-02-28"],[3,41,267,"2026-01-01","2026-02-28"],[3,41,267,"2026-05-01","2026-05-31"],[3,16,268,"2026-01-01","2026-02-28"],[1,16,268,"2025-11-01","2025-12-03"],[3,16,268,"2025-11-01","2025-12-31"],[3,16,268,"2026-05-01","2026-05-31"],[2,16,268,"2025-12-01","2026-01-31"],[1,16,268,"2026-01-01","2026-05-31"],[3,16,268,"2026-03-01","2026-04-30"],[3,34,269,"2026-03-01","2026-04-30"],[3,34,269,"2026-09-04","2026-09-26"],[3,34,269,"2026-08-01","2026-08-31"],[1,34,269,"2026-09-04","2026-09-26"],[2,34,269,"2026-09-01","2026-09-26"],[1,34,269,"2026-04-01","2026-05-31"],[3,34,269,"2026-05-01","2026-05-31"],[0,34,269,"2026-09-04","2026-09-26"],[0,36,270,"2026-08-01","2026-08-31"],[0,28,271,"2026-04-01","2026-05-31"],[2,51,272,"2026-09-01","2026-09-26"],[1,51,272,"2026-09-01","2026-09-26"],[0,51,272,"2026-09-01","2026-09-26"],[3,51,272,"2026-09-01","2026-09-26"],[2,18,273,"2025-12-01","2026-01-31"],[2,18,273,"2026-05-01","2026-05-31"],[0,18,273,"2026-04-01","2026-05-31"],[3,18,273,"2025-11-01","2025-12-31"],[1,18,273,"2026-01-01","2026-05-01"],[3,18,273,"2026-01-01","2026-02-28"],[2,18,274,"2026-05-01","2026-05-31"],[3,18,275,"2026-01-01","2026-02-28"],[2,18,275,"2025-12-01","2026-01-31"],[0,18,275,"2026-04-01","2026-05-31"],[3,18,275,"2025-11-01","2025-12-31"],[2,18,275,"2026-05-01","2026-05-31"],[1,18,275,"2026-01-01","2026-05-01"],[3,15,276,"2026-02-01","2026-02-28"],[3,15,277,"2026-02-01","2026-02-28"],[2,14,278,"2025-12-01","2026-01-31"],[1,14,278,"2026-01-09","2026-05-01"],[2,14,278,"2026-03-01","2026-03-31"],[1,14,278,"2025-11-01","2025-12-03"],[3,14,278,"2025-11-01","2025-12-31"],[3,14,278,"2026-01-01","2026-02-28"],[1,30,279,"2026-01-01","2026-02-28"],[1,14,280,"2026-09-01","2026-09-26"],[3,14,280,"2026-08-01","2026-08-31"],[0,14,280,"2026-09-01","2026-09-26"],[2,14,280,"2026-03-01","2026-03-31"],[3,14,280,"2026-09-01","2026-09-26"],[2,14,280,"2026-09-01","2026-09-26"],[2,14,280,"2026-08-01","2026-08-31"],[2,29,281,"2025-12-01","2026-01-31"],[2,29,281,"2026-03-01","2026-03-31"],[1,29,283,"2026-01-09","2025-03-01"],[1,29,282,"2026-01-01","2026-05-01"],[1,29,282,"2025-11-01","2025-12-03"],[3,29,282,"2026-03-01","2026-05-31"],[2,29,282,"2026-05-01","2026-05-31"],[3,29,282,"2026-08-01","2026-08-31"],[3,29,282,"2025-11-01","2025-12-31"],[2,29,282,"2026-08-01","2026-08-31"],[2,29,282,"2025-12-01","2026-01-31"],[2,29,282,"2026-09-01","2026-09-26"],[3,29,282,"2026-01-01","2026-02-28"],[0,29,282,"2026-09-01","2026-09-26"],[3,29,282,"2026-09-01","2026-09-26"],[1,29,282,"2026-09-01","2026-09-26"],[3,26,284,"2025-11-01","2025-12-31"],[3,26,285,"2026-05-01","2026-05-31"],[1,1,286,"2026-07-01","2026-09-26"],[3,1,286,"2026-06-01","2026-09-26"],[3,1,286,"2026-03-01","2026-04-30"],[0,1,286,"2026-07-01","2026-09-26"],[3,1,286,"2026-05-01","2026-05-31"],[2,1,286,"2026-07-01","2026-09-26"],[2,1,286,"2026-03-01","2026-03-31"],[2,1,286,"2026-05-01","2026-05-31"],[2,13,287,"2025-12-01","2026-01-31"],[1,13,287,"2025-11-01","2025-12-03"],[3,13,287,"2026-01-01","2026-02-28"],[2,13,287,"2026-03-01","2026-03-31"],[3,13,287,"2025-11-01","2025-12-31"],[1,13,287,"2026-01-01","2026-05-31"],[2,13,287,"2026-08-01","2026-08-31"],[3,13,287,"2026-05-01","2026-05-31"],[2,13,287,"2026-05-01","2026-05-31"],[3,13,287,"2026-03-01","2026-04-30"],[2,18,288,"2026-08-01","2026-08-31"],[1,18,288,"2026-03-16","2026-04-30"],[3,18,288,"2026-06-01","2026-09-15"],[1,18,288,"2026-07-01","2026-09-26"],[1,18,289,"2026-07-01","2026-09-26"],[3,18,289,"2026-06-01","2026-09-15"],[0,18,289,"2026-04-01","2026-09-26"],[2,18,289,"2026-08-01","2026-08-31"],[1,18,289,"2026-03-16","2026-04-30"],[3,31,290,"2026-05-01","2026-05-31"],[3,31,291,"2026-05-01","2026-05-31"],[3,31,292,"2026-05-01","2026-05-31"],[3,31,293,"2026-05-01","2026-05-31"],[1,18,294,"2026-02-28","2026-05-01"],[2,18,294,"2026-03-01","2026-03-31"],[3,18,295,"2026-06-01","2026-09-15"],[3,18,295,"2025-11-01","2025-12-31"],[3,18,295,"2026-05-01","2026-05-31"],[1,18,295,"2026-01-01","2026-05-31"],[0,18,295,"2026-04-01","2026-05-31"],[2,18,295,"2026-05-01","2026-05-31"],[3,18,295,"2026-03-01","2026-04-30"],[1,18,295,"2026-07-01","2026-09-26"],[3,18,295,"2026-01-01","2026-02-28"],[0,18,295,"2026-08-01","2026-09-26"],[2,18,295,"2026-03-01","2026-03-31"],[2,18,295,"2026-08-01","2026-08-31"],[2,18,295,"2025-12-01","2026-01-31"],[0,18,296,"2026-04-01","2026-05-31"],[2,18,296,"2026-05-01","2026-05-31"],[1,18,297,"2026-01-01","2026-05-01"],[2,18,297,"2026-05-01","2026-05-31"],[3,18,297,"2026-03-01","2026-04-30"],[1,18,297,"2026-07-01","2026-09-26"],[3,18,297,"2026-01-01","2026-02-28"],[0,18,297,"2026-08-01","2026-09-26"],[2,18,297,"2025-12-01","2026-01-31"],[3,18,297,"2026-06-01","2026-09-15"],[3,18,297,"2025-11-01","2025-12-31"],[2,18,297,"2026-03-01","2026-03-31"],[2,18,297,"2026-08-01","2026-08-31"],[0,18,297,"2026-04-01","2026-05-31"],[3,18,297,"2026-05-01","2026-05-31"],[0,36,298,"2026-08-01","2026-08-31"],[0,27,299,"2026-09-01","2026-09-26"],[2,27,299,"2026-09-01","2026-09-26"],[1,27,299,"2026-09-01","2026-09-26"],[3,27,299,"2026-09-01","2026-09-26"],[0,27,300,"2026-09-01","2026-09-26"],[2,27,300,"2026-09-01","2026-09-26"],[1,27,300,"2026-09-01","2026-09-26"],[3,27,300,"2026-09-01","2026-09-26"],[3,19,301,"2026-05-01","2026-05-31"],[3,19,301,"2026-03-01","2026-04-30"],[1,19,301,"2026-04-01","2026-05-31"],[1,24,302,"2026-02-28","2026-05-01"],[0,36,303,"2026-08-01","2026-08-31"],[2,36,303,"2026-03-01","2026-03-31"],[2,36,303,"2026-05-01","2026-05-31"],[1,19,304,"2026-02-28","2026-05-01"],[3,19,305,"2026-03-01","2026-04-30"],[3,19,305,"2025-11-01","2025-12-31"],[1,19,305,"2026-07-01","2026-09-26"],[0,19,305,"2026-04-01","2026-05-31"],[3,19,305,"2026-01-01","2026-02-28"],[2,19,305,"2026-08-01","2026-08-31"],[1,19,305,"2026-01-01","2026-05-31"],[0,19,305,"2026-08-01","2026-08-31"],[3,19,305,"2026-05-01","2026-05-31"],[3,19,305,"2026-06-01","2026-09-15"],[0,19,306,"2026-04-01","2026-05-31"],[2,34,307,"2026-09-01","2026-09-26"],[3,34,307,"2026-08-01","2026-08-31"],[0,34,307,"2026-09-04","2026-09-26"],[3,34,307,"2026-09-04","2026-09-26"],[1,34,307,"2026-09-04","2026-09-26"],[1,34,308,"2026-09-04","2026-09-26"],[2,34,308,"2026-09-01","2026-09-26"],[3,34,308,"2026-08-01","2026-08-31"],[0,34,308,"2026-09-04","2026-09-26"],[3,34,308,"2026-09-04","2026-09-26"],[1,34,309,"2026-09-04","2026-09-26"],[2,34,309,"2026-09-01","2026-09-26"],[3,34,309,"2026-08-01","2026-08-31"],[0,34,309,"2026-09-04","2026-09-26"],[3,34,309,"2026-09-04","2026-09-26"],[0,36,311,"2026-08-01","2026-08-31"],[0,36,312,"2026-08-01","2026-08-31"],[3,36,310,"2026-05-01","2026-05-31"],[0,36,310,"2026-04-01","2026-05-31"],[0,36,310,"2026-09-01","2026-09-26"],[1,36,310,"2026-01-01","2026-05-01"],[1,36,310,"2026-09-01","2026-09-26"],[3,36,310,"2026-03-01","2026-04-30"],[2,36,310,"2026-09-01","2026-09-26"],[3,36,310,"2025-11-01","2025-12-31"],[2,36,310,"2025-12-01","2026-01-31"],[3,36,310,"2026-06-01","2026-09-26"],[3,36,310,"2026-01-01","2026-02-28"],[0,36,310,"2026-08-01","2026-08-31"],[1,36,310,"2025-11-01","2025-12-03"],[1,36,313,"2025-11-01","2025-12-03"],[0,36,313,"2026-08-01","2026-08-31"],[3,36,313,"2026-05-01","2026-05-31"],[0,36,313,"2026-09-01","2026-09-26"],[1,36,313,"2026-01-01","2026-05-01"],[2,36,313,"2026-05-01","2026-05-31"],[1,36,313,"2026-09-01","2026-09-26"],[3,36,313,"2026-03-01","2026-04-30"],[3,36,313,"2026-08-01","2026-08-31"],[2,36,313,"2026-09-01","2026-09-26"],[3,36,313,"2025-11-01","2025-12-31"],[2,36,313,"2025-12-01","2026-01-31"],[3,36,313,"2026-09-01","2026-09-26"],[3,36,313,"2026-01-01","2026-02-28"],[1,11,314,"2026-09-01","2026-09-26"],[2,11,314,"2026-09-01","2026-09-26"],[0,11,314,"2026-09-01","2026-09-26"],[3,11,314,"2026-09-01","2026-09-26"],[3,11,315,"2026-09-01","2026-09-26"],[1,11,315,"2026-09-01","2026-09-26"],[2,11,315,"2026-09-01","2026-09-26"],[0,11,315,"2026-09-01","2026-09-26"],[0,11,316,"2026-09-01","2026-09-26"],[3,11,316,"2026-09-01","2026-09-26"],[1,11,316,"2026-09-01","2026-09-26"],[2,11,316,"2026-09-01","2026-09-26"],[2,11,317,"2026-09-01","2026-09-26"],[0,11,317,"2026-09-01","2026-09-26"],[3,11,317,"2026-09-01","2026-09-26"],[1,11,317,"2026-09-01","2026-09-26"],[1,11,318,"2026-09-01","2026-09-26"],[2,11,318,"2026-09-01","2026-09-26"],[0,11,318,"2026-09-01","2026-09-26"],[3,11,318,"2026-09-01","2026-09-26"],[0,11,319,"2026-09-01","2026-09-26"],[3,11,319,"2026-09-01","2026-09-26"],[1,11,319,"2026-09-01","2026-09-26"],[2,11,319,"2026-09-01","2026-09-26"],[2,11,320,"2026-09-01","2026-09-26"],[0,11,320,"2026-09-01","2026-09-26"],[3,11,320,"2026-09-01","2026-09-26"],[1,11,320,"2026-09-01","2026-09-26"],[3,11,321,"2026-09-01","2026-09-26"],[1,11,321,"2026-09-01","2026-09-26"],[2,11,321,"2026-09-01","2026-09-26"],[0,11,321,"2026-09-01","2026-09-26"],[1,32,322,"2026-09-01","2026-09-26"],[0,32,322,"2026-09-01","2026-09-26"],[3,32,322,"2026-09-01","2026-09-26"],[2,32,322,"2026-09-01","2026-09-26"],[2,32,323,"2026-09-01","2026-09-26"],[1,32,323,"2026-09-01","2026-09-26"],[0,32,323,"2026-09-01","2026-09-26"],[3,32,323,"2026-09-01","2026-09-26"],[0,32,324,"2026-09-01","2026-09-26"],[3,32,324,"2026-09-01","2026-09-26"],[2,32,324,"2026-09-01","2026-09-26"],[1,32,324,"2026-09-01","2026-09-26"],[0,32,325,"2026-09-01","2026-09-26"],[3,32,325,"2026-09-01","2026-09-26"],[2,32,325,"2026-09-01","2026-09-26"],[1,32,325,"2026-09-01","2026-09-26"],[2,17,326,"2026-09-01","2026-09-26"],[2,17,326,"2026-08-01","2026-08-31"],[3,17,326,"2025-11-01","2025-12-31"],[3,17,326,"2026-09-01","2026-09-26"],[1,17,326,"2025-11-01","2025-12-03"],[2,17,326,"2025-12-01","2026-01-31"],[3,17,326,"2026-05-01","2026-05-31"],[3,17,326,"2026-08-01","2026-08-31"],[3,17,326,"2026-01-01","2026-02-28"],[0,17,326,"2026-09-01","2026-09-26"],[1,17,326,"2026-01-01","2026-05-01"],[1,17,326,"2026-09-01","2026-09-26"],[3,17,326,"2026-03-01","2026-04-30"],[0,17,326,"2026-08-01","2026-08-31"],[2,17,327,"2025-12-01","2026-01-31"],[3,17,327,"2025-11-01","2025-12-31"],[3,17,327,"2026-08-01","2026-08-31"],[0,17,327,"2026-08-01","2026-08-31"],[2,17,327,"2026-08-01","2026-08-31"],[3,14,328,"2026-09-01","2026-09-26"],[2,14,328,"2026-09-01","2026-09-26"],[1,14,328,"2026-04-01","2026-05-31"],[1,14,328,"2026-09-01","2026-09-26"],[3,14,328,"2026-03-01","2026-04-30"],[0,14,328,"2026-09-01","2026-09-26"],[3,14,328,"2026-08-01","2026-08-31"],[3,14,328,"2026-05-01","2026-05-31"],[1,34,329,"2025-11-01","2025-12-03"],[3,34,329,"2026-01-01","2026-02-28"],[3,34,329,"2025-11-01","2025-12-31"],[1,34,329,"2026-01-01","2026-05-01"],[0,19,330,"2026-04-01","2026-05-31"],[3,19,330,"2026-01-01","2026-02-28"],[3,19,330,"2025-11-01","2025-12-31"],[1,18,331,"2026-07-01","2026-09-26"],[1,18,331,"2026-04-01","2026-05-31"],[3,18,331,"2026-05-01","2026-05-31"],[2,18,331,"2026-08-01","2026-08-31"],[3,18,331,"2026-03-01","2026-04-30"],[0,18,331,"2026-08-01","2026-09-26"],[3,18,331,"2026-06-01","2026-09-15"],[3,18,332,"2026-06-01","2026-09-15"],[1,18,332,"2026-07-01","2026-09-26"],[3,18,332,"2026-05-01","2026-05-31"],[2,18,332,"2026-08-01","2026-08-31"],[3,18,332,"2026-03-01","2026-04-30"],[1,19,333,"2026-02-28","2026-05-01"],[1,19,334,"2026-02-28","2026-05-01"],[3,19,334,"2026-06-01","2026-09-15"],[0,19,335,"2026-06-01","2026-06-30"],[1,34,336,"2026-04-01","2026-05-31"],[3,34,336,"2026-05-01","2026-05-31"],[3,34,336,"2026-08-01","2026-08-31"],[1,34,336,"2026-09-04","2026-09-26"],[3,34,336,"2026-03-01","2026-04-30"],[3,34,336,"2026-09-04","2026-09-26"],[0,34,336,"2026-09-04","2026-09-26"],[3,34,336,"2026-01-01","2026-02-28"],[2,34,336,"2026-09-01","2026-09-26"],[3,34,336,"2025-11-01","2025-12-31"],[2,36,337,"2026-09-01","2026-09-26"],[0,36,337,"2026-08-01","2026-08-31"],[3,36,337,"2026-06-01","2026-09-26"],[0,36,337,"2026-09-01","2026-09-26"],[1,36,337,"2026-09-01","2026-09-26"],[2,36,338,"2026-09-01","2026-09-26"],[3,36,338,"2026-06-01","2026-09-26"],[0,36,338,"2026-09-01","2026-09-26"],[0,36,338,"2026-08-01","2026-08-31"],[1,36,338,"2026-09-01","2026-09-26"],[0,16,339,"2026-08-01","2026-08-31"],[2,39,340,"2026-08-01","2026-08-31"],[0,50,341,"2026-09-01","2026-09-26"],[3,50,341,"2026-09-01","2026-09-26"],[1,50,341,"2026-09-01","2026-09-26"],[2,50,341,"2026-09-01","2026-09-26"],[2,50,342,"2026-09-01","2026-09-26"],[0,50,342,"2026-09-01","2026-09-26"],[3,50,342,"2026-09-01","2026-09-26"],[1,50,342,"2026-09-01","2026-09-26"],[1,40,343,"2026-02-28","2026-05-01"],[0,38,344,"2026-08-01","2026-08-31"],[0,37,345,"2026-09-01","2026-09-26"],[3,37,345,"2026-03-01","2026-04-30"],[3,37,345,"2026-05-01","2026-05-31"],[1,37,345,"2025-11-01","2025-12-03"],[2,37,345,"2026-08-01","2026-08-31"],[3,37,345,"2025-11-01","2025-12-31"],[3,37,345,"2026-09-01","2026-09-26"],[2,37,345,"2026-03-01","2026-03-31"],[3,37,345,"2026-08-01","2026-08-31"],[2,37,345,"2025-12-01","2026-01-31"],[2,37,345,"2026-09-01","2026-09-26"],[1,37,345,"2026-01-01","2026-05-31"],[1,37,345,"2026-09-01","2026-09-26"],[3,37,345,"2026-02-01","2026-02-28"],[2,29,346,"2026-03-01","2026-03-31"],[2,29,346,"2026-05-01","2026-05-31"],[1,29,347,"2026-01-01","2026-05-01"],[1,29,347,"2025-11-01","2025-12-03"],[3,29,347,"2026-03-01","2026-05-31"],[3,29,347,"2026-08-01","2026-08-31"],[3,29,347,"2025-11-01","2025-12-31"],[2,29,347,"2026-08-01","2026-08-31"],[2,29,347,"2025-12-01","2026-01-31"],[2,29,347,"2026-09-01","2026-09-26"],[3,29,347,"2026-01-01","2026-02-28"],[0,29,347,"2026-09-01","2026-09-26"],[3,29,347,"2026-09-01","2026-09-26"],[1,29,347,"2026-09-01","2026-09-26"],[0,29,348,"2026-09-01","2026-09-26"],[1,29,348,"2025-11-01","2025-12-03"],[3,29,348,"2026-09-01","2026-09-26"],[2,29,348,"2026-05-01","2026-05-31"],[1,29,348,"2026-09-01","2026-09-26"],[2,29,348,"2025-12-01","2026-01-31"],[2,29,348,"2026-03-01","2026-03-31"],[3,29,348,"2026-01-01","2026-02-28"],[3,29,348,"2026-08-01","2026-08-31"],[2,29,348,"2026-09-01","2026-09-26"],[3,29,348,"2025-11-01","2025-12-31"],[1,29,348,"2026-01-01","2026-05-01"],[3,42,351,"2026-09-01","2026-09-26"],[3,42,351,"2026-03-01","2026-04-30"],[2,42,351,"2026-05-01","2026-05-31"],[2,42,351,"2026-09-01","2026-09-26"],[1,42,351,"2026-09-01","2026-09-26"],[2,42,351,"2026-03-01","2026-03-31"],[3,42,351,"2026-05-01","2026-05-31"],[0,42,351,"2026-09-01","2026-09-26"],[3,42,351,"2026-08-01","2026-08-31"],[2,42,351,"2026-08-01","2026-08-31"],[2,16,349,"2026-08-01","2026-08-31"],[2,42,352,"2025-12-01","2026-01-31"],[3,42,352,"2026-01-01","2026-02-28"],[3,42,352,"2025-11-01","2025-12-31"],[1,42,352,"2025-11-01","2025-12-03"],[3,42,353,"2026-05-01","2026-05-31"],[2,42,353,"2026-03-01","2026-03-31"],[2,42,353,"2026-08-01","2026-08-31"],[3,42,353,"2026-03-01","2026-04-30"],[1,42,354,"2026-01-01","2026-05-01"],[3,42,354,"2026-03-01","2026-04-30"],[3,42,354,"2026-02-01","2026-02-28"],[3,42,354,"2026-05-01","2026-05-31"],[2,42,355,"2026-09-01","2026-09-26"],[3,42,355,"2026-05-01","2026-05-31"],[3,42,355,"2026-01-01","2026-02-28"],[2,42,355,"2025-12-01","2026-01-31"],[1,42,355,"2026-09-01","2026-09-26"],[1,42,355,"2026-01-01","2026-02-28"],[0,42,355,"2026-09-01","2026-09-26"],[3,42,355,"2025-11-01","2025-12-31"],[1,42,355,"2025-11-01","2025-12-03"],[3,42,355,"2026-03-01","2026-04-30"],[3,42,355,"2026-09-01","2026-09-26"],[3,42,355,"2026-08-01","2026-08-31"],[2,42,356,"2026-08-01","2026-08-31"],[2,42,356,"2026-05-01","2026-05-31"],[3,42,356,"2026-05-01","2026-05-31"],[3,42,356,"2026-03-01","2026-04-30"],[3,42,357,"2026-08-01","2026-08-31"],[2,42,357,"2026-03-01","2026-03-31"],[3,42,357,"2026-03-01","2026-04-30"],[3,42,357,"2026-01-01","2026-02-28"],[3,42,357,"2026-09-01","2026-09-26"],[2,42,357,"2026-05-01","2026-05-31"],[2,42,357,"2026-08-01","2026-08-31"],[1,42,357,"2026-01-09","2025-03-01"],[2,42,357,"2025-12-01","2026-01-31"],[3,42,357,"2025-11-01","2025-12-31"],[2,42,357,"2026-09-01","2026-09-26"],[1,42,357,"2025-11-01","2025-12-03"],[1,42,357,"2026-09-01","2026-09-26"],[1,42,357,"2026-02-28","2026-05-01"],[0,42,357,"2026-09-01","2026-09-26"],[3,42,358,"2026-05-01","2026-05-31"],[3,16,359,"2026-01-01","2026-02-28"],[1,16,359,"2025-11-01","2025-12-03"],[3,16,359,"2025-11-01","2025-12-31"],[2,16,359,"2025-12-01","2026-01-31"],[2,16,359,"2026-03-01","2026-03-31"],[1,16,359,"2026-01-01","2026-03-01"],[2,42,360,"2026-08-01","2026-08-31"],[2,42,350,"2025-12-01","2026-01-31"],[3,42,350,"2026-09-01","2026-09-26"],[3,42,350,"2025-11-01","2025-12-31"],[1,42,350,"2026-01-01","2026-05-01"],[1,42,350,"2025-11-01","2025-12-03"],[2,42,350,"2026-09-01","2026-09-26"],[3,42,350,"2026-03-01","2026-04-30"],[1,42,350,"2026-09-01","2026-09-26"],[3,42,350,"2026-08-01","2026-08-31"],[0,42,350,"2026-09-01","2026-09-26"],[3,42,350,"2026-01-01","2026-02-28"],[3,42,350,"2026-05-01","2026-05-31"],[2,45,361,"2026-08-01","2026-08-31"],[1,45,361,"2026-09-01","2026-09-26"],[0,45,361,"2026-09-01","2026-09-26"],[1,45,361,"2026-01-01","2026-05-31"],[1,45,361,"2025-11-01","2025-12-03"],[3,45,361,"2026-08-01","2026-08-31"],[2,45,361,"2026-05-01","2026-05-31"],[3,45,361,"2025-11-01","2025-12-03"],[3,45,361,"2026-03-01","2026-04-30"],[3,45,361,"2026-09-01","2026-09-26"],[3,45,361,"2026-05-01","2026-05-31"],[2,45,361,"2026-03-01","2026-03-31"],[2,45,361,"2026-09-01","2026-09-26"],[2,45,361,"2025-11-01","2025-12-03"],[3,37,362,"2026-03-01","2026-04-30"],[3,37,362,"2026-05-01","2026-05-31"],[1,37,362,"2026-04-01","2026-05-31"],[2,37,362,"2026-03-01","2026-03-31"],[2,14,363,"2026-09-01","2026-09-26"],[1,14,363,"2026-09-01","2026-09-26"],[0,14,363,"2026-09-01","2026-09-26"],[3,14,363,"2026-08-01","2026-08-31"],[3,14,363,"2026-09-01","2026-09-26"],[0,19,364,"2026-08-01","2026-08-31"],[1,19,365,"2026-01-01","2026-03-31"],[3,19,365,"2026-03-01","2026-04-30"],[1,19,365,"2026-04-01","2026-05-31"],[1,19,365,"2026-07-01","2026-09-26"],[3,19,365,"2026-05-01","2026-05-31"],[2,19,365,"2026-08-01","2026-08-31"],[0,19,365,"2026-08-01","2026-08-31"],[3,19,365,"2026-06-01","2026-09-15"],[0,47,368,"2026-08-01","2026-08-31"],[3,49,369,"2025-11-01","2025-12-31"],[3,19,366,"2025-12-01","2025-12-31"],[3,49,367,"2025-11-01","2025-12-31"],[1,46,370,"2026-01-01","2026-03-01"],[3,46,370,"2026-03-01","2026-04-30"],[0,46,370,"2026-08-01","2026-08-31"],[2,46,370,"2026-08-01","2026-08-31"],[3,46,370,"2026-01-01","2026-02-28"],[3,46,370,"2026-06-01","2026-09-15"],[3,46,370,"2025-11-01","2025-12-31"],[3,46,370,"2026-05-01","2026-05-31"],[0,46,371,"2026-08-01","2026-08-31"],[3,46,372,"2025-12-01","2025-12-31"],[1,46,372,"2026-01-01","2026-03-01"],[2,48,373,"2026-08-01","2026-08-31"],[0,48,373,"2026-08-01","2026-08-31"],[0,48,374,"2026-08-01","2026-08-31"],[1,49,375,"2026-01-01","2026-03-31"],[3,49,375,"2026-01-01","2026-02-28"],[1,16,376,"2025-11-01","2025-12-03"],[3,16,376,"2025-11-01","2025-12-31"],[2,16,376,"2025-12-01","2026-01-31"],[3,16,376,"2026-05-01","2026-05-31"],[1,16,376,"2026-01-01","2026-05-31"],[3,16,376,"2026-03-01","2026-04-30"],[2,16,376,"2026-05-01","2026-05-31"],[3,16,376,"2026-01-01","2026-02-28"],[1,14,377,"2025-11-01","2025-12-03"],[3,14,377,"2025-11-01","2025-12-31"],[2,14,377,"2026-08-01","2026-08-31"],[2,14,377,"2025-12-01","2026-01-31"],[1,14,377,"2026-01-01","2026-05-31"],[3,14,377,"2026-03-01","2026-04-30"],[3,14,377,"2026-05-01","2026-05-31"],[2,29,378,"2026-09-01","2026-09-26"],[2,29,378,"2026-03-01","2026-03-31"],[0,29,378,"2026-09-01","2026-09-26"],[2,29,378,"2025-12-01","2026-01-31"],[3,29,378,"2026-09-01","2026-09-26"],[1,29,378,"2026-09-01","2026-09-26"],[3,29,378,"2026-01-01","2026-02-28"],[3,29,378,"2025-11-01","2025-12-31"],[1,29,378,"2026-01-01","2026-05-01"],[3,29,378,"2026-08-01","2026-08-31"],[2,29,378,"2026-05-01","2026-05-31"],[1,29,378,"2025-11-01","2025-12-03"],[3,29,378,"2026-03-01","2026-05-31"],[2,29,378,"2026-08-01","2026-08-31"],[2,29,379,"2025-12-01","2026-01-31"],[3,29,379,"2026-01-01","2026-02-28"],[3,29,379,"2025-11-01","2025-12-31"],[1,29,379,"2026-01-01","2026-05-01"],[1,29,379,"2025-11-01","2025-12-03"],[3,29,379,"2026-03-01","2026-05-31"],[2,29,379,"2026-08-01","2026-08-31"],[1,46,380,"2026-01-01","2026-03-01"],[0,46,380,"2026-08-01","2026-08-31"],[3,46,380,"2025-12-01","2025-12-31"],[3,46,380,"2026-05-01","2026-05-31"],[3,46,380,"2026-03-01","2026-04-30"],[3,46,380,"2026-06-01","2026-09-15"],[0,46,381,"2026-08-01","2026-08-31"],[3,46,382,"2025-12-01","2025-12-31"],[1,46,382,"2026-01-01","2026-03-01"],[3,37,383,"2026-09-01","2026-09-26"],[3,37,383,"2026-08-01","2026-08-31"],[2,37,383,"2026-09-01","2026-09-26"],[1,37,383,"2026-09-01","2026-09-26"],[0,37,383,"2026-09-01","2026-09-26"],[2,37,383,"2026-08-01","2026-08-31"],[3,14,384,"2026-03-01","2026-04-30"],[2,14,384,"2026-09-01","2026-09-26"],[2,14,384,"2026-03-01","2026-03-31"],[3,14,384,"2026-05-01","2026-05-31"],[2,14,384,"2026-05-01","2026-05-31"],[1,14,384,"2026-09-01","2026-09-26"],[3,14,384,"2026-01-01","2026-02-28"],[1,14,384,"2025-11-01","2025-12-03"],[3,14,384,"2026-08-01","2026-08-31"],[3,14,384,"2025-11-01","2025-12-31"],[2,14,384,"2026-08-01","2026-08-31"],[0,14,384,"2026-09-01","2026-09-26"],[2,14,384,"2025-12-01","2026-01-31"],[1,14,384,"2026-01-01","2026-05-31"],[3,14,384,"2026-09-01","2026-09-26"],[2,18,385,"2026-03-01","2026-03-31"],[3,18,386,"2026-05-01","2026-05-31"],[1,18,386,"2026-04-01","2026-05-31"],[3,18,386,"2026-03-01","2026-04-30"],[2,18,386,"2026-03-01","2026-03-31"],[3,18,387,"2026-05-01","2026-05-31"],[3,18,387,"2026-03-01","2026-04-30"],[2,18,387,"2026-03-01","2026-03-31"],[1,34,388,"2026-01-01","2026-05-01"],[3,34,388,"2025-11-01","2025-12-03"],[1,34,388,"2025-11-01","2025-12-03"],[2,1,389,"2026-05-01","2026-05-31"],[2,1,389,"2026-03-01","2026-03-31"],[3,1,389,"2026-03-01","2026-04-30"],[3,1,389,"2026-05-01","2026-05-31"],[2,53,390,"2026-05-01","2026-05-31"],[2,53,390,"2026-08-01","2026-08-31"],[3,53,390,"2026-05-01","2026-05-31"],[1,53,390,"2026-01-01","2026-05-01"],[3,53,390,"2026-03-01","2026-04-30"],[2,53,390,"2026-03-01","2026-03-31"],[2,53,390,"2026-09-01","2026-09-26"],[3,53,390,"2026-01-01","2026-02-28"],[3,53,390,"2026-08-01","2026-08-31"],[2,53,390,"2025-12-01","2026-01-31"],[0,53,390,"2026-09-01","2026-09-26"],[3,53,390,"2025-11-01","2025-12-31"],[3,53,390,"2026-09-01","2026-09-26"],[1,53,390,"2025-11-01","2025-12-03"],[1,53,390,"2026-09-01","2026-09-26"],[3,53,391,"2026-08-01","2026-08-31"],[2,53,391,"2026-09-01","2026-09-26"],[0,53,391,"2026-09-01","2026-09-26"],[3,53,391,"2026-09-01","2026-09-26"],[1,53,391,"2026-09-01","2026-09-26"],[2,53,391,"2026-05-01","2026-05-31"],[2,53,391,"2026-03-01","2026-03-31"],[2,46,392,"2026-08-01","2026-08-31"],[2,16,393,"2026-09-01","2026-09-26"],[3,16,393,"2026-09-01","2026-09-26"],[3,16,393,"2026-08-01","2026-08-31"],[0,16,393,"2026-08-01","2026-08-31"],[0,16,393,"2026-09-01","2026-09-26"],[1,16,393,"2026-09-01","2026-09-26"],[2,16,393,"2026-03-01","2026-03-31"],[0,46,394,"2026-08-01","2026-08-31"],[3,46,394,"2025-11-01","2025-12-31"],[3,46,394,"2026-06-01","2026-09-15"],[1,46,394,"2026-01-01","2026-03-01"],[3,46,394,"2026-05-01","2026-05-31"],[2,46,394,"2026-08-01","2026-08-31"],[3,46,394,"2026-03-01","2026-04-30"],[0,46,395,"2026-08-01","2026-08-31"],[3,46,396,"2025-12-01","2025-12-31"],[1,46,396,"2026-01-01","2026-03-01"]]};
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const norm = s => String(s).replace(/\s+/g, " ").trim().toLowerCase();
+const DAY = 864e5;
+const toMs = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10));
+const toIso = ms => new Date(ms).toISOString().slice(0,10);
+const addD = (iso, n) => toIso(toMs(iso) + n*DAY);
+const diffD = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY);
+const minIso = (a, b) => a < b ? a : b;
+const monthStartOf = iso => iso.slice(0,8) + "01";
+const monthEndOf = iso => { const y = +iso.slice(0,4), m = +iso.slice(5,7); return toIso(Date.UTC(y, m, 0)); };
+const ddmm = iso => iso ? iso.slice(8,10) + "." + iso.slice(5,7) : "";
+const ddmmyyyy = iso => iso ? ddmm(iso) + "." + iso.slice(0,4) : "";
+const range = (a, b) => a && b ? (a === b ? ddmmyyyy(a) : a.slice(0,4) === b.slice(0,4) ? ddmm(a) + "–" + ddmmyyyy(b) : ddmmyyyy(a) + "–" + ddmmyyyy(b)) : "";
+const rangeShort = (a, b) => a && b ? (a === b ? ddmm(a) : ddmm(a) + "–" + ddmm(b)) : "";
+const WD = ["вс","пн","вт","ср","чт","пт","сб"];
+const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const nf0 = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat("ru-RU", {minimumFractionDigits:1, maximumFractionDigits:1});
+const money = v => {
+  if (v == null || isNaN(v)) return "—";
+  const a = Math.abs(v);
+  if (a >= 1e6) return nf1.format(v/1e6) + " млн ₽";
+  if (a >= 1e4) return nf0.format(v/1e3) + " тыс. ₽";
+  return nf0.format(v) + " ₽";
+};
+const moneyFull = v => v == null || isNaN(v) ? "—" : nf0.format(v) + " ₽";
+const pct = (v, d=1) => v == null || !isFinite(v) ? "—" : (d ? nf1 : nf0).format(v*100) + " %";
+const qtyFmt = v => v == null ? "—" : nf0.format(Math.round(v));
+const signPct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf0.format(Math.abs(Math.round(v*100))) + " %";
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
+function todayIso(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+
+/* ---------- the whole go-list file ---------- */
+const ALL = DATA.rows.map(a => ({ r:a[0], g:DATA.groups[a[1]], item:DATA.items[a[2]], start:a[3], end:a[4] }));
+// «Текущий из Mozg»: the go-list is read from sales made under the go-list, and its start is found
+// automatically as the day its set of positions took over (only one go-list is in force at a time)
+const LIVE = "live";
+const LIVE_KEY = "golist-live-v1";
+const LIVE_LOOKBACK = 60;
+let LIVE_STATE = { start:null, rowStart:null, rows:[], maxDate:null };
+try { const v = JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); if (v && Array.isArray(v.rows)) LIVE_STATE = Object.assign(LIVE_STATE, v); } catch(e) {}
+const saveLive = () => { try { localStorage.setItem(LIVE_KEY, JSON.stringify(LIVE_STATE)); } catch(e) {} };
+const isLive = () => st.deadline === LIVE;
+const DEADLINES = (() => {
+  const m = {};
+  for (const x of ALL) { const o = m[x.end] || (m[x.end] = {d:x.end, n:0, bad:0}); if (x.start <= x.end) o.n++; else o.bad++; }
+  const list = Object.values(m).sort((a, b) => a.d < b.d ? 1 : -1);
+  list.unshift({d:LIVE, n:LIVE_STATE.rows.length, bad:0, live:true});
+  return list;
+})();
+const usable = d => d && (d.n > 0 || d.live);
+const defaultDeadline = () => DEADLINES.find(d => !d.live && usable(d))?.d || LIVE;
+const deadlineText = () => isLive() ? "текущий гоу-лист из Mozg" + (LIVE_STATE.start ? " (с " + ddmmyyyy(LIVE_STATE.start) + ")" : "") : ddmmyyyy(st.deadline);
+const PERIODS = [
+  {k:"term",   t:"Срок гоу-листа"},
+  {k:"golist", t:"С даты старта"},
+  {k:"day",    t:"Последний день"},
+  {k:"last7",  t:"7 дней"},
+  {k:"last30", t:"30 дней"}
+];
+
+// departments in Mozg, grouped the way the restaurants count them
+const DEPTS = {
+  all:      { t:"Все", ids:null, list:"все подразделения" },
+  hall:     { t:"Зал", ids:[2, 5, 6, 8, 11, 1000, 1001, 1003, 1004, 1005, 1006],
+              list:"зал ресторана, служебные, терраса, крыша «Дача», терраса Меоре, терраса Диди, без стола, терраса улица, гостиная, банкетный зал, грузинская веранда" },
+  delivery: { t:"Доставка", ids:[4, 9], list:"доставка и вынос" }
+};
+
+/* ---------- state ---------- */
+const st = { tab:"items", deadline:null, mode:"term", from:"", to:"", rest:-1, q:"", group:"", start:"", chip:"all", sort:{k:"rev", dir:-1}, wq:"", wHide:false, wRank:"shQty", dept:"all", wsort:{k:"rank", dir:1} };
+try {
+  const p = JSON.parse(localStorage.getItem(CFG.prefKey) || "{}");
+  if (p.deadline && p.deadline !== LIVE && DEADLINES.some(d => d.d === p.deadline && usable(d))) st.deadline = p.deadline;
+  if (p.v === 3 && p.mode === "month") st.mode = "term";
+  else if (p.v === 3 && (PERIODS.some(x => x.k === p.mode) || p.mode === "custom")) st.mode = p.mode;
+  if (p.tab === "waiters" || p.tab === "items") st.tab = p.tab;
+  if (p.wRank === "shQty" || p.wRank === "tpQty" || p.wRank === "shRub") st.wRank = p.wRank;
+  if (DEPTS[p.dept]) st.dept = p.dept;
+  if (/^\d{4}-\d\d-\d\d$/.test(p.from || "") && /^\d{4}-\d\d-\d\d$/.test(p.to || "") && p.from <= p.to) { st.from = p.from; st.to = p.to; } else if (st.mode === "custom") st.mode = "term";
+  if (Number.isInteger(p.rest) && p.rest >= -1 && p.rest < RESTS.length) st.rest = p.rest;
+} catch(e) {}
+if (!st.deadline) st.deadline = defaultDeadline();
+st.tab = "items";
+const savePrefs = () => { try { localStorage.setItem(CFG.prefKey, JSON.stringify({v:3, dept:st.dept, wRank:st.wRank, tab:st.tab, deadline:st.deadline, mode:st.mode, from:st.from, to:st.to, rest:st.rest})); } catch(e) {} };
+
+let ROWS = [], BAD = 0, STARTS = [], ACTIVE = [], TITLES_BY_R = [], KEYS_BY_R = [], MAIN_START = null, ROWS_SIG = "";
+function buildRows(keepFilters){
+  const live = isLive();
+  if (live) {
+    BAD = 0;
+    const s0 = LIVE_STATE.rowStart || LIVE_STATE.start || "";
+    ROWS = LIVE_STATE.rows.map((x, i) => ({ i, r:x.r, g:x.g, item:x.item, start:s0, k:norm(x.item) }));
+  } else {
+    const sel = ALL.filter(x => x.end === st.deadline);
+    BAD = sel.filter(x => x.start > x.end).length;
+    ROWS = sel.filter(x => x.start <= x.end).map((x, i) => ({ i, r:x.r, g:x.g, item:x.item, start:x.start, k:norm(x.item) }));
+  }
+  { let h = 0; const str = ROWS.map(x => x.r + ":" + x.k).join("|"); for (let j = 0; j < str.length; j++) h = (h * 31 + str.charCodeAt(j)) | 0; ROWS_SIG = ROWS.length + "." + (h >>> 0).toString(36); }
+  STARTS = [...new Set(ROWS.map(r => r.start))].sort();
+  { const c = {}; ROWS.forEach(x => { c[x.start] = (c[x.start] || 0) + 1; }); MAIN_START = live ? (LIVE_STATE.start || null) : (STARTS.slice().sort((a, b) => (c[b] - c[a]) || (a < b ? 1 : -1))[0] || monthStartOf(st.deadline)); }
+  ACTIVE = RESTS.map((_, r) => r).filter(r => ROWS.some(x => x.r === r));
+  TITLES_BY_R = RESTS.map((_, r) => [...new Set(ROWS.filter(x => x.r === r).map(x => x.item))]);
+  KEYS_BY_R = TITLES_BY_R.map(ts => new Set(ts.map(norm)));
+  if (!keepFilters) { st.group = ""; st.start = ""; st.chip = "all"; }
+}
+
+const emptySales = () => ({ chartSkip:null, key:null, mode:null, P:null, maxDate:null, end:null, storedAt:null, restDay:{}, restTot:{}, glDay:{}, agg:{}, rowSales:{}, guests:{}, cmp:{}, guestsAll:{}, cmpAll:null, wTot:{}, wTp:{}, wLoaded:0, noData:false, errs:[], total:0, done:0 });
+let S = emptySales();
+let phase = "boot";   // boot | cached | loading | ready | partial | error | nomcp | cached-nomcp
+let pageErr = null;
+let MCP = null, DL = null, loadSeq = 0, curF = null, knownMax = null;
+const uniform = () => S.P ? S.P.uniform : st.mode !== "golist";
+
+const cacheKey = () => CFG.cachePrefix + st.deadline + "|" + ROWS_SIG + "|" + st.mode + (st.mode === "custom" ? "|" + st.from + "_" + st.to : "") + (st.dept !== "all" ? "|" + st.dept : "");
+function fromCache(){
+  try {
+    const snap = JSON.parse(localStorage.getItem(cacheKey()) || "null");
+    if (snap && snap.P && snap.rowSales) { S = Object.assign(emptySales(), snap, {errs:[]}); if (S.maxDate) knownMax = S.maxDate; return true; }
+  } catch(e) {}
+  S = emptySales(); return false;
+}
+
+/* ---------- report period ---------- */
+function resolvePeriod(maxDate){
+  const dl = isLive() ? maxDate : st.deadline, ms = monthStartOf(dl);
+  const from0 = MAIN_START || maxDate;
+  switch (st.mode) {
+    case "golist": return {from:from0, to:minIso(dl, maxDate), uniform:false};
+    case "term":   return {from:from0, to:minIso(dl, maxDate), uniform:true};
+    case "month":  return {from:ms, to:minIso(monthEndOf(dl), maxDate), uniform:true};
+    case "day":    return {from:maxDate, to:maxDate, uniform:true};
+    case "last7":  return {from:addD(maxDate, -6), to:maxDate, uniform:true};
+    case "last30": return {from:addD(maxDate, -29), to:maxDate, uniform:true};
+    case "custom": return {from:st.from, to:minIso(st.to, maxDate), uniform:true};
+  }
+  return null;
+}
+
+/* ---------- Mozg ---------- */
+function errText(e){
+  switch (e && e.code) {
+    case "needs_reauth": return "Вход в Mozg истёк. Переподключите «MCP Mozg» в настройках claude.ai (раздел «Коннекторы») и нажмите «Обновить».";
+    case "server_not_connected":
+    case "server_not_found": return "Коннектор «MCP Mozg» не подключён. Добавьте его в настройках claude.ai (раздел «Коннекторы»), чтобы увидеть продажи.";
+    case "selection_required": return "Подключено несколько коннекторов «MCP Mozg». Выберите один в запросе claude.ai и обновите страницу.";
+    case "not_in_manifest":
+    case "consent_required": return "Странице не разрешён доступ к Mozg, поэтому продажи не показаны. Разрешите доступ и нажмите «Обновить».";
+    case "blocked_by_policy":
+    case "approval_required": return "Настройки организации не разрешают этой странице обращаться к Mozg.";
+    case "server_unavailable":
+    case "rate_limited":
+    case "upstream_error": return "Mozg сейчас не ответил. Нажмите «Дозагрузить» через минуту — загрузится только то, чего не хватает.";
+    case "tool_error":
+      if (isThrottle(e)) return "Mozg сейчас перегружен запросами. Нажмите «Дозагрузить» через минуту — загрузится только то, чего не хватает.";
+      return "Mozg не отдал данные" + (e.message ? ": " + String(e.message).slice(0,160) : ".");
+    case "not_granted":
+    case "capability_disabled":
+    case "capability_removed": return "В этом окне продажи из Mozg недоступны — показан только список позиций.";
+    default: return "Не удалось получить данные из Mozg. Попробуйте обновить позже.";
+  }
+}
+const DENIAL = new Set(["needs_reauth","server_not_connected","server_not_found","selection_required","not_in_manifest","consent_required","blocked_by_policy","approval_required","not_granted","capability_disabled","capability_removed","user_changed"]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mv = (row, k) => { const m = row && row.metrics && row.metrics[k]; return m && typeof m.value === "number" ? m.value : 0; };
+const mc = (row, k) => { const m = row && row.metrics && row.metrics[k]; return m && typeof m.compare === "number" ? m.compare : 0; };
+const restIdx = id => RESTS.findIndex(r => r.id === id);
+const cleanName = s => String(s || "").replace(/^[\s\/]+/, "").replace(/\s+/g, " ").trim() || "Без сотрудника";
+const NOMOD = ["DISH","GOODS","PREPARED","SERVICE","RATE","OUTER"];
+
+async function callOnce(input, force, meta){
+  const res = await MCP.callTool(CFG.server, CFG.tool, input, { cache: force ? {staleTime:0, gcTime:DAY, refresh:true} : {staleTime:300000, gcTime:DAY} });
+  let p = res && res.payload;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch(e) { throw {code:"tool_error", message:p}; } }
+  if (!p || typeof p !== "object" || !Array.isArray(p.rows) || !p.meta) throw {code:"tool_error", message:"ответ без данных"};
+  const at = res.cache && res.cache.storedAt ? res.cache.storedAt : Date.now();
+  meta.storedAt = meta.storedAt ? Math.min(meta.storedAt, at) : at;
+  return p;
+}
+// Mozg refuses bursts ("слишком много запросов"): calls go strictly one at a time with a pause,
+// a throttled call waits and retries, and results are remembered for this visit so a reload of
+// the same period only asks for what is missing.
+const MEMO = new Map();
+const GAP_MS = 450;
+let lastCallAt = 0, waitSec = 0;
+const isThrottle = e => !!e && (e.code === "rate_limited" || e.code === "server_unavailable" || e.retryable === true ||
+  ((e.code === "tool_error" || e.code === "upstream_error") && /много запросов|попробуйте позже|too many|rate limit/i.test(String(e.message || ""))));
+let loadDeptIds = null;
+async function call(input, force, meta, onWait, noDept){
+  if (loadDeptIds && input.filters && !noDept) input = Object.assign({}, input, { filters: Object.assign({}, input.filters, { DEPARTMENT_IDS: loadDeptIds }) });
+  const key = JSON.stringify(input);
+  if (!force && MEMO.has(key)) return MEMO.get(key);
+  const delays = [4000, 10000];
+  for (let attempt = 0; ; attempt++) {
+    const gap = GAP_MS - (Date.now() - lastCallAt);
+    if (gap > 0) await sleep(gap);
+    lastCallAt = Date.now();
+    try { const p = await callOnce(input, force, meta); MEMO.set(key, p); return p; }
+    catch (e) {
+      lastCallAt = Date.now();
+      if (!isThrottle(e) || attempt >= delays.length) throw e;
+      const wait = Math.max(delays[attempt], (e && e.retryAfterMs) || 0) + Math.random() * 1500;
+      if (onWait) await countdown(wait, onWait); else await sleep(wait);
+    }
+  }
+}
+async function countdown(ms, onWait){
+  const until = Date.now() + ms;
+  while (Date.now() < until) { onWait(Math.ceil((until - Date.now()) / 1000)); await sleep(Math.min(1000, until - Date.now())); }
+  onWait(0);
+}
+function blankAgg(){ return {qty:0, rev:0, mar:0, qtyB:0, revB:0, marB:0}; }
+function addRow(o, row){
+  o.qty += mv(row,"ITEM_COUNT"); o.rev += mv(row,"REVENUE_AMOUNT"); o.mar += mv(row,"MARGIN_AMOUNT");
+  o.qtyB += mc(row,"ITEM_COUNT"); o.revB += mc(row,"REVENUE_AMOUNT"); o.marB += mc(row,"MARGIN_AMOUNT");
+}
+// rows grouped by RESTAURANT + MENU_ITEM -> {r: {normalized title: sums}}, only titles that are in that restaurant's go-list
+function aggByRest(p){
+  const out = {};
+  for (const row of p.rows) {
+    const r = restIdx(row.keys && row.keys.RESTAURANT); if (r < 0) continue;
+    const k = norm(row.labels && row.labels.MENU_ITEM || "");
+    if (!KEYS_BY_R[r] || !KEYS_BY_R[r].has(k)) continue;
+    const m = out[r] || (out[r] = {});
+    addRow(m[k] || (m[k] = blankAgg()), row);
+  }
+  return out;
+}
+const NONE = () => ({found:false, qty:0, rev:0, mar:0, qtyB:0, revB:0, marB:0});
+const DAY_SPAN_MAX = 120;   // longer day-by-day requests are refused by Mozg as too much data
+const MAXKEY = "golist-maxdate-v1";
+function readMax(){ try { return JSON.parse(localStorage.getItem(MAXKEY) || "null"); } catch(e) { return null; } }
+function writeMax(d){ try { localStorage.setItem(MAXKEY, JSON.stringify({maxDate:d, day:todayIso(), at:Date.now()})); } catch(e) {} }
+
+// The day the current go-list started: take the positions sold under the go-list on the last day with
+// data and walk back while nearly all go-list sales are those positions. A day where more than 20 % of
+// go-list sales are other positions belongs to the previous go-list.
+async function detectLiveStart(maxDate, force, meta, onWait){
+  const base = { RESTAURANT_IDS:RESTS.map(R => R.id), GOLIST_ONLY:true, MENU_ITEM_TYPES:NOMOD };
+  const cur = await call({ period:{from:maxDate, to:maxDate}, metrics:["ITEM_COUNT"], group_by:["MENU_ITEM"], filters:base, limit:10000 }, force, meta, onWait, true);
+  const items = [...new Set(cur.rows.map(r => r.keys && r.keys.MENU_ITEM).filter(Boolean))];
+  if (!items.length) return null;
+  const from = addD(maxDate, -(LIVE_LOOKBACK - 1));
+  const all = await call({ period:{from, to:maxDate}, metrics:["REVENUE_AMOUNT"], group_by:["DATE"], filters:base }, force, meta, onWait, true);
+  const inn = await call({ period:{from, to:maxDate}, metrics:["REVENUE_AMOUNT"], group_by:["DATE"], filters:Object.assign({}, base, {MENU_ITEM_IDS:items}) }, force, meta, onWait, true);
+  const A = {}, I = {};
+  all.rows.forEach(r => { if (r.keys && r.keys.DATE) A[r.keys.DATE] = mv(r, "REVENUE_AMOUNT"); });
+  inn.rows.forEach(r => { if (r.keys && r.keys.DATE) I[r.keys.DATE] = mv(r, "REVENUE_AMOUNT"); });
+  let start = maxDate;
+  for (let d = addD(maxDate, -1); d >= from; d = addD(d, -1)) {
+    const a = A[d] || 0, i = I[d] || 0;
+    if (a <= 0 || (a - i) / a > 0.2) break;
+    start = d;
+  }
+  return start;
+}
+
+async function load(force){
+  const seq = ++loadSeq;
+  let hadData = !!S.P;
+  phase = "loading"; pageErr = null; curF = null; waitSec = 0; renderSync(); renderControls();
+  if (force) MEMO.clear();
+  if (!MCP) { try { MCP = window.claude && window.claude.use ? await window.claude.use("mcp") : null; } catch(e) { MCP = null; } }
+  if (seq !== loadSeq) return;
+  if (!MCP) { phase = hadData ? "cached-nomcp" : "nomcp"; renderAll(); return; }
+  $("#refresh").hidden = false;
+  const onWait = sec => { if (seq === loadSeq) { waitSec = sec; renderSync(); } };
+
+  const F = emptySales(); F.key = cacheKey(); F.mode = st.mode; F.dept = st.dept;
+  loadDeptIds = (DEPTS[st.dept] || DEPTS.all).ids;
+  const meta = {storedAt:null};
+  const t0 = todayIso();
+
+  // 1. last day with data in Mozg (remembered for a few hours so we don't ask every time)
+  let maxDate = null;
+  const mk = readMax();
+  if (!force && mk && mk.day === t0 && Date.now() - mk.at < 3 * 3600e3 && mk.maxDate) maxDate = mk.maxDate;
+  if (!maxDate) {
+    try {
+      const p = await call({ period:{from:addD(t0, -10), to:t0}, metrics:["REVENUE_AMOUNT"] }, force, meta, onWait);
+      maxDate = p.meta.maxDate || addD(t0, -1); writeMax(maxDate);
+    } catch (e) {
+      if (seq !== loadSeq) return;
+      pageErr = e; phase = "error"; waitSec = 0;
+      if (DENIAL.has(e && e.code)) { S = emptySales(); try { localStorage.removeItem(cacheKey()); } catch(_) {} }
+      renderAll(); return;
+    }
+  }
+  if (seq !== loadSeq) return;
+  F.maxDate = maxDate; knownMax = maxDate;
+
+  // 2. «Текущий из Mozg»: find where the current go-list starts
+  if (isLive()) {
+    if (force || LIVE_STATE.maxDate !== maxDate || !LIVE_STATE.start) {
+      try { LIVE_STATE.start = await detectLiveStart(maxDate, force, meta, onWait); LIVE_STATE.maxDate = maxDate; saveLive(); }
+      catch (e) {
+        if (seq !== loadSeq) return;
+        pageErr = e; phase = "error"; waitSec = 0;
+        if (DENIAL.has(e && e.code)) S = emptySales();
+        renderAll(); return;
+      }
+      if (seq !== loadSeq) return;
+    }
+    buildRows(true);
+  }
+
+  F.P = resolvePeriod(maxDate);
+  F.end = F.P.to;
+  if (F.P.from > F.P.to) { F.noData = true; F.storedAt = meta.storedAt; S = F; phase = "ready"; renderAll(); return; }
+  // 3. «Текущий из Mozg»: its positions are everything sold as the go-list within the report period
+  if (isLive()) {
+    const found = [];
+    try {
+      const p = await call({ period:{from:F.P.from, to:F.P.to}, metrics:["ITEM_COUNT"], group_by:["RESTAURANT","MENU_ITEM_GROUP","MENU_ITEM"], filters:{RESTAURANT_IDS:RESTS.map(R => R.id), GOLIST_ONLY:true, MENU_ITEM_TYPES:NOMOD}, limit:10000 }, force, meta, onWait, true);
+      const seen = new Set();
+      for (const row of p.rows) {
+        const r = restIdx(row.keys && row.keys.RESTAURANT), item = row.labels && row.labels.MENU_ITEM;
+        if (r < 0 || !item) continue;
+        const key = r + "|" + norm(item); if (seen.has(key)) continue; seen.add(key);
+        found.push({ r, g:(row.labels.MENU_ITEM_GROUP || "Без группы").trim(), item });
+      }
+      found.sort((a, b) => (a.r - b.r) || a.g.localeCompare(b.g, "ru") || a.item.localeCompare(b.item, "ru"));
+    } catch (e) {
+      if (seq !== loadSeq) return;
+      pageErr = e; phase = "error"; waitSec = 0;
+      if (DENIAL.has(e && e.code)) S = emptySales();
+      renderAll(); return;
+    }
+    if (seq !== loadSeq) return;
+    const before = ROWS_SIG;
+    LIVE_STATE.rows = found;
+    LIVE_STATE.rowStart = LIVE_STATE.start && F.P.from >= LIVE_STATE.start ? LIVE_STATE.start : F.P.from;
+    saveLive();
+    const dl = DEADLINES.find(d => d.live); if (dl) dl.n = found.length;
+    buildRows(true);
+    F.key = cacheKey();
+    if (before !== ROWS_SIG) hadData = false;
+  }
+  const P = F.P, end = F.end;
+  const nDays = diffD(P.from, P.to) + 1;
+  const allIds = RESTS.map(R => R.id);
+  const activeIds = ACTIVE.map(r => RESTS[r].id);
+  ACTIVE.forEach(r => { F.restDay[r] = {}; F.restTot[r] = 0; F.glDay[r] = {}; });
+  RESTS.forEach((_, r) => { if (!F.restDay[r]) { F.restDay[r] = {}; F.glDay[r] = {}; } });
+
+  // windows that need guest counts: the report period (+ its comparison) or, per start date, the go-list period and the same number of days before it
+  const windows = [];   // {kind, s0?, main:{from,to}, cmp:{from,to}}
+  if (P.uniform) {
+    const cmp = {from:addD(P.from, -nDays), to:addD(P.from, -1)};
+    F.cmpAll = cmp;
+    windows.push({kind:"all", main:{from:P.from, to:P.to}, cmp});
+  } else {
+    for (const s0 of STARTS) {
+      if (s0 > end) continue;
+      const L = diffD(s0, end) + 1;
+      const cmp = {from:addD(s0, -L), to:addD(s0, -1)};
+      F.cmp[s0] = cmp;
+      windows.push({kind:"start", s0, main:{from:s0, to:end}, cmp});
+    }
+  }
+  // one day-by-day request (revenue + guests) covers the chart and every window that fits into DAY_SPAN_MAX days
+  let spanFrom = null;
+  if (nDays <= DAY_SPAN_MAX) {
+    spanFrom = P.from;
+    for (const w of windows.slice().sort((a, b) => a.cmp.from < b.cmp.from ? 1 : -1)) {
+      const f = minIso(w.cmp.from, spanFrom);
+      if (diffD(f, P.to) + 1 <= DAY_SPAN_MAX) spanFrom = f;
+    }
+  }
+  const inSpan = w => spanFrom && w.cmp.from >= spanFrom && w.main.to <= P.to;
+  const days = {};   // r -> date -> {rev, g}
+  const sumG = (r, from, to) => { let g = 0; const m = days[r] || {}; for (const d in m) if (d >= from && d <= to) g += m[d].g; return g; };
+  const setGuests = (w, r, g, gB) => { if (w.kind === "all") F.guestsAll[r] = {g, gB}; else { (F.guests[w.s0] || (F.guests[w.s0] = {}))[r] = {g, gB}; } };
+
+  const itemTasks = [], waiterTasks = [];
+  if (spanFrom) {
+    itemTasks.push({ what:"days", fn: async () => {
+      const p = await call({ period:{from:spanFrom, to:P.to}, metrics:["REVENUE_AMOUNT","GUEST_COUNT"], group_by:["RESTAURANT","DATE"], filters:{RESTAURANT_IDS:allIds} }, force, meta, onWait);
+      for (const row of p.rows) {
+        const r = restIdx(row.keys && row.keys.RESTAURANT), d = row.keys && row.keys.DATE; if (r < 0 || !d) continue;
+        (days[r] || (days[r] = {}))[d] = {rev:mv(row,"REVENUE_AMOUNT"), g:mv(row,"GUEST_COUNT")};
+        if (d >= P.from && d <= P.to) { F.restDay[r][d] = mv(row,"REVENUE_AMOUNT"); F.restTot[r] = (F.restTot[r] || 0) + mv(row,"REVENUE_AMOUNT"); }
+      }
+      for (const w of windows) if (inSpan(w)) RESTS.forEach((_, r) => setGuests(w, r, sumG(r, w.main.from, w.main.to), sumG(r, w.cmp.from, w.cmp.to)));
+    }});
+  } else {
+    // long period: totals only, no day-by-day chart
+    itemTasks.push({ what:"restaurants", fn: async () => {
+      const p = await call({ period:{from:P.from, to:P.to}, metrics:["REVENUE_AMOUNT"], group_by:["RESTAURANT"], filters:{RESTAURANT_IDS:allIds} }, force, meta, onWait);
+      for (const row of p.rows) { const r = restIdx(row.keys && row.keys.RESTAURANT); if (r >= 0) F.restTot[r] = mv(row,"REVENUE_AMOUNT"); }
+    }});
+  }
+  for (const w of windows) {
+    if (inSpan(w)) continue;
+    const rs = w.kind === "all" ? allIds : ACTIVE.filter(r => ROWS.some(x => x.start === w.s0 && x.r === r)).map(r => RESTS[r].id);
+    itemTasks.push({ what:"guests " + (w.s0 || ""), fn: async () => {
+      const p = await call({ period:w.main, compare:w.cmp, metrics:["GUEST_COUNT"], group_by:["RESTAURANT"], filters:{RESTAURANT_IDS:rs} }, force, meta, onWait);
+      for (const row of p.rows) { const r = restIdx(row.keys && row.keys.RESTAURANT); if (r >= 0) setGuests(w, r, mv(row,"GUEST_COUNT"), mc(row,"GUEST_COUNT")); }
+      if (p.meta.compare) { if (w.kind === "all") F.cmpAll = p.meta.compare; else F.cmp[w.s0] = p.meta.compare; }
+    }});
+  }
+  // go-list positions: one request for the report period with every restaurant and title at once
+  const allTitles = [...new Set(ROWS.map(x => x.item))];
+  const cmpMain = P.uniform ? F.cmpAll : F.cmp[P.from];
+  itemTasks.push({ what:"items", fn: async () => {
+    const input = { period:{from:P.from, to:P.to}, metrics:["ITEM_COUNT","REVENUE_AMOUNT","MARGIN_AMOUNT"], group_by:["RESTAURANT","MENU_ITEM"], filters:{RESTAURANT_IDS:activeIds, MENU_ITEM_TITLES:allTitles}, limit:10000 };
+    if (cmpMain) input.compare = cmpMain;
+    const by = aggByRest(await call(input, force, meta, onWait));
+    ACTIVE.forEach(r => { F.agg[r] = by[r] || {}; });
+    for (const x of ROWS) {
+      if (!P.uniform && x.start !== P.from) continue;
+      const o = F.agg[x.r] && F.agg[x.r][x.k];
+      F.rowSales[x.i] = o ? Object.assign({found:true}, o) : NONE();
+    }
+  }});
+  if (!P.uniform) {
+    // positions that started on other dates: their own period and comparison
+    for (const w of windows) {
+      if (w.s0 === P.from) continue;
+      const rows = ROWS.filter(x => x.start === w.s0);
+      const rs = [...new Set(rows.map(x => x.r))];
+      const titles = [...new Set(rows.map(x => x.item))];
+      itemTasks.push({ what:"items " + w.s0, fn: async () => {
+        const by = aggByRest(await call({ period:w.main, compare:w.cmp, metrics:["ITEM_COUNT","REVENUE_AMOUNT","MARGIN_AMOUNT"], group_by:["RESTAURANT","MENU_ITEM"], filters:{RESTAURANT_IDS:rs.map(r => RESTS[r].id), MENU_ITEM_TITLES:titles}, limit:10000 }, force, meta, onWait));
+        for (const x of rows) { const o = by[x.r] && by[x.r][x.k]; F.rowSales[x.i] = o ? Object.assign({found:true}, o) : NONE(); }
+      }});
+    }
+  }
+  // daily share of the go-list (go-list in force on the sale date)
+  if (spanFrom && nDays >= 2) {
+    itemTasks.push({ what:"daily", fn: async () => {
+      const p = await call({ period:{from:P.from, to:P.to}, metrics:["REVENUE_AMOUNT"], group_by:["RESTAURANT","DATE"], filters:{RESTAURANT_IDS:allIds, GOLIST_ONLY:true} }, force, meta, onWait);
+      for (const row of p.rows) { const r = restIdx(row.keys && row.keys.RESTAURANT), d = row.keys && row.keys.DATE; if (r >= 0 && d) F.glDay[r][d] = mv(row,"REVENUE_AMOUNT"); }
+    }});
+  } else F.chartSkip = nDays >= 2 ? "long" : "day";
+
+  // waiter ranking, same logic as the REP_GOLIST report
+  const wkey = row => restIdx(row.keys && row.keys.RESTAURANT) + "|" + ((row.keys && row.keys.EMPLOYEE_ID) || "");
+  waiterTasks.push({ what:"waiters", fn: async () => {
+    const p = await call({ period:{from:P.from, to:P.to}, metrics:["REVENUE_AMOUNT","PORTION_NORMALIZATION_COEFFICIENT"], group_by:["RESTAURANT","EMPLOYEE_ID"], filters:{RESTAURANT_IDS:allIds, MENU_ITEM_TYPES:NOMOD} }, force, meta, onWait);
+    for (const row of p.rows) { const r = restIdx(row.keys && row.keys.RESTAURANT); if (r < 0) continue; F.wTot[wkey(row)] = { r, name:cleanName(row.labels && row.labels.EMPLOYEE_ID), rev:mv(row,"REVENUE_AMOUNT"), qty:mv(row,"PORTION_NORMALIZATION_COEFFICIENT") }; }
+    F.wLoaded++;
+  }});
+  waiterTasks.push({ what:"waiters-golist", fn: async () => {
+    const p = await call({ period:{from:P.from, to:P.to}, metrics:["REVENUE_AMOUNT","PORTION_NORMALIZATION_COEFFICIENT","KITCHEN_PORTION_NORMALIZATION_COEFFICIENT","BAR_PORTION_NORMALIZATION_COEFFICIENT"], group_by:["RESTAURANT","EMPLOYEE_ID"], filters:{RESTAURANT_IDS:allIds, MENU_ITEM_TYPES:NOMOD, GOLIST_ONLY:true} }, force, meta, onWait);
+    for (const row of p.rows) { const r = restIdx(row.keys && row.keys.RESTAURANT); if (r < 0) continue; F.wTp[wkey(row)] = { rev:mv(row,"REVENUE_AMOUNT"), qty:mv(row,"PORTION_NORMALIZATION_COEFFICIENT"), k:mv(row,"KITCHEN_PORTION_NORMALIZATION_COEFFICIENT"), b:mv(row,"BAR_PORTION_NORMALIZATION_COEFFICIENT"), name:cleanName(row.labels && row.labels.EMPLOYEE_ID) }; }
+    F.wLoaded++;
+  }});
+
+  const tasks = st.tab === "waiters" ? waiterTasks.concat(itemTasks) : itemTasks.concat(waiterTasks);
+  F.total = tasks.length; F.done = 0; curF = F;
+  if (!hadData) S = F;
+  renderSync();
+  let lastPaint = 0;
+  const fail = (t, e) => { const x = F.errs.find(y => y.t === t); if (x) x.e = e; else F.errs.push({what:t.what, e, t}); };
+  const run = async list => {
+    let streak = 0;
+    for (let i = 0; i < list.length; i++) {
+      const t = list[i];
+      if (seq !== loadSeq) return;
+      try { await t.fn(); F.errs = F.errs.filter(x => x.t !== t); streak = 0; }
+      catch (e) {
+        fail(t, e);
+        // Mozg keeps refusing even after waiting: stop hammering it, the rest is retried later
+        if (isThrottle(e) && ++streak >= 2) { for (const rest of list.slice(i + 1)) fail(rest, e); if (!list.retry) F.done += list.length - i - 1; break; }
+      }
+      if (seq !== loadSeq) return;
+      if (!list.retry) F.done++;
+      renderSync();
+      if (!hadData && Date.now() - lastPaint > 700) { lastPaint = Date.now(); renderAll(); }
+    }
+  };
+  await run(tasks);
+  if (seq !== loadSeq) return;
+  // one more pass for requests Mozg turned away because of load
+  const again = F.errs.filter(x => isThrottle(x.e)).map(x => x.t);
+  if (again.length && !F.errs.some(x => DENIAL.has(x.e && x.e.code))) {
+    await countdown(20000, onWait);
+    if (seq !== loadSeq) return;
+    again.retry = true;
+    await run(again);
+    if (seq !== loadSeq) return;
+  }
+  curF = null; waitSec = 0;
+  F.storedAt = meta.storedAt;
+  const denial = F.errs.find(x => DENIAL.has(x.e && x.e.code));
+  if (denial) { pageErr = denial.e; phase = "error"; S = emptySales(); try { localStorage.removeItem(cacheKey()); } catch(_) {} renderAll(); return; }
+  if (F.errs.length && F.errs.length === tasks.length) { pageErr = F.errs[0].e; phase = "error"; if (!hadData) S = F; renderAll(); return; }
+  S = F; phase = F.errs.length ? "partial" : "ready";
+  if (!F.errs.length) { try { const snap = Object.assign({}, F); delete snap.errs; localStorage.setItem(F.key, JSON.stringify(snap)); } catch(e) {} }
+  renderAll();
+}
+
+/* ---------- derived ---------- */
+function derive(){
+  const uni = uniform();
+  const pDays = S.P && S.P.from <= S.P.to ? diffD(S.P.from, S.P.to) + 1 : null;
+  for (const x of ROWS) {
+    const s = S.rowSales[x.i];
+    const g = uni ? S.guestsAll[x.r] : (S.guests[x.start] && S.guests[x.start][x.r]);
+    x.s = s || null;
+    x.from = uni ? (S.P && S.P.from) : x.start;
+    x.days = uni ? pDays : (S.end && x.start <= S.end ? diffD(x.start, S.end) + 1 : null);
+    x.cmp = uni ? S.cmpAll : S.cmp[x.start];
+    x.qty = s ? s.qty : null; x.rev = s ? s.rev : null; x.mar = s ? s.mar : null;
+    x.marPct = s && s.rev > 0 ? s.mar / s.rev : null;
+    x.perDay = s && x.days ? s.qty / x.days : null;
+    x.per100 = s && g && g.g > 0 ? s.qty / g.g * 100 : null;
+    x.per100B = s && g && g.gB > 0 ? s.qtyB / g.gB * 100 : null;
+    x.delta = x.per100 != null && x.per100B > 0 ? x.per100 / x.per100B - 1 : null;
+    if (!s) x.state = "na";
+    else if (!s.found || s.qty <= 0) x.state = "none";
+    else if (!(s.qtyB > 0)) x.state = "new";
+    else if (x.delta == null) x.state = "na";
+    else if (x.delta >= 0.05) x.state = "up";
+    else if (x.delta <= -0.05) x.state = "down";
+    else x.state = "flat";
+  }
+}
+const inScope = x => st.rest < 0 || x.r === st.rest;
+const scopeRests = () => st.rest < 0 ? ACTIVE.slice() : [st.rest];
+const periodText = () => S.P && S.P.from <= S.P.to ? rangeShort(S.P.from, S.P.to) : "";
+const loadingNow = () => phase === "loading" || phase === "boot";
+const waitText = () => loadingNow() ? "загружаю из Mozg…" : (S.noData ? "нет данных за период" : "нет данных Mozg");
+
+function aggFor(r){
+  const m = S.agg[r]; if (!m) return null;
+  let rev = 0, mar = 0, qty = 0;
+  for (const k in m) { rev += m[k].rev; mar += m[k].mar; qty += m[k].qty; }
+  return {rev, mar, qty};
+}
+function restStats(r){
+  const rows = ROWS.filter(x => x.r === r);
+  const pos = new Set(rows.map(x => x.k)).size;
+  const sp = aggFor(r);
+  const tot = S.restTot[r];
+  return { pos, agg:sp, tot: tot || null, share: sp && tot ? sp.rev / tot : null,
+    up: rows.filter(x => x.state === "up").length, down: rows.filter(x => x.state === "down").length };
+}
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(title, lines, small, x, y){
+  tip.replaceChildren();
+  tip.appendChild(el("div", "tt", title));
+  for (const L of lines) {
+    const row = el("div", "tr");
+    const k = el("span", "k");
+    if (L.c) { const i = el("i"); i.style.background = L.c; k.appendChild(i); }
+    k.appendChild(document.createTextNode(L.k));
+    row.append(k, el("span", "vv", L.v));
+    tip.appendChild(row);
+  }
+  if (small) tip.appendChild(el("div", "sm", small));
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y + 14;
+  if (left + w > window.innerWidth - 8) left = x - w - 14;
+  if (top + h > window.innerHeight - 8) top = y - h - 14;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+
+/* ---------- render: header / sync / controls ---------- */
+function renderHeader(){
+  let tail;
+  if (isLive()) tail = LIVE_STATE.start ? "текущий, действует с " + ddmmyyyy(LIVE_STATE.start) : "текущий из Mozg";
+  else { const left = diffD(todayIso(), st.deadline); tail = left > 1 ? "осталось " + left + " дн." : left === 1 ? "остался 1 день" : left === 0 ? "последний день" : "завершён"; }
+  const n = ACTIVE.length || RESTS.length;
+  $("#eyebrow").textContent = "Гоу-лист сети · " + n + " " + plural(n, "ресторан", "ресторана", "ресторанов") + " · " + tail;
+  $("#h1till").textContent = isLive() ? (LIVE_STATE.start ? "с " + ddmmyyyy(LIVE_STATE.start) : "из Mozg") : "до " + ddmmyyyy(st.deadline);
+  $("#mvTitle").textContent = uniform() ? "Что изменилось к прошлому периоду" : "Что изменилось после старта";
+}
+function renderSync(){
+  const F = curF;
+  const pill = $("#pill"), txt = $("#pillText"), msg = $("#msg");
+  txt.replaceChildren(); msg.textContent = "";
+  $("#refresh").disabled = phase === "loading";
+  $("#retryBtn").hidden = !(phase === "partial" || (phase === "error" && pageErr && !DENIAL.has(pageErr.code)));
+  const dataLine = () => { if (!S.maxDate) return; txt.append("Mozg · ", el("b", null, "данные по " + ddmmyyyy(S.maxDate))); };
+  if (phase === "loading" || phase === "boot") {
+    pill.dataset.s = "loading";
+    if (waitSec > 0) { pill.dataset.s = "warn"; txt.textContent = "Mozg просит подождать · продолжу через " + waitSec + " с"; }
+    else txt.textContent = F && F.total ? "Загружаю данные из Mozg · " + Math.min(F.done + 1, F.total) + " из " + F.total : "Подключаюсь к Mozg…";
+  } else if (phase === "ready" || phase === "cached") {
+    pill.dataset.s = phase === "ready" ? "ready" : "loading"; dataLine();
+    if (S.storedAt) { const t = new Date(S.storedAt); txt.append(" · обновлено " + String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0")); }
+  } else if (phase === "partial") {
+    pill.dataset.s = "warn"; dataLine();
+    msg.textContent = "Не загрузилось " + S.errs.length + " из " + S.total + " запросов, часть цифр пустая. " + errText(S.errs[0].e);
+  } else if (phase === "error") {
+    pill.dataset.s = "error"; txt.textContent = S.P ? "Показаны прошлые данные" : "Продажи не загружены";
+    msg.textContent = errText(pageErr);
+  } else if (phase === "nomcp" || phase === "cached-nomcp") {
+    pill.dataset.s = "error"; txt.textContent = phase === "nomcp" ? "Продажи недоступны" : "Показаны сохранённые данные";
+    msg.textContent = "Открытая версия содержит только архивные списки позиций. Данных о продажах и сотрудниках нет.";
+  }
+  const pt = periodText();
+  $("#lineNote").textContent = pt ? pt + " · гоу-лист на дату продажи" : "";
+  $("#restNote").textContent = pt ? "продажи гоу-листа, " + pt : "";
+}
+
+function renderControls(){
+  const ds = $("#fDeadline");
+  ds.replaceChildren(...DEADLINES.filter(d => !d.live && usable(d)).map(d => new Option(d.live
+    ? "Текущий из Mozg" + (LIVE_STATE.start ? " · с " + ddmmyyyy(LIVE_STATE.start) : "") + (d.n ? " · " + d.n + " " + plural(d.n, "позиция", "позиции", "позиций") : "")
+    : "до " + ddmmyyyy(d.d) + " · " + d.n + " " + plural(d.n, "строка", "строки", "строк"), d.d)));
+  ds.value = st.deadline;
+  const dbox = $("#dChips"); dbox.replaceChildren();
+  for (const k of Object.keys(DEPTS)) {
+    const b = el("button", "pchip", DEPTS[k].t); b.type = "button";
+    b.title = DEPTS[k].list[0].toUpperCase() + DEPTS[k].list.slice(1);
+    b.setAttribute("aria-pressed", String(st.dept === k));
+    b.addEventListener("click", () => setDept(k));
+    dbox.appendChild(b);
+  }
+  const box = $("#pChips"); box.replaceChildren();
+  for (const p of PERIODS) {
+    const b = el("button", "pchip", p.t); b.type = "button";
+    if (p.k === "term") b.title = isLive() ? "С начала текущего гоу-листа" + (MAIN_START ? " (" + ddmmyyyy(MAIN_START) + ")" : "") + " по последний день с данными" : "С " + ddmmyyyy(MAIN_START) + " по " + ddmmyyyy(st.deadline) + " (или по последний день с данными)";
+    b.setAttribute("aria-pressed", String(st.mode === p.k));
+    b.addEventListener("click", () => setMode(p.k));
+    box.appendChild(b);
+  }
+  const form = $("#customForm");
+  form.classList.toggle("on", st.mode === "custom");
+  const mx = knownMax || addD(todayIso(), -1);
+  $("#pFrom").max = mx; $("#pTo").max = mx;
+  if (document.activeElement !== $("#pFrom") && document.activeElement !== $("#pTo")) {
+    let f = "", t = "";
+    if (st.mode === "custom") { f = st.from; t = st.to; }
+    else if (S.P && S.key === cacheKey() && !S.noData) { f = S.P.from; t = S.P.to; }
+    $("#pFrom").value = f; $("#pTo").value = t;
+  }
+  // summary line
+  const note = $("#pNote"); note.replaceChildren();
+  const add = (label, val) => { const s = el("span"); s.append(label + " ", el("b", null, val)); note.appendChild(s); };
+  if (S.P && S.key === cacheKey()) {
+    if (S.noData) { note.appendChild(el("span", "err", "За выбранный период в Mozg ещё нет данных (данные есть по " + ddmmyyyy(S.maxDate) + ").")); }
+    else if (S.P.uniform) {
+      { const nd = diffD(S.P.from, S.P.to) + 1; add("Отчёт:", range(S.P.from, S.P.to) + (nd > 1 ? " · " + nd + " дн." : " · 1 день")); }
+      if (S.cmpAll) add("Сравнение:", range(S.cmpAll.from, S.cmpAll.to));
+      if (st.mode === "custom" && st.to > S.P.to) note.appendChild(el("span", null, "в Mozg данные только по " + ddmmyyyy(S.maxDate)));
+    } else {
+      add("Отчёт:", "с даты старта каждой позиции по " + ddmmyyyy(S.P.to));
+      add("Сравнение:", "столько же дней до старта");
+    }
+  } else if (loadingNow()) note.appendChild(el("span", null, "Считаю период…"));
+  if (isLive() && LIVE_STATE.start) add("Текущий гоу-лист начался:", ddmmyyyy(LIVE_STATE.start) + " (найдено по продажам)");
+  if (isLive()) note.appendChild(el("span", null, "Состав берётся из продаж по гоу-листу в Mozg за период отчёта: позиция появляется после первой продажи"));
+  if (st.dept !== "all") add("Подразделения:", DEPTS[st.dept].t.toLowerCase() + " (" + DEPTS[st.dept].list + ")");
+  if (BAD) note.appendChild(el("span", "err", BAD + " " + plural(BAD, "строка", "строки", "строк") + " файла с этим сроком пропущено: дата начала позже даты окончания"));
+}
+
+function setDeadline(d){
+  if (d === st.deadline) return;
+  st.deadline = d; savePrefs(); buildRows(); fromCache(); phase = S.P ? "cached" : "boot"; renderAll(); load(false);
+}
+function setDept(k){
+  if (k === st.dept || !DEPTS[k]) return;
+  st.dept = k; savePrefs(); fromCache(); phase = S.P ? "cached" : "boot"; renderAll(); load(false);
+}
+function setMode(k){
+  if (k === st.mode) return;
+  st.mode = k; savePrefs(); fromCache(); phase = S.P ? "cached" : "boot"; renderAll(); load(false);
+}
+$("#customForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = $("#pFrom").value, t = $("#pTo").value;
+  const note = $("#pNote");
+  const fail = m => { note.replaceChildren(el("span", "err", m)); };
+  if (!f || !t) return fail("Укажите обе даты.");
+  if (f > t) return fail("Дата начала позже даты окончания.");
+  if (diffD(f, t) > 400) return fail("Период не длиннее 400 дней.");
+  if (knownMax && f > knownMax) return fail("В Mozg данные есть только по " + ddmmyyyy(knownMax) + ".");
+  st.from = f; st.to = t; st.mode = "custom"; savePrefs(); fromCache(); phase = S.P ? "cached" : "boot"; renderAll(); load(false);
+});
+$("#fDeadline").addEventListener("change", e => setDeadline(e.target.value));
+
+/* ---------- render: restaurant switch ---------- */
+function renderSeg(){
+  const nav = $("#restSeg"); nav.replaceChildren();
+  const mk = (label, r, n) => {
+    const b = el("button", "seg"); b.type = "button"; b.setAttribute("aria-pressed", String(st.rest === r));
+    if (r >= 0) { const d = el("span", "rdot"); d.style.background = RESTS[r].c; b.appendChild(d); }
+    b.appendChild(document.createTextNode(label)); b.appendChild(el("span", "n", String(n)));
+    b.addEventListener("click", () => setRest(r));
+    nav.appendChild(b);
+  };
+  if (st.tab === "waiters") {
+    const w = S.wLoaded >= 2 ? Object.values(S.wTot) : null;
+    mk("Вся сеть", -1, w ? w.length : "");
+    RESTS.forEach((R, r) => mk(R.name, r, w ? w.filter(x => x.r === r).length : ""));
+  } else {
+    mk("Вся сеть", -1, new Set(ROWS.map(x => x.r + "|" + x.k)).size);
+    RESTS.forEach((R, r) => mk(R.name, r, new Set(ROWS.filter(x => x.r === r).map(x => x.k)).size));
+  }
+}
+function setRest(r){ st.rest = r; savePrefs(); renderAll(); }
+
+/* ---------- render: KPIs ---------- */
+function kpi(label, valNode, sub){
+  const d = el("div", "kpi"); d.appendChild(el("div", "lbl", label));
+  const v = el("div", "val"); if (typeof valNode === "string") v.textContent = valNode; else v.appendChild(valNode);
+  d.appendChild(v); if (sub != null) d.appendChild(el("div", "sub", sub)); return d;
+}
+function renderKpis(){
+  const box = $("#kpis"); box.replaceChildren();
+  const rows = ROWS.filter(inScope);
+  const pos = new Set(rows.map(x => x.r + "|" + x.k)).size;
+  const names = new Set(rows.map(x => x.k)).size, groups = new Set(rows.map(x => x.g)).size;
+  box.appendChild(kpi("Позиций в гоу-листе", nf0.format(pos), names + " " + plural(names, "название", "названия", "названий") + " · " + groups + " " + plural(groups, "группа", "группы", "групп") + " меню"));
+  let rev = 0, mar = 0, tot = 0, ok = scopeRests().length > 0;
+  for (const r of scopeRests()) { const sp = aggFor(r); if (!sp || !S.restTot[r]) { ok = false; continue; } rev += sp.rev; mar += sp.mar; tot += S.restTot[r]; }
+  const period = periodText();
+  box.appendChild(kpi("Выручка гоу-листа", ok ? money(rev) : "—", ok ? period + " · маржа " + pct(rev ? mar/rev : null, 0) : waitText()));
+  box.appendChild(kpi("Доля в выручке ресторанов", ok ? pct(tot ? rev/tot : null) : "—", ok ? "из " + money(tot) + " за " + period : waitText()));
+  const up = rows.filter(x => x.state === "up").length, down = rows.filter(x => x.state === "down").length;
+  const known = rows.some(x => x.state !== "na");
+  const sp = el("div", "split");
+  if (known) { sp.append(el("span", "up-t", "▲ " + up), el("span", "down-t", "▼ " + down)); } else sp.textContent = "—";
+  box.appendChild(kpi(uniform() ? "Продажи к прошлому периоду" : "Продажи к периоду до старта", sp, known ? "растут / падают, на 100 гостей" : waitText()));
+}
+
+/* ---------- render: restaurants table ---------- */
+function renderRests(){
+  const t = $("#restTbl"); t.replaceChildren();
+  const th = el("thead"); const hr = el("tr");
+  [["Ресторан"],["Позиций","c-pos"],["Выручка"],["Доля"],["▲ / ▼"]].forEach(h => { const c = el("th", h[1] || null, h[0]); if (h[0] === "▲ / ▼") c.title = "Позиций растут / падают на 100 гостей"; hr.appendChild(c); });
+  th.appendChild(hr); t.appendChild(th);
+  const tb = el("tbody");
+  let sRev = 0, sTot = 0, sPos = 0, sUp = 0, sDown = 0, all = ACTIVE.length > 0;
+  ACTIVE.forEach(r => {
+    const R = RESTS[r], s = restStats(r);
+    const tr = el("tr"); if (st.rest === r) tr.className = "sel";
+    tr.tabIndex = 0; tr.setAttribute("role", "button"); tr.setAttribute("aria-label", "Показать " + R.name);
+    tr.addEventListener("click", () => setRest(st.rest === r ? -1 : r));
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setRest(st.rest === r ? -1 : r); } });
+    const c1 = el("td"); const nm = el("span", "nm"); const d = el("span", "rdot"); d.style.background = R.c; nm.append(d, R.name); c1.appendChild(nm);
+    const c3 = el("td", null, s.agg ? money(s.agg.rev) : "—");
+    const c4 = el("td"); const mt = el("span", "meter"); const i = el("i"); const b = el("b"); b.style.background = R.c; b.style.width = s.share != null ? Math.min(100, s.share*100) + "%" : "0"; i.appendChild(b); mt.append(i, el("span", null, pct(s.share, 0))); c4.appendChild(mt);
+    const c5 = el("td"); const ud = el("span", "ud");
+    if (ROWS.some(x => x.r === r && x.state !== "na")) ud.append(el("span", "up-t", "▲ " + s.up), el("span", "down-t", "▼ " + s.down)); else ud.textContent = "—";
+    c5.appendChild(ud);
+    tr.append(c1, el("td", "c-pos", String(s.pos)), c3, c4, c5);
+    tb.appendChild(tr);
+    if (s.agg && s.tot) { sRev += s.agg.rev; sTot += s.tot; } else all = false;
+    sPos += s.pos; sUp += s.up; sDown += s.down;
+  });
+  t.appendChild(tb);
+  if (ACTIVE.length > 1) {
+    const tf = el("tfoot"); const fr = el("tr");
+    fr.append(el("td", null, "Сеть"), el("td", "c-pos", String(sPos)), el("td", null, all ? money(sRev) : "—"), el("td", null, all ? pct(sTot ? sRev/sTot : null, 0) : "—"));
+    const c5 = el("td"); if (ROWS.some(x => x.state !== "na")) { const ud = el("span", "ud"); ud.append(el("span", "up-t", "▲ " + sUp), el("span", "down-t", "▼ " + sDown)); c5.appendChild(ud); } else c5.textContent = "—";
+    fr.appendChild(c5); tf.appendChild(fr); t.appendChild(tf);
+  }
+}
+
+/* ---------- render: line chart ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+function renderLine(){
+  const box = $("#line"), leg = $("#lineLegend");
+  box.replaceChildren(); leg.replaceChildren();
+  const rs = scopeRests();
+  if (!S.P || S.noData) { box.appendChild(el("div", "empty", loadingNow() ? "Загружаю продажи из Mozg…" : S.noData ? "За этот период данных ещё нет" : "Нет данных Mozg")); return; }
+  const dates = []; for (let d = S.P.from; d <= S.P.to; d = addD(d, 1)) dates.push(d);
+  if (dates.length < 2 || S.chartSkip === "day") { box.appendChild(el("div", "empty", "За один день график по дням не строится — выберите период от двух дней")); return; }
+  if (S.chartSkip === "long") { box.appendChild(el("div", "empty", "График по дням строится для периодов до " + DAY_SPAN_MAX + " дней")); return; }
+  const series = rs.map(r => ({ r, pts: dates.map(d => { const t = S.restDay[r] && S.restDay[r][d]; const g = S.glDay[r] && S.glDay[r][d]; return t > 0 && g != null ? g / t : null; }) }))
+                   .filter(s => s.pts.some(v => v != null));
+  if (!series.length) { box.appendChild(el("div", "empty", loadingNow() ? "Загружаю продажи из Mozg…" : "По дням данных нет")); return; }
+  if (series.length > 1) series.forEach(s => { const sp = el("span"); const i = el("i"); i.style.background = RESTS[s.r].c; sp.append(i, RESTS[s.r].name); leg.appendChild(sp); });
+  else { const sp = el("span"); const i = el("i"); i.style.background = RESTS[series[0].r].c; sp.append(i, RESTS[series[0].r].name + " — доля выручки позиций гоу-листа"); leg.appendChild(sp); }
+  const W = Math.max(280, box.clientWidth || 600), H = 250, m = {l:40, r:14, t:10, b:26};
+  const vals = series.flatMap(s => s.pts.filter(v => v != null));
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const span = Math.max(hi - lo, 0.02);
+  const steps = [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2];
+  const step = steps.find(s => (span + 2*s) / s <= 6) || 0.2;
+  let a = Math.max(0, Math.floor(lo / step) * step), b = Math.ceil(hi / step) * step;
+  if (b - a < step*2) b = a + step*2;
+  const n = dates.length;
+  const xf = i => n === 1 ? m.l + (W - m.l - m.r) / 2 : m.l + i * (W - m.l - m.r) / (n - 1);
+  const yf = v => m.t + (1 - (v - a) / (b - a)) * (H - m.t - m.b);
+  const svg = sv("svg", {viewBox:"0 0 " + W + " " + H, height:H, role:"img", "aria-label":"Доля гоу-листа в выручке по дням"});
+  for (let v = a; v <= b + 1e-9; v += step) {
+    const y = yf(v);
+    svg.appendChild(sv("line", {x1:m.l, x2:W - m.r, y1:y, y2:y, stroke:"var(--grid)", "stroke-width":1}));
+    const t = sv("text", {x:m.l - 8, y:y + 4, "text-anchor":"end"}); t.textContent = nf0.format(Math.round(v*100)) + "%"; svg.appendChild(t);
+  }
+  svg.appendChild(sv("line", {x1:m.l, x2:W - m.r, y1:H - m.b, y2:H - m.b, stroke:"var(--axis)", "stroke-width":1}));
+  const pxPer = n > 1 ? (W - m.l - m.r) / (n - 1) : W;
+  const every = Math.max(1, Math.ceil(48 / pxPer));
+  dates.forEach((d, i) => {
+    if (i % every !== 0 && i !== n - 1) return;
+    if (i !== n - 1 && ((n - 1 - i) < every || (n - 1 - i) * pxPer < 48)) return;
+    const t = sv("text", {x:xf(i), y:H - 8, "text-anchor": n === 1 ? "middle" : i === 0 ? "start" : i === n - 1 ? "end" : "middle"}); t.textContent = ddmm(d); svg.appendChild(t);
+  });
+  for (const s of series) {
+    let dstr = "", pen = false;
+    s.pts.forEach((v, i) => { if (v == null) { pen = false; return; } dstr += (pen ? "L" : "M") + xf(i).toFixed(1) + " " + yf(v).toFixed(1); pen = true; });
+    svg.appendChild(sv("path", {d:dstr, fill:"none", stroke:RESTS[s.r].c, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round"}));
+    let li = s.pts.length - 1; while (li >= 0 && s.pts[li] == null) li--;
+    if (li >= 0) svg.appendChild(sv("circle", {cx:xf(li), cy:yf(s.pts[li]), r:4, fill:RESTS[s.r].c, stroke:"var(--surface)", "stroke-width":2}));
+  }
+  const cross = sv("line", {x1:0, x2:0, y1:m.t, y2:H - m.b, stroke:"var(--line-2)", "stroke-width":1, visibility:"hidden"});
+  svg.appendChild(cross);
+  const dots = series.map(s => { const c = sv("circle", {r:4, fill:RESTS[s.r].c, stroke:"var(--surface)", "stroke-width":2, visibility:"hidden"}); svg.appendChild(c); return c; });
+  const hit = sv("rect", {x:m.l - 6, y:0, width:W - m.l - m.r + 12, height:H, fill:"transparent"});
+  svg.appendChild(hit);
+  const onMove = ev => {
+    const rect = svg.getBoundingClientRect(); const px = (ev.clientX - rect.left) * (W / rect.width);
+    const i = Math.max(0, Math.min(n - 1, Math.round(n === 1 ? 0 : (px - m.l) / pxPer)));
+    const x = xf(i); cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    const lines = [];
+    series.forEach((s, j) => { const v = s.pts[i]; if (v == null) { dots[j].setAttribute("visibility", "hidden"); return; } dots[j].setAttribute("cx", x); dots[j].setAttribute("cy", yf(v)); dots[j].setAttribute("visibility", "visible"); lines.push({k:RESTS[s.r].name, v:pct(v), c:RESTS[s.r].c, raw:v, r:s.r}); });
+    lines.sort((p, q) => q.raw - p.raw);
+    const d = dates[i];
+    const small = lines.length === 1 ? money(S.glDay[lines[0].r][d]) + " из " + money(S.restDay[lines[0].r][d]) : null;
+    showTip(ddmm(d) + ", " + WD[new Date(toMs(d)).getUTCDay()], lines, small, ev.clientX, ev.clientY);
+  };
+  hit.addEventListener("pointermove", onMove);
+  hit.addEventListener("pointerdown", onMove);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); hideTip(); });
+  box.appendChild(svg);
+}
+
+/* ---------- render: group bars ---------- */
+function renderBars(){
+  const box = $("#bars"); box.replaceChildren();
+  const rs = scopeRests();
+  if (!rs.some(r => S.agg[r])) { box.appendChild(el("div", "empty", loadingNow() ? "Загружаю продажи из Mozg…" : S.noData ? "За этот период данных ещё нет" : "Нет данных Mozg")); $("#barNote").textContent = ""; return; }
+  const G = {}, seen = new Set();
+  for (const x of ROWS) {
+    if (!inScope(x) || !S.agg[x.r]) continue;
+    const key = x.r + "|" + x.k; if (seen.has(key)) continue; seen.add(key);
+    const o = S.agg[x.r][x.k];
+    const g = G[x.g] || (G[x.g] = {g:x.g, rev:0, mar:0, n:0});
+    g.n++; if (o) { g.rev += o.rev; g.mar += o.mar; }
+  }
+  const list = Object.values(G).sort((p, q) => q.rev - p.rev);
+  const total = list.reduce((s, g) => s + g.rev, 0);
+  const TOP = 10;
+  const shown = list.slice(0, TOP), rest = list.slice(TOP);
+  const restRev = rest.reduce((s, g) => s + g.rev, 0);
+  const max = Math.max(1, restRev, ...shown.map(g => g.rev));
+  const mk = (g, isRest) => {
+    const b = el("button", "bar" + (isRest ? " rest" : "") + (st.group === g.g ? " on" : "")); b.type = "button";
+    const t = el("span", "t", g.g); const tr = el("span", "track"); const f = el("span", "fill"); f.style.width = (g.rev / max * 100) + "%"; tr.appendChild(f);
+    b.append(t, tr, el("span", "v", money(g.rev)));
+    const tipIt = ev => showTip(g.g, [{k:"выручка", v:money(g.rev)}, {k:"доля гоу-листа", v:pct(total ? g.rev/total : null)}, {k:"маржа", v:pct(g.rev ? g.mar/g.rev : null, 0)}], g.n + " " + plural(g.n, "позиция", "позиции", "позиций") + (isRest ? "" : " · нажмите, чтобы открыть"), ev.clientX, ev.clientY);
+    b.addEventListener("pointermove", tipIt); b.addEventListener("pointerleave", hideTip);
+    b.addEventListener("focus", () => { const r = b.getBoundingClientRect(); tipIt({clientX:r.right - 40, clientY:r.top}); });
+    b.addEventListener("blur", hideTip);
+    if (!isRest) b.addEventListener("click", () => { hideTip(); st.group = st.group === g.g ? "" : g.g; renderBars(); renderTable(); $("#tableCard").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
+    box.appendChild(b);
+  };
+  shown.forEach(g => mk(g, false));
+  if (rest.length) mk({g:"Остальные " + rest.length + " " + plural(rest.length, "группа", "группы", "групп"), rev:restRev, mar:rest.reduce((s, g) => s + g.mar, 0), n:rest.reduce((s, g) => s + g.n, 0)}, true);
+  $("#barNote").textContent = periodText() + " · нажмите, чтобы открыть позиции";
+}
+
+/* ---------- render: movers ---------- */
+const moverMin = () => { const d = S.P && S.P.from <= S.P.to ? diffD(S.P.from, S.P.to) + 1 : 30; return d >= 20 ? 15 : d >= 10 ? 8 : 5; };
+function renderMovers(){
+  const box = $("#movers"); box.replaceChildren();
+  const mn = moverMin();
+  const cand = ROWS.filter(x => inScope(x) && x.delta != null && x.s && x.s.qty >= mn && x.s.qtyB >= mn);
+  const mk = (title, cls, list) => {
+    const d = el("div", "mv"); const h = el("h3"); h.append(el("span", cls === "up" ? "up-t" : "down-t", cls === "up" ? "▲" : "▼"), title); d.appendChild(h);
+    if (!list.length) { d.appendChild(el("div", "note", ROWS.some(x => x.state !== "na") ? "Таких позиций нет" : waitText())); return d; }
+    const ol = el("ol");
+    for (const x of list) {
+      const li = el("li");
+      const it = el("span", "it", x.item); it.title = x.item;
+      const meta = el("span", "meta");
+      if (st.rest < 0) { const dd = el("span", "rdot"); dd.style.background = RESTS[x.r].c; dd.style.width = dd.style.height = "8px"; meta.appendChild(dd); }
+      meta.appendChild(el("span", null, (st.rest < 0 ? RESTS[x.r].name + " · " : "") + "было " + nf1.format(x.per100B) + " → стало " + nf1.format(x.per100)));
+      li.append(it, chipFor(x), meta);
+      ol.appendChild(li);
+    }
+    d.appendChild(ol); return d;
+  };
+  const ups = cand.filter(x => x.delta >= 0.05).sort((p, q) => q.delta - p.delta).slice(0, 5);
+  const downs = cand.filter(x => x.delta <= -0.05).sort((p, q) => p.delta - q.delta).slice(0, 5);
+  box.append(mk("Растут сильнее всех", "up", ups), mk("Проседают сильнее всех", "down", downs));
+}
+function chipFor(x){
+  switch (x.state) {
+    case "up": return el("span", "chip up", "▲ " + signPct(x.delta));
+    case "down": return el("span", "chip down", "▼ " + signPct(x.delta));
+    case "flat": return el("span", "chip flat", "≈ " + signPct(x.delta));
+    case "new": return el("span", "chip new", "новая");
+    case "none": return el("span", "chip none", "нет продаж");
+    default: return el("span", "chip na", loadingNow() ? "…" : "—");
+  }
+}
+
+/* ---------- render: main table ---------- */
+const COLS = [
+  {k:"item", t:"Позиция", cls:"l c-item", sortv:x => x.item.toLowerCase()},
+  {k:"rest", t:"Ресторан", cls:"l c-rest", sortv:x => x.r},
+  {k:"start", t:"В гоу-листе", cls:"l", sortv:x => x.start},
+  {k:"qty", t:"Продано, шт", sortv:x => x.qty},
+  {k:"rev", t:"Выручка", sortv:x => x.rev},
+  {k:"marPct", t:"Маржа", sortv:x => x.marPct},
+  {k:"perDay", t:"В день, шт", sortv:x => x.perDay},
+  {k:"per100", t:"На 100 гостей: было → стало", sortv:x => x.per100},
+  {k:"delta", t:"Динамика", sortv:x => x.delta == null ? (x.state === "new" ? 1e9 : null) : x.delta}
+];
+const CHIPS = [["all","Все"],["up","Растут"],["flat","Без изменений"],["down","Падают"],["new","Новые"],["none","Нет продаж"]];
+function tableRows(ignoreChip){
+  const q = norm(st.q);
+  return ROWS.filter(x => inScope(x) && (!st.group || x.g === st.group) && (!st.start || x.start === st.start) && (!q || x.k.includes(q) || norm(x.g).includes(q)) && (ignoreChip || st.chip === "all" || x.state === st.chip));
+}
+function renderFilters(){
+  const gs = $("#fGroup"), ss = $("#fStart");
+  const scopeRows = ROWS.filter(inScope);
+  const groups = [...new Set(scopeRows.map(x => x.g))].sort((a, b) => a.localeCompare(b, "ru"));
+  if (st.group && !groups.includes(st.group)) st.group = "";
+  gs.replaceChildren(new Option("Все группы меню", ""), ...groups.map(g => new Option(g, g)));
+  gs.value = st.group;
+  const starts = [...new Set(scopeRows.map(x => x.start))].sort();
+  if (st.start && !starts.includes(st.start)) st.start = "";
+  ss.replaceChildren(new Option("Любой старт", ""), ...starts.map(s => new Option("Старт " + ddmmyyyy(s) + " · " + scopeRows.filter(x => x.start === s).length, s)));
+  ss.value = st.start;
+  const base = tableRows(true);
+  const chips = $("#chips"); chips.replaceChildren();
+  for (const [k, t] of CHIPS) {
+    const n = k === "all" ? base.length : base.filter(x => x.state === k).length;
+    if (k !== "all" && !n && st.chip !== k) continue;
+    const b = el("button", "fchip"); b.type = "button"; b.setAttribute("aria-pressed", String(st.chip === k));
+    b.append(t, el("span", "n", String(n)));
+    b.addEventListener("click", () => { st.chip = k; renderTable(); });
+    chips.appendChild(b);
+  }
+  $("#reset").hidden = !(st.q || st.group || st.start || st.chip !== "all");
+}
+function renderTable(){
+  renderFilters();
+  $("#tbl").classList.toggle("one-rest", st.rest >= 0);
+  const head = $("#thead"); head.replaceChildren();
+  const hr = el("tr");
+  for (const c of COLS) {
+    const th = el("th", c.cls || null);
+    if (st.sort.k === c.k) th.setAttribute("aria-sort", st.sort.dir > 0 ? "ascending" : "descending");
+    const b = el("button"); b.type = "button"; b.append(c.t + (st.sort.k === c.k ? (st.sort.dir > 0 ? " ↑" : " ↓") : ""));
+    b.addEventListener("click", () => { if (st.sort.k === c.k) st.sort.dir *= -1; else { st.sort.k = c.k; st.sort.dir = ["item","rest","start"].includes(c.k) ? 1 : -1; } renderTable(); });
+    th.appendChild(b); hr.appendChild(th);
+  }
+  head.appendChild(hr);
+  const col = COLS.find(c => c.k === st.sort.k) || COLS[4];
+  const rows = tableRows(false).slice().sort((p, q) => {
+    const a = col.sortv(p), b = col.sortv(q);
+    if (a == null && b == null) return 0; if (a == null) return 1; if (b == null) return -1;
+    return (a < b ? -1 : a > b ? 1 : 0) * st.sort.dir || p.item.localeCompare(q.item, "ru");
+  });
+  const body = $("#tbody"); body.replaceChildren();
+  const frag = document.createDocumentFragment();
+  const dash = () => el("span", "mut", loadingNow() && !S.P ? "…" : "—");
+  const uni = uniform();
+  for (const x of rows) {
+    const tr = el("tr");
+    const c1 = el("td", "l c-item"); c1.append(el("span", "it-n", x.item), el("span", "it-g", x.g));
+    const c2 = el("td", "l c-rest"); const nm = el("span", "nm"); nm.style.display = "inline-flex"; nm.style.gap = "6px"; nm.style.alignItems = "center"; const d = el("span", "rdot"); d.style.background = RESTS[x.r].c; d.style.width = d.style.height = "8px"; nm.append(d, RESTS[x.r].name); c2.appendChild(nm);
+    const c3 = el("td", "l"); c3.append("с " + ddmm(x.start)); if (!uni && x.days) c3.appendChild(el("span", "mut", " · " + x.days + " дн."));
+    const c4 = el("td"); x.s ? c4.append(qtyFmt(x.qty)) : c4.appendChild(dash());
+    const c5 = el("td"); x.s ? c5.append(moneyFull(x.rev)) : c5.appendChild(dash());
+    const c6 = el("td"); x.marPct != null ? c6.append(pct(x.marPct, 0)) : c6.appendChild(dash());
+    const c7 = el("td"); x.perDay != null && x.s && x.s.found ? c7.append(x.perDay >= 10 ? nf0.format(x.perDay) : nf1.format(x.perDay)) : c7.appendChild(dash());
+    const c8 = el("td");
+    if (x.per100 != null && x.s.found) {
+      const p = el("span", "per"); p.append(el("s", null, x.per100B != null ? nf1.format(x.per100B) : "—"), "→ ", el("span", null, nf1.format(x.per100)));
+      c8.title = (uni ? "Прошлый период" : "До старта") + (x.cmp ? " (" + rangeShort(x.cmp.from, x.cmp.to) + ")" : "") + ": " + (x.per100B != null ? nf1.format(x.per100B) : "—") + " шт. на 100 гостей\n" + (uni ? "Период отчёта" : "В гоу-листе") + " (" + rangeShort(x.from, S.end) + "): " + nf1.format(x.per100);
+      c8.appendChild(p);
+    } else c8.appendChild(dash());
+    const c9 = el("td"); c9.appendChild(chipFor(x));
+    if (x.state === "none") c9.title = "Mozg не вернул продаж по этому названию в этом ресторане за период";
+    tr.append(c1, c2, c3, c4, c5, c6, c7, c8, c9);
+    frag.appendChild(tr);
+  }
+  if (!rows.length) { const tr = el("tr"); const td = el("td", "l", !ROWS.length && isLive() ? (loadingNow() ? "Загружаю состав гоу-листа из Mozg…" : "По этому гоу-листу в Mozg ещё нет продаж — позиции появятся после первых продаж.") : "Ничего не найдено. Измените фильтры."); td.colSpan = COLS.length; td.style.padding = "24px 20px"; td.style.color = "var(--muted)"; tr.appendChild(td); frag.appendChild(tr); }
+  body.appendChild(frag);
+  const sumRev = rows.reduce((s, x) => s + (x.rev || 0), 0);
+  $("#count").textContent = rows.length + " " + plural(rows.length, "строка", "строки", "строк") + (rows.some(x => x.s) ? " · " + money(sumRev) : "");
+  $("#tnote").textContent = !S.P || S.noData ? "" : uni
+    ? "Продажи за " + range(S.P.from, S.P.to) + ". «Было» — " + (S.cmpAll ? range(S.cmpAll.from, S.cmpAll.to) : "прошлый период") + ". Наведите на «было → стало», чтобы увидеть периоды."
+    : "Продажи — с даты старта позиции по " + ddmmyyyy(S.end) + ". «Было» — столько же дней до старта. Наведите на «было → стало», чтобы увидеть периоды.";
+}
+
+/* ---------- render: notes ---------- */
+function renderNotes(){
+  const box = $("#notes"); box.replaceChildren();
+  const p = (b, t) => { const e = el("p"); e.append(el("b", null, b + " "), t); box.appendChild(e); };
+  if (st.tab === "waiters") {
+    p("Как считается.", "Так же, как в отчёте REP_GOLIST: ТП — продажи позиций гоу-листа, который действовал в день продажи по настройке в Mozg. Модификаторы не включены. Суммы — с НДС, с учётом скидок и наценок. Штуки — нормированные порции.");
+    p("Рейтинг.", "Вариант расчёта выбирается над таблицей: «% позиций гоу-листа» — доля порций гоу-листа во всех порциях сотрудника (%ТП шт.); «Объём гоу-листа» — сколько порций гоу-листа продано (Объём ТП); «% выручки» — доля выручки гоу-листа в выручке сотрудника (%ТП руб.), как в отчёте REP_GOLIST. Карточки ресторанов и лидеры считаются по тому же варианту.");
+    p("Подразделения.", "Переключатель «Все / Зал / Доставка» вверху фильтрует рейтинг так же, как вкладку позиций. Зал — " + DEPTS.hall.list + ". Доставка — " + DEPTS.delivery.list + ".");
+    p("Отличие от вкладки «Позиции».", "Там гоу-лист берётся из файла по выбранному сроку и позиции сопоставляются по названию, поэтому выручка гоу-листа на двух вкладках может немного расходиться.");
+    return;
+  }
+  const n = DEADLINES.find(d => d.d === st.deadline);
+  if (isLive()) p("Что в списке.", "«Текущий из Mozg» — гоу-лист, который сейчас заведён в Mozg. Его состав страница берёт из продаж: это позиции, которые за период отчёта продавались как позиции гоу-листа. Позиция, которую ещё ни разу не продали, появится после первой продажи. Начало текущего гоу-листа страница находит сама: это первый день, с которого почти все продажи по гоу-листу приходятся на его позиции. Если выбрать период, который захватывает прошлый гоу-лист, его позиции тоже попадут в список. Новый гоу-лист, заведённый в Mozg, появится здесь сам. Гоу-листы из файла выбираются вверху, в поле «Гоу-лист».");
+  else p("Что в списке.", "Строки файла «Гоу-листы» со сроком окончания " + ddmmyyyy(st.deadline) + " (" + (n ? n.n : ROWS.length) + ")" + (st.deadline === "2026-09-26" ? "; этот гоу-лист закрыт 26.09, хотя в файле стоял срок 30.09" : "") + ". Другой срок выбирается вверху, в поле «Гоу-лист».");
+  p("Продажи.", "Mozg, суммы с НДС. Позиции сопоставлены с меню Mozg по названию; карточки с одинаковым названием суммируются. «Нет продаж» значит, что Mozg не вернул продаж по этому названию в этом ресторане: позицию не продавали или в меню она называется иначе.");
+  if (uniform()) p("Период отчёта.", "Все цифры — за один период для всех позиций. «Было» — столько же дней сразу перед ним. Если позиция попала в гоу-лист позже начала периода, в её продажи входят и дни до старта — дата старта видна в колонке «В гоу-листе».");
+  else {
+    const late = S.P ? ROWS.filter(x => x.start > S.P.from).length : 0;
+    p("Период отчёта «С даты старта».", "В таблице у каждой позиции свой период: от даты старта до последнего дня с данными; «было» — столько же дней перед стартом. Итоги наверху, доля в выручке и группы меню считаются с основной даты старта этого гоу-листа (" + ddmmyyyy(MAIN_START) + ")" + (late ? "; для " + late + " " + plural(late, "позиции", "позиций", "позиций") + ", стартовавших позже, туда входят и дни до старта." : ".") + " Этот режим делает больше запросов к Mozg, поэтому грузится дольше.");
+  }
+  p("Доля по дням.", "График считает долю гоу-листа, который действовал в день продажи по настройке в Mozg, — так же, как рейтинг официантов.");
+  p("Подразделения.", "Переключатель «Все / Зал / Доставка» вверху фильтрует все цифры на обеих вкладках. Зал — " + DEPTS.hall.list + ". Доставка — " + DEPTS.delivery.list + ". В доставке и выносе Mozg считает одного гостя на заказ, поэтому «на 100 гостей» там значит «на 100 заказов».");
+  p("Динамика.", "Продажи в штуках на 100 гостей ресторана против периода «было». Нормировка на гостей убирает сезонные колебания трафика. «Растут» и «Падают» — изменение больше чем на 5 %. «Новая» — в периоде «было» продаж не было. В блоке «Что изменилось» — позиции, где продано не меньше " + moverMin() + " шт. в обоих периодах.");
+}
+
+/* ---------- waiters (REP_GOLIST logic) ---------- */
+function waitersAll(){
+  if (!(S.wLoaded >= 2)) return null;
+  const list = [];
+  for (const key in S.wTot) {
+    const t = S.wTot[key], g = S.wTp[key] || {rev:0, qty:0, k:0, b:0};
+    list.push({ key, r:t.r, name:t.name, rev:t.rev, qty:t.qty, tpRev:g.rev, tpQty:g.qty, tpK:g.k, tpB:g.b,
+      shRub: t.rev > 0 ? g.rev / t.rev : null, shQty: t.qty > 0 ? g.qty / t.qty : null });
+  }
+  // go-list sales by someone missing from the totals query (should not happen) still count
+  for (const key in S.wTp) if (!S.wTot[key]) { const g = S.wTp[key]; const r = +key.split("|")[0]; if (r >= 0) list.push({ key, r, name:g.name, rev:0, qty:0, tpRev:g.rev, tpQty:g.qty, tpK:g.k, tpB:g.b, shRub:null, shQty:null }); }
+  return list;
+}
+// ranking variants: 1 — share of go-list portions, 2 — go-list volume, and the REP_GOLIST report's share of revenue
+const RANKS = {
+  shQty: { btn:"% позиций гоу-листа", short:"%ТП шт.", col:"shQty", val:x => x.shQty, tie:x => x.tpQty, fmt:v => pct(v),
+           what:"доля порций гоу-листа во всех порциях, которые продал сотрудник", cards:"доля позиций гоу-листа" },
+  tpQty: { btn:"Объём гоу-листа", short:"Объём ТП", col:"tpQty", val:x => x.tpQty, tie:x => x.shQty, fmt:v => nf0.format(Math.round(v || 0)) + " порц.",
+           what:"сколько порций гоу-листа продал сотрудник", cards:"объём продаж гоу-листа" },
+  shRub: { btn:"% выручки (как в отчёте)", short:"%ТП руб.", col:"shRub", val:x => x.shRub, tie:x => x.tpRev, fmt:v => pct(v),
+           what:"доля выручки гоу-листа в выручке сотрудника, как в отчёте REP_GOLIST", cards:"доля гоу-листа в выручке" }
+};
+const RANK = () => RANKS[st.wRank] || RANKS.shQty;
+const rankSort = (a, b) => {
+  const R = RANK();
+  return ((R.val(b) ?? -1) - (R.val(a) ?? -1)) || ((R.tie(b) ?? -1) - (R.tie(a) ?? -1)) || (b.rev - a.rev) || a.name.localeCompare(b.name, "ru");
+};
+function wSummary(list){
+  let rev = 0, tp = 0, qty = 0, tq = 0;
+  for (const x of list) { rev += x.rev; tp += x.tpRev; qty += x.qty; tq += x.tpQty; }
+  return { n:list.length, rev, tp, qty, tq, tpQty:tq, shRub: rev > 0 ? tp / rev : null, shQty: qty > 0 ? tq / qty : null };
+}
+const pp = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf1.format(Math.abs(v * 100)) + " п.п.";
+const portions = v => nf0.format(Math.round(v || 0)) + " порц.";
+function renderRankSeg(){
+  const box = $("#wRankSeg"); box.replaceChildren();
+  Object.keys(RANKS).forEach(k => {
+    const b = el("button", "pchip", RANKS[k].btn); b.type = "button";
+    b.setAttribute("aria-pressed", String(st.wRank === k));
+    b.addEventListener("click", () => { if (st.wRank === k) return; st.wRank = k; st.wsort = {k:"rank", dir:1}; savePrefs(); renderWaiters(); });
+    box.appendChild(b);
+  });
+}
+function renderWaiters(){
+  renderRankSeg();
+  const R = RANK();
+  const all = waitersAll();
+  const period = periodText();
+  const kb = $("#wKpis"); kb.replaceChildren();
+  const cards = $("#wCards"); cards.replaceChildren();
+  const scope = all ? (st.rest < 0 ? all : all.filter(x => x.r === st.rest)) : null;
+  const sm = scope ? wSummary(scope) : null;
+  const net = all ? wSummary(all) : null;
+  const wait = S.noData ? "нет данных за период" : waitText();
+  const oneRest = st.rest >= 0 && net && sm;
+  const tile = (key, label, value, sub) => {
+    const on = R.col === key;
+    const t = kpi(label, value, sm ? (on ? "метрика рейтинга · " : "") + sub : wait);
+    if (on) t.classList.add("on");
+    kb.appendChild(t);
+  };
+  tile("tpRev", "Выручка ТП", sm ? money(sm.tp) : "—", sm ? "из " + money(sm.rev) + " · " + sm.n + " " + plural(sm.n, "сотрудник", "сотрудника", "сотрудников") : "");
+  tile("shQty", "%ТП шт.", sm ? pct(sm.shQty) : "—", sm ? (oneRest && sm.shQty != null && net.shQty != null ? pp(sm.shQty - net.shQty) + " к сети" : "доля порций гоу-листа") : "");
+  tile("tpQty", "Объём ТП", sm ? portions(sm.tq) : "—", sm ? (sm.n ? "в среднем " + nf0.format(Math.round(sm.tq / sm.n)) + " на сотрудника" : "порций гоу-листа") : "");
+  tile("shRub", "%ТП руб.", sm ? pct(sm.shRub) : "—", sm ? (oneRest && sm.shRub != null && net.shRub != null ? pp(sm.shRub - net.shRub) + " к сети" : "доля выручки гоу-листа") : "");
+
+  // restaurant cards follow the chosen variant
+  $("#wCardsTitle").textContent = "Рестораны: " + R.cards;
+  $("#wCardsNote").textContent = R.col === "tpQty" ? "полоса — объём к самому большому ресторану, риска — среднее по ресторанам сети" : "риска на полосе — средний уровень сети";
+  const sums = RESTS.map((_, r) => all ? wSummary(all.filter(x => x.r === r)) : null);
+  const withData = sums.filter(x => x && x.n);
+  const maxTq = Math.max(1, ...withData.map(x => x.tq));
+  const avgTq = withData.length ? withData.reduce((a, x) => a + x.tq, 0) / withData.length : null;
+  RESTS.forEach((Rs, r) => {
+    const list = all ? all.filter(x => x.r === r) : null;
+    const s = sums[r];
+    const b = el("button", "wcard"); b.type = "button"; b.setAttribute("aria-pressed", String(st.rest === r));
+    b.addEventListener("click", () => setRest(st.rest === r ? -1 : r));
+    const nm = el("span", "wn"); const d = el("span", "rdot"); d.style.background = Rs.c; nm.append(d, Rs.name);
+    const v = s ? s[R.col] : null;
+    const big = el("span", "wbig num", v != null && s.n ? (R.col === "tpQty" ? nf0.format(Math.round(v)) : pct(v)) : "—");
+    const cap = el("span", "wcap", R.col === "tpQty" ? "Объём ТП, порций" : R.short);
+    const bar = el("span", "wbar"); const fill = el("b"); fill.style.background = Rs.c;
+    let mark = null, diffChip = null;
+    if (R.col === "tpQty") {
+      fill.style.width = v != null ? Math.min(100, v / maxTq * 100) + "%" : "0";
+      if (avgTq != null) mark = {left:avgTq / maxTq * 100, title:"Среднее по ресторанам: " + portions(avgTq)};
+      if (v != null && s.n && avgTq) { const rel = v / avgTq - 1; diffChip = { cls: rel >= 0.005 ? "up" : rel <= -0.005 ? "down" : "flat", text: (rel >= 0.005 ? "▲ " : rel <= -0.005 ? "▼ " : "≈ ") + signPct(rel) + " к среднему" }; }
+    } else {
+      fill.style.width = v != null ? Math.min(100, v * 100) + "%" : "0";
+      const nv = net ? net[R.col] : null;
+      if (nv != null) mark = {left:Math.min(100, nv * 100), title:"Среднее по сети: " + pct(nv)};
+      if (v != null && nv != null) { const diff = v - nv; diffChip = { cls: diff >= 0.0005 ? "up" : diff <= -0.0005 ? "down" : "flat", text: (diff >= 0.0005 ? "▲ " : diff <= -0.0005 ? "▼ " : "≈ ") + pp(diff) + " к сети" }; }
+    }
+    bar.appendChild(fill);
+    if (mark) { const m = el("i"); m.style.left = mark.left + "%"; m.title = mark.title; bar.appendChild(m); }
+    b.append(nm, big, cap, bar);
+    if (diffChip) b.appendChild(el("span", "chip " + diffChip.cls, diffChip.text));
+    const dl = el("dl");
+    const row = (k, val) => { dl.append(el("dt", null, k), el("dd", null, val)); };
+    row("сотрудников", s ? String(s.n) : "—");
+    if (R.col !== "shQty") row("%ТП шт.", s ? pct(s.shQty) : "—");
+    if (R.col !== "tpQty") row("объём ТП", s ? portions(s.tq) : "—");
+    if (R.col !== "shRub") row("%ТП руб.", s ? pct(s.shRub) : "—");
+    row("выручка ТП", s ? moneyFull(s.tp) : "—");
+    row("общая выручка", s ? moneyFull(s.rev) : "—");
+    b.appendChild(dl);
+    const lead = list && list.length ? list.slice().sort(rankSort)[0] : null;
+    const lv = lead ? R.val(lead) : null;
+    const ld = el("span", "wlead"); ld.append("Лидер рейтинга", el("b", null, lead && lv ? lead.name + " · " + R.fmt(lv) : "—"));
+    b.appendChild(ld);
+    cards.appendChild(b);
+  });
+
+  // table
+  $("#wTitle").textContent = "Рейтинг официантов · " + (st.rest < 0 ? "вся сеть" : RESTS[st.rest].name);
+  const tbl = $("#wTbl"); tbl.classList.toggle("one-rest", st.rest >= 0);
+  const i0 = v => nf0.format(Math.round(v || 0));
+  const COLSW = [
+    {k:"rank", t:"Место", cls:"rank", v:x => x.rank},
+    {k:"name", t:"Сотрудник", cls:"l c-item", v:x => x.name.toLowerCase()},
+    {k:"rest", t:"Ресторан", cls:"l c-rest", v:x => x.r},
+    {k:"rev", t:"Выручка, ₽", v:x => x.rev, f:x => i0(x.rev)},
+    {k:"tpK", t:"Блюда ТП", v:x => x.tpK, f:x => i0(x.tpK)},
+    {k:"tpB", t:"Напитки ТП", v:x => x.tpB, f:x => i0(x.tpB)},
+    {k:"tpQty", t:"Объём ТП", v:x => x.tpQty, f:x => i0(x.tpQty)},
+    {k:"qty", t:"Всего, шт", v:x => x.qty, f:x => nf1.format(x.qty || 0)},
+    {k:"tpRev", t:"Выручка ТП, ₽", v:x => x.tpRev, f:x => i0(x.tpRev)},
+    {k:"shQty", t:"%ТП шт.", v:x => x.shQty, f:x => pct(x.shQty)},
+    {k:"shRub", t:"%ТП руб.", v:x => x.shRub, f:x => pct(x.shRub)}
+  ];
+  const head = $("#wHead"); head.replaceChildren(); const hr = el("tr");
+  for (const c of COLSW) {
+    const th = el("th", ((c.cls || "") + (c.k === R.col ? " act" : "")).trim() || null);
+    if (st.wsort.k === c.k) th.setAttribute("aria-sort", st.wsort.dir > 0 ? "ascending" : "descending");
+    const bt = el("button"); bt.type = "button"; bt.append(c.t + (st.wsort.k === c.k ? (st.wsort.dir > 0 ? " ↑" : " ↓") : ""));
+    if (c.k === R.col) bt.title = "По этому показателю считается место";
+    bt.addEventListener("click", () => { if (st.wsort.k === c.k) st.wsort.dir *= -1; else { st.wsort.k = c.k; st.wsort.dir = ["rank","name","rest"].includes(c.k) ? 1 : -1; } renderWaiters(); });
+    th.appendChild(bt); hr.appendChild(th);
+  }
+  head.appendChild(hr);
+  const body = $("#wBody"); body.replaceChildren();
+  if (!scope) {
+    const tr = el("tr"); const td = el("td", "l", S.noData ? "За выбранный период в Mozg ещё нет данных." : loadingNow() ? "Загружаю рейтинг из Mozg…" : "Рейтинг не загрузился. Нажмите «Дозагрузить» или «Обновить»."); td.colSpan = COLSW.length; td.style.padding = "24px 20px"; td.style.color = "var(--muted)"; tr.appendChild(td); body.appendChild(tr);
+    $("#wCount").textContent = ""; $("#wNote").textContent = ""; return;
+  }
+  const ranked = scope.slice().sort(rankSort);
+  ranked.forEach((x, i) => { x.rank = i + 1; });
+  const maxQ = Math.max(1, ...scope.map(x => x.tpQty || 0));
+  const q = norm(st.wq);
+  let rows = ranked.filter(x => (!q || norm(x.name).includes(q)) && (!st.wHide || x.tpRev > 0 || x.tpQty > 0));
+  const col = COLSW.find(c => c.k === st.wsort.k) || COLSW[0];
+  rows = rows.slice().sort((p, q2) => { const a = col.v(p), b = col.v(q2); if (a == null && b == null) return 0; if (a == null) return 1; if (b == null) return -1; return ((a < b ? -1 : a > b ? 1 : 0) * st.wsort.dir) || (p.rank - q2.rank); });
+  const frag = document.createDocumentFragment();
+  for (const x of rows) {
+    const tr = el("tr");
+    const c0 = el("td", "rank"); c0.appendChild(el("span", "rk" + (x.rank <= 3 && (R.val(x) || 0) > 0 ? " top" : ""), String(x.rank)));
+    const c1 = el("td", "l c-item"); c1.appendChild(el("span", "emp", x.name));
+    const c2 = el("td", "l c-rest"); const nm = el("span"); nm.style.display = "inline-flex"; nm.style.gap = "6px"; nm.style.alignItems = "center"; const d = el("span", "rdot"); d.style.background = RESTS[x.r].c; d.style.width = d.style.height = "8px"; nm.append(d, RESTS[x.r].name); c2.appendChild(nm);
+    tr.append(c0, c1, c2);
+    for (const c of COLSW.slice(3)) {
+      const td = el("td");
+      if (c.k === R.col) {
+        td.className = "act";
+        const v = c.v(x);
+        const w = v == null ? 0 : c.k === "tpQty" ? v / maxQ * 100 : v * 100;
+        const sh = el("span", "sh"); const ib = el("i"); const bb = el("b"); bb.style.width = Math.max(0, Math.min(100, w)) + "%"; ib.appendChild(bb);
+        sh.append(ib, el("span", null, c.f(x))); td.appendChild(sh);
+      } else td.textContent = c.f(x);
+      tr.appendChild(td);
+    }
+    frag.appendChild(tr);
+  }
+  if (!rows.length) { const tr = el("tr"); const td = el("td", "l", "Никого не найдено. Измените поиск или фильтр."); td.colSpan = COLSW.length; td.style.padding = "24px 20px"; td.style.color = "var(--muted)"; tr.appendChild(td); frag.appendChild(tr); }
+  body.appendChild(frag);
+  $("#wCount").textContent = rows.length + " " + plural(rows.length, "сотрудник", "сотрудника", "сотрудников") + " · " + period;
+  $("#wNote").textContent = "Место — по показателю «" + R.short + "»: " + R.what + ". При равенстве выше тот, у кого больше " + (R.col === "tpQty" ? "доля позиций гоу-листа" : R.col === "shQty" ? "объём гоу-листа" : "выручка гоу-листа") + ". Блюда, напитки, объём и «всего» — в нормированных порциях, как в отчёте REP_GOLIST.";
+}
+function renderTabs(){
+  const w = st.tab === "waiters";
+  $("#tabItems").setAttribute("aria-selected", String(!w)); $("#tabWaiters").setAttribute("aria-selected", String(w));
+  $("#tabItems").tabIndex = w ? -1 : 0; $("#tabWaiters").tabIndex = w ? 0 : -1;
+  $("#paneItems").hidden = w; $("#paneWaiters").hidden = !w;
+}
+function setTab(t){
+  if (t === st.tab) return;
+  st.tab = t; savePrefs();
+  try { history.replaceState(null, "", t === "waiters" ? "#waiters" : "#items"); } catch(e) {}
+  hideTip(); renderAll();
+}
+async function exportWaitersCsv(){
+  if (!DL) return;
+  const all = waitersAll(); if (!all) return;
+  const scope = (st.rest < 0 ? all : all.filter(x => x.r === st.rest)).slice().sort(rankSort);
+  const f2 = v => v == null || !isFinite(v) ? "" : String(Math.round(v*100)/100).replace(".", ",");
+  const esc = s => { s = String(s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [["Место","Сотрудник","Ресторан","Выручка, ₽","Блюда ТП","Напитки ТП","Объём ТП","Всего, шт","Выручка ТП, ₽","%ТП шт","%ТП руб","Рейтинг по","Период"].join(";")];
+  scope.forEach((x, i) => lines.push([i + 1, x.name, RESTS[x.r].name, f2(x.rev), f2(x.tpK), f2(x.tpB), f2(x.tpQty), f2(x.qty), f2(x.tpRev), x.shQty != null ? f2(x.shQty*100) : "", x.shRub != null ? f2(x.shRub*100) : "", RANK().short, S.P ? ddmmyyyy(S.P.from) + "–" + ddmmyyyy(S.P.to) : ""].map(esc).join(";")));
+  const btn = $("#wExportBtn");
+  const fname = "рейтинг-официантов-" + ({shQty:"доля-позиций", tpQty:"объём", shRub:"доля-выручки"}[st.wRank] || "") + "-" + (st.rest < 0 ? "сеть" : RESTS[st.rest].name) + (S.P ? "_" + S.P.from + "_" + S.P.to : "") + ".csv";
+  try { await DL.save({filename:fname, data:"﻿" + lines.join("\r\n")}); btn.textContent = "Сохранено"; setTimeout(() => { btn.textContent = "Скачать CSV"; }, 2000); }
+  catch (e) {
+    if (e && e.code === "declined") return;
+    if (e && e.code === "rate_limited") { btn.textContent = "Подождите…"; setTimeout(() => { btn.textContent = "Скачать CSV"; }, 2000); return; }
+    btn.hidden = true;
+  }
+}
+
+/* ---------- export ---------- */
+async function exportCsv(){
+  if (!DL) return;
+  const rows = tableRows(false);
+  const f2 = v => v == null || !isFinite(v) ? "" : String(Math.round(v*100)/100).replace(".", ",");
+  const esc = s => { s = String(s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const head = ["Ресторан","Группа меню","Позиция","Старт в гоу-листе","Срок гоу-листа","Период отчёта","Дней","Продано, шт","Выручка, ₽","Маржа, ₽","Маржа, %","В день, шт","На 100 гостей было","На 100 гостей стало","Динамика, %","Период «было»","Статус"];
+  const ST = {up:"растёт", down:"падает", flat:"без изменений", new:"новая", none:"нет продаж", na:"нет данных"};
+  const lines = [head.join(";")];
+  for (const x of rows) {
+    lines.push([RESTS[x.r].name, x.g, x.item, ddmmyyyy(x.start), deadlineText(), x.from && S.end ? ddmmyyyy(x.from) + "–" + ddmmyyyy(S.end) : "", x.days || "", f2(x.qty), f2(x.rev), f2(x.mar), x.marPct != null ? f2(x.marPct*100) : "", f2(x.perDay), f2(x.per100B), f2(x.per100), x.delta != null ? f2(x.delta*100) : "", x.cmp ? ddmmyyyy(x.cmp.from) + "–" + ddmmyyyy(x.cmp.to) : "", ST[x.state] || ""].map(esc).join(";"));
+  }
+  const btn = $("#exportBtn");
+  const fname = "гоу-лист-" + st.deadline + (S.P && S.P.uniform ? "_" + S.P.from + "_" + S.P.to : "") + ".csv";
+  try { await DL.save({filename:fname, data:"﻿" + lines.join("\r\n")}); btn.textContent = "Сохранено"; setTimeout(() => { btn.textContent = "Скачать CSV"; }, 2000); }
+  catch (e) {
+    if (e && e.code === "declined") return;
+    if (e && e.code === "rate_limited") { btn.textContent = "Подождите…"; setTimeout(() => { btn.textContent = "Скачать CSV"; }, 2000); return; }
+    btn.hidden = true;
+  }
+}
+
+/* ---------- wiring ---------- */
+function renderAll(){
+  derive();
+  renderTabs(); renderHeader(); renderControls(); renderSync(); renderSeg();
+  if (st.tab === "waiters") renderWaiters();
+  else { renderKpis(); renderRests(); renderLine(); renderBars(); renderMovers(); renderTable(); }
+  renderNotes();
+}
+$("#q").addEventListener("input", e => { st.q = e.target.value; renderTable(); });
+$("#fGroup").addEventListener("change", e => { st.group = e.target.value; renderBars(); renderTable(); });
+$("#fStart").addEventListener("change", e => { st.start = e.target.value; renderTable(); });
+$("#reset").addEventListener("click", () => { st.q = ""; st.group = ""; st.start = ""; st.chip = "all"; $("#q").value = ""; renderBars(); renderTable(); });
+$("#refresh").addEventListener("click", () => load(true));
+$("#retryBtn").addEventListener("click", () => load(false));
+$("#exportBtn").addEventListener("click", exportCsv);
+$("#wExportBtn").addEventListener("click", exportWaitersCsv);
+$("#tabItems").addEventListener("click", () => setTab("items"));
+$("#tabWaiters").addEventListener("click", () => setTab("waiters"));
+$(".tabs").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const t = st.tab === "items" ? "waiters" : "items"; setTab(t); (t === "items" ? $("#tabItems") : $("#tabWaiters")).focus(); } });
+$("#wq").addEventListener("input", e => { st.wq = e.target.value; renderWaiters(); });
+$("#wHide").addEventListener("change", e => { st.wHide = e.target.checked; renderWaiters(); });
+const filt = $("#restSeg");
+window.addEventListener("scroll", () => filt.classList.toggle("stuck", filt.getBoundingClientRect().top <= 1 && window.scrollY > 40), {passive:true});
+let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (st.tab === "items") renderLine(); }); }).observe($("#line"));
+
+buildRows();
+if (fromCache()) phase = "cached";
+renderAll();
+(async () => {
+  try { DL = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch(e) { DL = null; }
+  if (!DL) DL = { async save({filename, data}) {
+    const url = URL.createObjectURL(new Blob([data], {type:"text/csv;charset=utf-8"}));
+    const a = document.createElement("a"); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } };
+  $("#exportBtn").hidden = false; $("#wExportBtn").hidden = !S.P;
+})();
+load(false);
+})();
+</script>
+
+</body></html>
