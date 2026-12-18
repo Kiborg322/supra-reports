@@ -296,6 +296,7 @@ table.main tr:hover td.c-item{background:var(--surface-2)}
     <label class="ctl" for="fDeadline"><span class="cap">Гоу-лист</span>
       <span class="field"><select id="fDeadline"></select></span>
     </label>
+    <label class="ctl" for="fSnapshot"><span class="cap">Период отчёта</span><span class="field"><select id="fSnapshot"></select></span><span class="msg" id="snapshotNote" role="status" aria-live="polite"></span></label>
     <div class="ctl"><span class="cap" id="pcap">Период отчёта</span>
       <div class="pchips" id="pChips" role="group" aria-labelledby="pcap"></div>
     </div>
@@ -677,9 +678,37 @@ async function detectLiveStart(maxDate, force, meta, onWait){
   return start;
 }
 
+const DOT_ARCHIVE = Object.freeze({from:"2026-12-05",to:"2026-12-11",url:"https://raw.githubusercontent.com/Kiborg322/supra-reports/b56bc2292773433547b50f3b837eb68f3da5fc05/go-lists/index.html"});
+let dotPeriod="latest", dotArchivePayload=null, dotPeriodPending=false;
+const dotRange = d => ddmmyyyy(d.from) + " – " + ddmmyyyy(d.to);
+function renderDotPeriod(){
+  const select=$("#fSnapshot");
+  select.replaceChildren(new Option(dotRange(DOT_SNAPSHOT)+" · последний срез","latest"));
+  if(DOT_ARCHIVE.to<DOT_SNAPSHOT.from) select.add(new Option(dotRange(DOT_ARCHIVE)+" · архив","archive"));
+  select.value=dotPeriod; select.disabled=dotPeriodPending;
+}
+async function switchDotPeriod(value){
+  if(dotPeriodPending || !["latest","archive"].includes(value)) return;
+  const note=$("#snapshotNote"); note.textContent="";
+  if(value==="archive" && !dotArchivePayload){
+    dotPeriodPending=true; renderDotPeriod(); note.textContent="Загружаю архивный срез…";
+    try{
+      const response=await fetch(DOT_ARCHIVE.url,{credentials:"omit",signal:AbortSignal.timeout(10000)});
+      if(!response.ok) throw new Error("archive fetch");
+      const match=(await response.text()).match(/^const DOT_SNAPSHOT = (.+);$/m);
+      if(!match) throw new Error("archive data");
+      const data=JSON.parse(match[1]);
+      if(data.from!==DOT_ARCHIVE.from || data.to!==DOT_ARCHIVE.to || !Number.isFinite(data.at) || !["positions","items","days","gl","waiters","waiterGo"].every(k=>Array.isArray(data[k])&&data[k].length)) throw new Error("archive mismatch");
+      dotArchivePayload=data;
+    } catch(e){ note.textContent="Архив не загрузился. Оставил предыдущий срез."; return; }
+    finally {dotPeriodPending=false; renderDotPeriod();}
+  }
+  dotPeriod=value; st.deadline=LIVE; st.mode="last7"; st.group=""; st.start=""; savePrefs();
+  await load(false); note.textContent="";
+}
 async function load(force){
   if (!isLive()) { S=emptySales(); phase="nomcp"; buildRows(); renderAll(); return; }
-  const d=DOT_SNAPSHOT;
+  const d=dotPeriod==="archive" && dotArchivePayload ? dotArchivePayload : DOT_SNAPSHOT;
   LIVE_STATE.rows=d.positions.map(([r,g,item])=>({r,g,item}));
   LIVE_STATE.start=null; LIVE_STATE.rowStart=d.from;
   DEADLINES.find(x=>x.live).n=d.positions.length;
@@ -814,6 +843,7 @@ function renderSync(){
 }
 
 function renderControls(){
+  renderDotPeriod();
   const ds = $("#fDeadline");
   ds.replaceChildren(...DEADLINES.filter(usable).map(d => new Option(d.live
     ? "Текущий из Mozg" + (LIVE_STATE.start ? " · с " + ddmmyyyy(LIVE_STATE.start) : "") + (d.n ? " · " + d.n + " " + plural(d.n, "позиция", "позиции", "позиций") : "")
@@ -1470,6 +1500,7 @@ $("#fGroup").addEventListener("change", e => { st.group = e.target.value; render
 $("#fStart").addEventListener("change", e => { st.start = e.target.value; renderTable(); });
 $("#reset").addEventListener("click", () => { st.q = ""; st.group = ""; st.start = ""; st.chip = "all"; $("#q").value = ""; renderBars(); renderTable(); });
 $("#refresh").addEventListener("click", () => load(true));
+$("#fSnapshot").addEventListener("change", e => switchDotPeriod(e.target.value));
 $("#retryBtn").addEventListener("click", () => load(false));
 $("#exportBtn").addEventListener("click", exportCsv);
 $("#wExportBtn").addEventListener("click", exportWaitersCsv);
