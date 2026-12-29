@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152968">
+<title>Стол твоего года · Супра, Владивосток</title>
+<meta name="description" content="Весь 2026 год за одним грузинским столом. Демоверсия персональной истории «Супры».">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="appetite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="s53.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="stage" aria-label="Стол твоего года">
+<div id="art"></div>
+<div id="caption" class="sr" role="status" aria-live="polite"></div>
+<div id="loading" role="status"><img src="logo.svg" alt="Супра"><span>Накрываем на стол…</span></div>
+<div id="signin" hidden>
+<label id="tel">Демо-номер <b>+7 (000) 000-20-26</b></label>
+<button id="start" class="primary">К столу!</button>
+<label class="modes">Демо · <select aria-label="Сценарий демо" id="mode">
+<option value="regular">Постоянный гость</option><option value="single">Один заказ</option><option value="empty">Без покупок по карте</option>
+</select></label>
+</div>
+<div id="code" hidden>
+<button id="cancel">Назад</button>
+<form id="check" autocomplete="off">
+<div class="hand">Гамарджоба!</div><h1>Код для входа</h1>
+<p>Демо-номер +7 (000) 000-20-26<br>СМС не отправляем. Введите <b>2026</b></p>
+<input id="pin" inputmode="numeric" type="text" maxlength="4" autocomplete="off" placeholder="····" aria-label="Тестовый код из четырёх цифр" aria-describedby="error">
+<div id="error" role="alert"></div>
+<button class="primary">Открыть историю</button>
+<button type="button" id="demo">Подставить код 2026</button>
+</form>
+</div>
+<div id="story" hidden>
+<div id="meter" aria-hidden="true"></div>
+<header><button id="restart" aria-label="Вернуться ко входу">В начало</button><span>Демо · 2026</span><button id="skip">К открытке</button></header>
+<button id="reveal" class="primary" hidden>Открыть блюдо</button>
+<footer><button id="prev">Назад</button><span id="position"></span><button id="next">Дальше</button></footer>
+<div id="end" hidden>
+<button class="primary" id="save">Сохранить открытку</button>
+<button id="share" hidden>Поделиться</button><button id="again">Сначала</button>
+</div>
+</div>
+<div id="status" role="status" hidden></div>
+</main>
+<script src="paint.js"></script><script src="story.js"></script>
+</body></html>

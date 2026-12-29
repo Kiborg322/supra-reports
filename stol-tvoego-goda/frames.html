@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Все кадры · Стол твоего года</title>
+<style>@font-face{font-family:Noah;src:url('Noah-Bold.woff2')}*{box-sizing:border-box}body{background:#0b193e;color:#fff7e2;font:18px Noah,sans-serif;margin:0 auto;width:min(1560px,96%)}nav{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:12px;flex-wrap:wrap}a{color:inherit}select{font:inherit;background:#0b193e;color:inherit;padding:5px;border:1px solid #fff7e2}main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}div{aspect-ratio:390/844;overflow:hidden}iframe{display:block;border:0;transform-origin:top left;pointer-events:none}@media(max-width:850px){main{grid-template-columns:repeat(2,1fr)}}</style>
+<nav><a href="./">Открыть историю</a> <span>Супра · Демо · 390 × 844</span><select aria-label="Сценарий"><option value="regular">Постоянный гость</option><option value="single">Один заказ</option><option value="empty">Без покупок по карте</option></select></nav><main></main>
+<script>
+const main=document.querySelector('main'),sel=document.querySelector('select');
+function draw(){
+ const mode=sel.value;main.replaceChildren();
+ for(let i=-1;i<(mode==='regular'?7:4);i++){
+ let holder=document.createElement('div'),page=document.createElement('iframe');page.width=390;page.height=844;page.title=i<0?'Приглашение':'Сцена '+(i+1);page.tabIndex=-1;page.src='./';
+ page.onload=async()=>{let w=page.contentWindow;if(!w||!w.document.querySelector('#mode'))return;w.document.querySelector('#mode').value=mode;
+ const show=()=>{if(page.isConnected&&w.document.querySelector('#loading').hidden){w.change(i,true);return true}};
+ if(!show()){const obs=new MutationObserver(()=>{if(show())obs.disconnect()});obs.observe(w.document.querySelector('#loading'),{attributes:true})}};
+ holder.append(page);main.append(holder)
+ }
+ scale()
+}
+function scale(){for(const f of main.querySelectorAll('iframe'))f.style.transform='scale('+f.parentElement.getBoundingClientRect().width/390+')'}
+sel.onchange=draw;window.onresize=scale;draw()
+</script></html>
