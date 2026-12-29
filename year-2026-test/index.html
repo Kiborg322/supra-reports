@@ -1,0 +1,136 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1a2149"><meta name="robots" content="noindex,nofollow"><title>ТЕСТ · Мой год в Супре • 2026</title>
+<style>
+@font-face{font-family:Noah;src:url("assets/noah-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Noah;src:url("assets/noah-bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Appetite;src:url("assets/appetite.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:ElMessiri;src:url("assets/elmessiri-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#1a2149;--cream:#fff8e9;--orange:#f47728;--green:#528f32;--red:#a63836;--ink:#1a2149;color-scheme:light}
+*{box-sizing:border-box}html{background:#191d35;min-width:0}body{margin:0;min-height:100svh;font:16px/1.35 Noah,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;border:0}button:focus-visible,input:focus-visible{outline:2px solid #d38d2c;outline-offset:3px}[hidden]{display:none!important}
+.app{width:100%;max-width:510px;margin:auto;min-height:100svh}
+.view{min-width:0;min-height:100svh;display:flex;flex-direction:column;background:var(--cream)}
+.login{position:relative;background:var(--cream);padding-bottom:env(safe-area-inset-bottom)}
+.cover{color:white;background:var(--navy);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.brandline{padding:18px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brandline img{width:85px;height:57px;object-fit:contain}
+.label{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.3}
+.cover h1{font:400 clamp(44px,12vw,66px)/.99 Appetite,Georgia,serif;margin:17px 22px 16px;letter-spacing:-.04em}
+.cover h1 span{display:block;color:#ff9b4e}
+.cover p{font-size:18px;margin:0 22px 24px;max-width:340px}
+.coverphoto{height:clamp(150px,40vw,235px);width:100%;display:block;object-fit:cover;object-position:50% 57%}
+.weave{height:13px;background:var(--orange);background-image:repeating-linear-gradient(45deg,transparent 0 7px,#fff8e9bb 7px 9px,transparent 9px 16px),repeating-linear-gradient(-45deg,transparent 0 7px,#fff8e9bb 7px 9px,transparent 9px 16px);background-size:22px 22px;flex-shrink:0}
+.form{padding:24px 24px 27px;background:var(--cream);min-width:0}
+.form h2{font:400 29px/1.08 Appetite,Georgia,serif;margin:0 0 9px}
+.form p{margin:0 0 15px;font-size:16px}
+.input{display:flex;align-items:center;gap:9px;padding:13px 0;border-bottom:1px solid #aeb0b2;margin:5px 0 16px;font:700 21px Noah,Arial,sans-serif}
+.input input{font:inherit;width:100%;min-width:0;background:transparent;border:0;color:inherit;outline:0}
+.cta{background:var(--navy);color:var(--cream);padding:16px 18px;font-size:17px;font-weight:700;width:100%;border-radius:8px}
+.cta:hover{filter:brightness(1.13)}.linkbtn{background:transparent;color:var(--navy);text-decoration:underline;text-underline-offset:4px;padding:15px 0 5px;width:100%;font-weight:700;font-size:16px}
+.hint{font-size:14px!important;color:#595c6a;margin:15px 0 0!important}.err{color:#a62328;font-size:15px;margin-top:8px}
+.slide{--bg:var(--navy);--fg:var(--cream);--accent:#ff9b4e;background:var(--bg);color:var(--fg);position:relative;isolation:isolate}
+.slide[data-theme=paper]{--bg:#fff8e9;--fg:#1a2149;--accent:#a63836}
+.slide[data-theme=orange]{--bg:#f47728;--fg:#1a2149;--accent:#fff8e9}
+.slide[data-theme=green]{--bg:#285737;--fg:#fff8e9;--accent:#ffbb70}
+.slide[data-theme=red]{--bg:#a63836;--fg:#fff8e9;--accent:#ffca88}
+.slide[data-theme=navy]{--bg:#1a2149;--fg:#fff8e9;--accent:#ff9b4e}
+.progress{display:flex;gap:5px;padding:12px 19px 0;flex-shrink:0}
+.progress button{height:4px;flex:1;background:currentColor;color:var(--fg);opacity:.25;border-radius:4px;padding:0}
+.progress button.done{opacity:1}.progress button[aria-current=step]{background:var(--accent);opacity:1}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 20px 2px;flex-shrink:0}
+.head img{width:66px;height:45px;object-fit:contain;display:block}
+.slide[data-theme=paper] .head img,.slide[data-theme=orange] .head img{filter:brightness(0) saturate(100%) invert(13%) sepia(22%) saturate(2701%) hue-rotate(198deg) brightness(94%)}
+.head .label{margin-left:auto;font-size:12px;letter-spacing:.08em}
+.close{padding:0;width:38px;height:38px;color:inherit;font:400 31px/1 Noah,Arial;background:transparent}
+.story-inner{display:flex;flex:1 0 auto;min-width:0;flex-direction:column;justify-content:center;gap:14px;padding:13px 24px 14px;overflow:visible}
+.story-inner>*{min-width:0;margin:0;max-width:100%;flex-shrink:0}
+.story-inner .label{color:var(--accent);font-size:13px}
+h2.story-title{font:400 clamp(31px,9vw,49px)/1.07 Appetite,Georgia,serif;letter-spacing:-.025em;overflow-wrap:break-word}
+.display{font:700 clamp(94px,26vw,152px)/.86 Noah,Arial,sans-serif;letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.display.dark{color:var(--fg)}
+.display.medium{font-size:clamp(70px,19vw,108px);letter-spacing:-.065em}
+.display.word{font:700 clamp(50px,14vw,76px)/.96 ElMessiri,Georgia,serif;letter-spacing:-.045em;overflow-wrap:break-word}
+.lede{font-size:18px;line-height:1.32;max-width:390px}
+.small{font-size:15px;line-height:1.3;opacity:.86}
+.plainphoto{margin:0 -24px;width:calc(100% + 48px);max-width:none;display:block;height:clamp(180px,50vw,280px);object-fit:cover;object-position:center}
+.plainphoto.tall{height:clamp(235px,64vw,330px)}
+.polaroid{background:#fffaf0;color:var(--navy);padding:9px 9px 36px;transform:rotate(-2deg);width:90%;margin:0 5%;position:relative;box-shadow:0 5px 9px #1113}
+.polaroid img{display:block;width:100%;height:clamp(160px,43vw,235px);object-fit:cover}
+.polaroid figcaption{font-size:15px;margin:8px 2px -24px;line-height:1.2;font-family:Noah,Arial}
+.linen{background-image:repeating-linear-gradient(45deg,transparent 0 9px,#fdf5db19 9px 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,transparent 0 9px,#fdf5db19 9px 10px,transparent 10px 20px)}
+.receipt{color:#1a2149;background:#fff8e9;padding:24px 22px 24px;position:relative;margin:3px 4px;box-shadow:3px 6px 0 #0002;transform:rotate(-1deg)}
+.receipt:after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:7px;background:linear-gradient(135deg,#fff8e9 50%,transparent 0) 0 0/14px 14px,linear-gradient(225deg,#fff8e9 50%,transparent 0) 0 0/14px 14px}
+.receipt .label{color:var(--navy);font-size:12px}.receipt .receiptrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px dashed #8a8b8b;font-size:19px}
+.receipt .receiptrow b{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.04em}.receipt .receiptrow:last-of-type{border-bottom:0}
+.receipt strong{font-size:20px;letter-spacing:-.025em}.receipt p{margin:9px 0 0;font-size:15px}
+.menuphotos{display:flex;align-items:flex-start;gap:13px;flex-direction:column}
+.menuline{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.2;padding:0 0 10px;width:100%;border-bottom:1px solid #1a214933}
+.menuline img{width:76px;height:76px;object-fit:cover;flex-shrink:0}.menuline span{flex:1;min-width:0}.menuline b{font-size:20px;white-space:nowrap;letter-spacing:-.035em}.menuline:last-child{border:0}
+.reveal{width:100%;background:var(--navy);color:white;padding:13px 18px;font-size:17px;font-weight:700;border-radius:7px}.dishanswer{display:flex;flex-direction:column;gap:12px}
+.monthprint{display:flex;flex-direction:column;gap:8px;padding:16px 0}.monthprint .display{font-size:clamp(100px,28vw,152px)}
+.dots{display:flex;gap:10px;flex-wrap:wrap;max-width:240px}.dots span{width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:3px}
+.poster{border:2px solid var(--fg);padding:17px 17px 19px;display:flex;flex-direction:column;gap:12px}
+.poster .label{color:var(--fg)}.poster .display{color:var(--fg);font-size:clamp(94px,25vw,142px)}.poster .subline{font-size:18px;font-weight:700;margin:0}.poster h2{font:400 clamp(28px,8.5vw,41px)/1.04 Appetite,Georgia,serif;margin:0}
+.poster .posterline{border-top:1px solid currentColor;padding-top:12px;font-size:16px;line-height:1.5}.posterline b{font-size:22px}
+.share{background:var(--fg);color:var(--bg);width:100%;padding:15px 12px;font-weight:700;font-size:17px;border-radius:8px}
+.bottom{display:flex;align-items:center;justify-content:space-between;padding:5px 24px 10px;gap:12px;flex-shrink:0}
+.nav{color:var(--fg);background:transparent;padding:12px 0;font-size:16px;font-weight:700;min-height:45px}.nav:disabled{opacity:.35}.next{padding:11px 20px;background:var(--fg);color:var(--bg);border-radius:30px}
+.smallprint{font-size:13px;line-height:1.2;opacity:.75;padding:0 22px calc(13px + env(safe-area-inset-bottom));text-align:center;margin:0;flex-shrink:0}
+.story-inner.animate>*{animation:appear .32s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:650px){body{display:flex;justify-content:center;align-items:flex-start;padding:20px 0;background:#191d35;background-image:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 42px),repeating-linear-gradient(-45deg,#ffffff06 0 1px,transparent 1px 42px)}.app{max-width:465px;box-shadow:0 20px 60px #0005}.view{min-height:calc(100svh - 40px)}}
+@media(max-height:700px){.story-inner{gap:10px;padding-top:7px;padding-bottom:8px}.plainphoto{height:clamp(150px,40vw,200px)}.plainphoto.tall{height:clamp(185px,48vw,245px)}.polaroid img{height:clamp(140px,39vw,185px)}.display{font-size:clamp(80px,23vw,126px)}.display.word{font-size:clamp(45px,12vw,65px)}.coverphoto{height:145px}.cover h1{font-size:47px}.menuphotos{gap:8px}.menuline img{width:57px;height:57px}.poster{gap:9px}.poster .display{font-size:clamp(82px,24vw,117px)}}
+@media(max-width:350px){.story-inner{padding-left:18px;padding-right:18px}.plainphoto{margin-left:-18px;margin-right:-18px;width:calc(100% + 36px)}.head{padding-left:16px;padding-right:16px}.bottom{padding-left:18px;padding-right:18px}.form{padding-left:18px;padding-right:18px}.receipt{padding:18px}.menuline{font-size:15px;gap:8px}.menuline b{font-size:17px}.poster{padding:14px}.lede{font-size:16px}}
+@media(min-height:740px){.slide[data-scene="0"] .story-inner,.slide[data-scene="3"] .story-inner,.slide[data-scene="5"] .story-inner,.slide[data-scene="7"] .story-inner{justify-content:flex-start}.slide[data-scene="0"] .plainphoto,.slide[data-scene="3"] .plainphoto,.slide[data-scene="5"] .plainphoto,.slide[data-scene="7"] .plainphoto{flex:1 0 220px;min-height:220px;max-height:430px}.slide[data-scene="3"] .display,.slide[data-scene="1"] .display{font-size:clamp(112px,31vw,156px)}} 
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.test-warning{font:700 .85rem Noah,Arial,sans-serif;background:#ffd870;color:#1a2149;padding:.6rem .8rem;text-align:center;border-radius:4px;margin:.4rem 0}.test-choice{width:100%;margin:.5rem 0 .75rem;padding:.7rem;font:inherit;border:1px solid currentColor;border-radius:6px;background:#fff8e9;color:#1a2149}
+</style></head><body><main class="app">
+<section id="login" class="view login">
+<div class="cover"><header class="brandline"><img src="assets/logo.svg" alt="Супра"><span class="label">Год вместе<br>2026</span></header>
+<h1>Мой год <span>в Супре</span></h1><p>Хинкали, встречи, любимые блюда. Каким был твой год за нашим столом?</p><img class="coverphoto" src="assets/khinkali.webp" alt="Хинкали на грузинском столе"></div>
+<div class="weave" aria-hidden="true"></div>
+<form id="phoneForm" class="form"><h2>Генацвале, вспоминаем?</h2><p class="test-warning">ДЕМО · Вымышленные данные · SMS не отправляется</p><label for="scenario" class="label">Выбери тестовый сценарий</label><select class="test-choice" id="scenario"><option value="0000000000">Постоянный гость</option><option value="0000000001">Один заказ</option><option value="0000000002">Нет покупок</option></select><p>Открой свои итоги года.</p><label for="phone" class="label">Номер телефона</label><div class="input"><span>+7</span><input id="phone" readonly value="0000000000" type="tel" inputmode="numeric" placeholder="000 000-00-00" autocomplete="tel-national" maxlength="18" aria-describedby="phoneHint"></div><button class="cta" type="submit">Получить тестовый код</button><div class="err" role="alert" id="phoneError"></div><p class="hint" id="phoneHint">Используются только тестовые номера. Данные не отправляются, не сохраняются и не имеют отношения к реальным гостям.</p><p id="privacyInfo" class="hint" hidden></p></form>
+<form id="codeForm" class="form" hidden><h2>Подтверждение</h2><p>Введи тестовый код <strong>2026</strong>. SMS не отправляется.</p><label for="code">Код</label><div class="input"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="• • • •"></div><button class="cta" type="submit">Открыть итоги</button><button type="button" class="linkbtn" id="backPhone">Другой номер</button><div class="err" role="alert" id="codeError"></div></form></section>
+<section id="story" class="view slide" data-theme="navy" hidden aria-label="Итоги года"><div class="progress" id="progress"></div><header class="head"><img src="assets/logo.svg" alt="Супра"><span class="label">Мой год · 2026</span><button id="close" class="close" aria-label="Выйти из истории">×</button></header><div class="story-inner" id="storyInner" aria-live="polite"></div><div class="bottom"><button class="nav" id="prev">Назад</button><button class="nav next" id="next">Дальше</button></div><p class="smallprint">ДЕМО · Вымышленные данные</p></section>
+</main><script>"use strict"; const $=id=>document.getElementById(id);
+let D=null,challenge=null,submitting=false;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>Number(x).toLocaleString('ru-RU');
+const SYNTHETIC={
+ '70000000000':{orderCount:41,visits:24,delivery:12,takeout:5,unknown:0,channelCoverage:true,khinkali:86,restaurant:'Меоре',favVisits:14,restaurants:3,month:'Ноябрь',monthOrders:8,dishes:[{name:'Хинкали с телятиной',orders:19,quantity:86},{name:'Хачапури по-аджарски',orders:9,quantity:9},{name:'Бадриджани',orders:7,quantity:7}],dishesComplete:true,bonuses:3240},
+ '70000000001':{orderCount:1,visits:0,delivery:1,takeout:0,unknown:0,channelCoverage:true,khinkali:4,restaurant:null,favVisits:null,restaurants:0,month:'Декабрь',monthOrders:1,dishes:[{name:'Хинкали с телятиной',orders:1,quantity:4},{name:'Хачапури по-аджарски',orders:1,quantity:1}],dishesComplete:true,bonuses:0},
+ '70000000002':{orderCount:0,visits:0,delivery:0,takeout:0,unknown:0,channelCoverage:true,khinkali:0,restaurant:null,favVisits:null,restaurants:0,month:null,monthOrders:null,dishes:[],dishesComplete:true,bonuses:0}
+};
+let mockChallenge=null;
+async function api(path,body){if(path==='config')return {mode:'demo'};if(path==='logout'){mockChallenge=null;return {ok:true}}if(path==='start'){if(!Object.hasOwn(SYNTHETIC,body.phone))throw {error:'PHONE'};mockChallenge={id:'demo-'+Math.random().toString(36).slice(2),scenario:body.phone};return {challenge:mockChallenge.id}}if(path==='verify'){if(!mockChallenge||body.challenge!==mockChallenge.id)throw {error:'RESTART'};if(body.code!=='2026')throw {error:'CODE'};let result={...SYNTHETIC[mockChallenge.scenario],year:2026,asOf:'2026-12-29',isDemo:true};mockChallenge=null;return {result}}throw {error:'UNAVAILABLE'}}
+$('scenario').onchange=()=>{$('phone').value=$('scenario').value};
+const msg=e=>({WAIT:'Слишком много попыток. Попробуй позже.',PHONE:'Проверь номер телефона.',CODE:'Код неверный или уже истёк.',RESTART:'Запроси новый код.',UNAVAILABLE:'Не удалось получить данные. Попробуй позже.'}[e?.error]??'Не удалось получить данные. Попробуй позже.');
+const titleFor=()=>D.khinkali!==null&&D.khinkali>0?'Мой вкусный год':'Мой год в Супре';
+const totalLabel=()=>D.channelCoverage?'Заказы с твоей картой':'Подтверждённые каналы заказов; часть покупок могла не определиться.';
+const photo=(name,alt,cl='')=>`<img class="plainphoto ${cl}" src="assets/${name}" alt="${alt}">`;
+const printPhoto=(name,alt,cap)=>`<figure class="polaroid"><img src="assets/${name}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+let slides=[];api('config').then(cfg=>{if(cfg.privacyUrl&&cfg.operatorName){const el=$('privacyInfo');el.textContent='Оператор: '+cfg.operatorName+'. ';const link=document.createElement('a');link.textContent='Политика обработки персональных данных';link.href=cfg.privacyUrl;link.rel='noopener noreferrer';link.target='_blank';el.append(link);el.hidden=false;}}).catch(()=>{});
+function makeSlides(){
+ const open={theme:"navy",html:()=>`<div class="label">2026. Твой год за нашим столом</div><h2 class="story-title">Год, который хочется повторить</h2>${photo('khinkali.webp','Хинкали Супры','tall')}<p class="lede">Вспомним, чем запомнились эти двенадцать месяцев. Поехали!</p>`};
+ const a=[open];
+ if(!D.orderCount){a.push({theme:"paper",html:()=>`<h2 class="story-title">За грузинским столом всегда найдётся место</h2>${printPhoto('didi.jpg','Супра','Генацвале, до встречи!')}<p class="lede">За 2026 год не нашли покупок с этой картой. Это не значит, что ты не был в гостях.</p>`});return a}
+ a.push({theme:"paper",html:()=>`<div class="label">Сколько раз виделись?</div><div class="display dark">${fmt(D.orderCount)}</div><h2 class="story-title">совместных заказов</h2>${printPhoto('didi.jpg','Вход в Супру Диди','За грузинским столом всегда найдётся место.')}<p class="small">${D.visits?'Подтверждённые заказы в зале: '+fmt(D.visits)+'. ':''}${esc(totalLabel())}</p>`});
+ if(D.delivery||D.takeout||D.channelCoverage)a.push({theme:"orange",html:()=>`<h2 class="story-title">Грузия приезжала к тебе</h2><div class="receipt"><div class="label">ТВОЙ ВКУСНЫЙ ЧЕК · 2026</div><div class="receiptrow"><span>Доставка</span><b>${fmt(D.delivery)}</b></div><div class="receiptrow"><span>Заказы на вынос</span><b>${fmt(D.takeout)}</b></div><strong>Всего подтверждено: ${fmt(D.delivery+D.takeout)}</strong><p>${esc(totalLabel())}</p></div><p class="lede">Когда дома накрыт стол, никто не спрашивает, кто готовил.</p>`});
+ if(D.khinkali!==null&&D.khinkali>0)a.push({theme:"red",html:()=>`<div class="label">Главный герой года</div><div class="display">${fmt(D.khinkali)}</div><h2 class="story-title">хинкали в твоих заказах</h2>${photo('khinkali.webp','Фирменные хинкали с телятиной','tall')}<p class="lede">Согласись, у настоящей любви есть складочки.</p>`});
+ if(D.dishesComplete&&D.dishes.length)a.push({theme:"paper",html:()=>`<div class="label">Твоё меню года</div><h2 class="story-title">${D.orderCount===1?'Что было на столе?':'Что заказывал чаще всего?'}</h2><button class="reveal" id="revealDish" type="button">Открыть блюда</button><div class="dishanswer" id="dishAnswer" hidden><div class="menuphotos">${D.dishes.map(d=>`<div class="receiptrow"><span>${esc(d.name)}</span><b>${fmt(D.orderCount===1?d.quantity:d.orders)}</b></div>`).join('')}</div><p class="small">${D.orderCount===1?'Блюда из твоего заказа. Показано количество позиций.':'Число заказов, в которых встречается каждое блюдо.'}</p></div><p class="lede">За нашим столом каждый выбирает своё.</p>`});
+ if(D.restaurant)a.push({theme:"green",html:()=>`<div class="label">Любимое место</div><h2 class="story-title">Супра<br><span class="display word">${esc(D.restaurant)}</span></h2>${D.restaurant==='Меоре'?photo('meore.jpg','Супра Меоре','tall'):D.restaurant==='Диди'?photo('didi.jpg','Супра Диди','tall'):photo('khinkali.webp','Супра','tall')}<p class="lede"><strong>Заказов в зале: ${fmt(D.favVisits)}</strong>. Рестораны, где учтены заказы в зале: ${fmt(D.restaurants)}.</p>`});
+ if(D.month&&D.monthOrders>=2)a.push({theme:"navy",html:()=>`<div class="label">Месяц с особенным аппетитом</div><h2 class="story-title">Славный был ${esc(D.month.toLowerCase())}!</h2><div class="monthprint"><div class="display">${fmt(D.monthOrders)}</div><div class="dots" aria-hidden="true">${Array.from({length:Math.min(D.monthOrders,48)},()=>'<span></span>').join('')}</div></div><p class="lede">Столько заказов было в твоём самом вкусном месяце.</p><div class="weave" aria-hidden="true"></div>`});
+ if(D.bonuses!==null&&D.bonuses>0)a.push({theme:"paper",html:()=>`<div class="label">Твоя выгода</div><div class="display medium dark">${fmt(D.bonuses)}</div><h2 class="story-title">бонусов ты списал</h2>${photo('khachapuri.webp','Аджарский хачапури Супры')}<p class="lede">Вкуснее хачапури только хачапури с бонусами.</p>`});
+ a.push({theme:"red",html:()=>`<div class="poster"><div class="label">Супра · Мой 2026</div><h2>${titleFor()}</h2><div class="display">${fmt(D.khinkali!==null&&D.khinkali>0?D.khinkali:D.orderCount)}</div><p class="subline">${D.khinkali!==null&&D.khinkali>0?'хинкали в заказах':'заказов с картой'}</p><p class="posterline">Заказы с картой: <b>${fmt(D.orderCount)}</b>${D.channelCoverage?`<br>Доставка: <b>${fmt(D.delivery)}</b> · На вынос: <b>${fmt(D.takeout)}</b>`:''}${D.restaurant?`<br><b>${esc(D.restaurant)}</b> — любимый дом`:''}</p></div><p class="lede">Гаумарджос! Спасибо, что был с нами.</p><button class="share" id="shareCard">Сохранить историю</button><p class="small">Тестовая открытка. Вымышленные данные, без имени и телефона.</p>`});
+ return a;
+}
+let idx=0;
+function show(i){idx=Math.max(0,Math.min(slides.length-1,i));$('login').hidden=true;$('story').hidden=false;$('story').querySelector('.smallprint').textContent='ДЕМО · Вымышленные данные';$('story').dataset.theme=slides[idx].theme; $('story').dataset.scene=String(idx);$('storyInner').innerHTML=slides[idx].html();$('storyInner').classList.remove('animate');void $('storyInner').offsetWidth;$('storyInner').classList.add('animate');$('progress').replaceChildren();slides.forEach((s,j)=>{let b=document.createElement('button');b.type='button';b.className=j<=idx?'done':'';b.setAttribute('aria-label','История '+(j+1)+' из '+slides.length);if(j===idx)b.setAttribute('aria-current','step');b.onclick=()=>show(j);$('progress').append(b)});$('prev').disabled=idx===0;$('prev').style.opacity=idx===0?'.35':'1';$('next').textContent=idx===slides.length-1?'Смотреть сначала':'Дальше';if($('shareCard'))$('shareCard').onclick=downloadCard;if($('revealDish')){$('dishAnswer').hidden=true;$('next').textContent='Показать блюда';$('revealDish').onclick=()=>{$('revealDish').hidden=true;$('dishAnswer').hidden=false;$('next').textContent='Дальше';};}window.scrollTo(0,0)}
+async function reset(){D=null;challenge=null;slides=[];$('storyInner').replaceChildren();$('progress').replaceChildren();$('story').hidden=true;$('login').hidden=false;$('phoneForm').hidden=false;$('codeForm').hidden=true;$('phone').value=$('scenario').value;$('code').value='';$('phoneError').textContent='';$('codeError').textContent='';window.scrollTo(0,0);try{await api('logout',{})}catch{}}
+async function busy(form,fn){if(submitting)return;submitting=true;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{await fn()}finally{btn.disabled=false;submitting=false}}
+$('phoneForm').onsubmit=e=>{e.preventDefault();busy(e.currentTarget,async()=>{let n=$('phone').value.replace(/\D/g,'');if(n.length===10)n='7'+n;if(n.length===11&&n.startsWith('8'))n='7'+n.slice(1);if(!/^7\d{10}$/.test(n)){ $('phoneError').textContent='Проверь номер телефона.';return}try{const r=await api('start',{phone:n});challenge=r.challenge;$('phone').value='';$('phoneForm').hidden=true;$('codeForm').hidden=false;$('codeError').textContent='';$('code').focus()}catch(e){$('phoneError').textContent=msg(e)}})};
+$('codeForm').onsubmit=e=>{e.preventDefault();busy(e.currentTarget,async()=>{const code=$('code').value.trim();$('code').value='';try{const r=await api('verify',{challenge,code});challenge=null;D=r.result;slides=makeSlides();show(0)}catch(e){$('codeError').textContent=msg(e)}})};
+$('backPhone').onclick=()=>{challenge=null;$('codeForm').hidden=true;$('phoneForm').hidden=false;$('phone').value=$('scenario').value;$('code').value='';$('scenario').focus()};
+$('next').onclick=()=>{const reveal=$('revealDish');if(reveal&&!reveal.hidden){reveal.onclick();return}show(idx===slides.length-1?0:idx+1)};$('prev').onclick=()=>show(idx-1);$('close').onclick=reset;
+let touchX=0,touchY=0;$('storyInner').addEventListener('click',e=>{if(e.target.closest?.('button,a,input')||e.defaultPrevented)return;const r=$('storyInner').getBoundingClientRect?.();if(!r)return;const ratio=(e.clientX-r.left)/r.width;if(ratio<.24&&idx>0)show(idx-1);else if(ratio>.76&&idx<slides.length-1)show(idx+1);});$('story').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});$('story').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-touchX,y=e.changedTouches[0].clientY-touchY;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.3){if(x<0&&idx<slides.length-1)show(idx+1);else if(x>0&&idx>0)show(idx-1)}},{passive:true});
+document.addEventListener('keydown',e=>{if($('story').hidden)return;if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);if(e.key==='Escape')reset()});
+function downloadCard(){if(!D)return; const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle='#a63836';x.fillRect(0,0,1080,1920);x.fillStyle='#fff8e9';x.font='bold 54px Noah, Arial';x.fillText('СУПРА • МОЙ 2026',88,154);x.font='110px Appetite, Noah, Arial';x.fillText('Мой вкусный',88,350,904);x.fillText('год!',88,480);x.font='bold 250px Noah, Arial';const isKh=D.khinkali!==null&&D.khinkali>0;x.fillText(fmt(isKh?D.khinkali:D.orderCount),75,888,930);x.font='bold 56px Noah, Arial';x.fillText(isKh?'хинкали в заказах':'заказов с картой',88,1000,904);x.fillRect(88,1080,904,4);x.font='bold 65px Noah, Arial';x.fillText('Заказы с картой: '+fmt(D.orderCount),88,1205,904);if(D.channelCoverage){x.fillText('Доставка: '+fmt(D.delivery),88,1315,904);x.fillText('На вынос: '+fmt(D.takeout),88,1425,904)}if(D.restaurant){x.font='bold 60px Noah, Arial';x.fillText(D.restaurant+' — любимый дом',88,1560,904)}x.font='bold 54px Noah, Arial';x.fillText('Гаумарджос!',88,1730);x.font='37px Noah, Arial';x.fillText('ДЕМО • ВЫМЫШЛЕННЫЕ ДАННЫЕ',88,1835,904);c.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='supra-2026-test.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)},'image/png')}
+</script></body></html>
